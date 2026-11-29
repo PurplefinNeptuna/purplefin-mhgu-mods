@@ -106,6 +106,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 | Smithy window fields and code, prices, kinsects, loaded tables | [Smithy window](references/smithy-window.md) |
 | Stat getters, decorations, skills, itemData layouts, rarity, armor names | [Equipment stats](references/equipment-stats.md) |
 | Armor archives, file IDs, loading, MRL materials, armor textures, which hunter is local | [Hunter armor](references/armor-models.md) |
+| Weapon archives, weapon types, weapon requests and path, motion groups, the weapon list, weapon attach | [Hunter weapons](references/weapon-models.md) |
 | Sharpness points, tiers, tables, the HUD row | [Sharpness](references/sharpness.md) |
 
 **Gameplay, sound, network and files**

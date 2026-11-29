@@ -1,0 +1,58 @@
+# Hunter weapons: files, loading and attaching
+
+What the game does to put a weapon model on a hunter. Offsets are main-relative, 1.4.0. "Bytes" was read from the executable or real files, "inference" is unchecked.
+
+## Weapon archives
+
+- One archive per weapon model: `nativeNX/arc/weapon/wTT/NNN.arc`. There are 14 types, `w00` to `w14` without `w05`, and 1,558 numbered archives. Each type folder also holds `gNN.arc` motion groups (114 in all) and `snd/`; `weapon/bug/` holds the kinsects. Bytes, the 1.4.0 RomFS.
+- Entry names: `weapon\wTT\DIRNNN\FILE`. A model's FILE is a piece prefix and the number (`swo175\ken175`); a texture's is anything else (`swo175_BM`, `_BM+A`). Shared textures are `weapon\common\env_wNNN_BM`. Bytes, every numbered archive.
+- The numbered archives hold only MOD (`0x58a15856`), MRL (`0x2749c8a8`) and TEX (`0x241f5deb`): no CTC, CCL or motion list. Bytes.
+- Some archives borrow another weapon's texture: `w00/058` holds `two054_BM+A`, `w07/012` holds `swo011_BM`, and one `w04` archive holds `weapon\w01\one190\one190_BM`. Bytes.
+- Types and model prefixes, piece 0 first. The prefixes are bytes; the weapon names are inference from them.
+
+  | Type | Weapon | Piece 0 | Piece 1 |
+  | --- | --- | --- | --- |
+  | 0 | Great Sword | `two` | |
+  | 1 | Sword & Shield | `one` | `sld` |
+  | 2 | Hammer | `ham` | |
+  | 3 | Lance | `lan` | `sld` |
+  | 4 | Heavy Bowgun | `hbg` | |
+  | 6 | Light Bowgun | `lbg` | |
+  | 7 | Long Sword | `ken` | `saya` (83 of 123 archives) |
+  | 8 | Switch Axe | `axe` | |
+  | 9 | Gunlance | `gun` | `sld` |
+  | 10 | Bow | `bow` | `ya` |
+  | 11 | Dual Blades | `sou_l` | `sou_r` |
+  | 12 | Hunting Horn | `hue` | |
+  | 13 | Insect Glaive | `rod` | |
+  | 14 | Charge Blade | `blade` | `sld` |
+
+- Piece order follows the file IDs in the table at `0x15a0ce0`: `one001` is 0x5087 and `sld001` 0x514f, `ken002` 0x59e8 and `saya002` 0x5ab0. Bytes.
+
+## How a weapon is requested
+
+- `0x2875c0(hunter, part, model)` part 7 requests slot 23 as `0x27b34c(hunter, 23, 34, type, model)`. The type is byte `+0x4d4` of `*(hunter + 0x13c4)`. Bytes.
+- It then requests slots 25 and 26 with kind 35, `weapon\wTT\gNN`. Slot 25 is always `g00`; slot 26's group is `0x13f554(table, type, model)`, which returns 0 for a model past the table. Bytes.
+- Part 8 requests slot 24 with kind 34 and the same model, so both pieces come from one archive. The Insect Glaive (type 13) asks kind 36 there, the kinsect. Bytes.
+- `0x27b34c(hunter, slot, kind, type, model)` reads the model from `[sp, #0x20]` after `push {r4-r8, lr}; sub sp, sp, #8`, so it is the fifth argument. It releases the slot's old archive at `hunter + 0x2644 + slot * 4`, calls `0x1529a8` and stores the new one there. Bytes.
+- 55 branches reach `0x27b34c`, none its second to fourth word. Only `0x2876c0` (slot 23) and `0x28780c` (slot 24) pass kind 34. Bytes.
+- The path builder `0x15339c` formats kind 34 as `weapon\w%02d\%03d` (string `0x1557044`) with r6 the type and r8 the model. Kinds 27, 34 and 35 then reach `0x154310`: `add r0, sp, #12; mov r2, r6; mov r3, r8; b 0x1543c8`, with `bl sprintf` at `0x1543c8`. Bytes.
+- Eight branches and the fall-through from `0x15430c` reach `0x154310`; none reaches `0x154314` to `0x15431c`. Each sets r1 to its format PC-relative just before. Bytes.
+- `0x2899fc(hunter, slot, model)` handles slots 7 and 8 like armor. Slot 8 exists only for types whose bit `type - 1` is set in `0x3745`: types 1, 3, 7, 9, 10, 11, 13 and 14. For other types it returns 1 and does nothing. Bytes.
+
+## Motion groups and weapon data
+
+- `gNN.arc` holds `rMotionList` files (`0x76820d81`) named `weapon\wTT\mot\wgTT_NN`, the weapon's own moving parts. Bytes, `w00/g00` to `g02`.
+- The weapon list is `weapon\wTT\pwl\pl_wTT` (`rPlayerWeaponList`, `0x540d49c1`) in `loc/arc/resident.arc`. On disk: an 8-byte header with the count at +4, then 16-byte rows of `mGmkMotNo` (the group), `mDispType`, `mCarryType` and 4 bytes of `mSubParam`. At runtime the rows are 20 bytes. Bytes; field names from the DTI dump.
+- `0x13f554` returns a row's group, `0x13f594` its display type (row +8) and `0x13f5d4` its carry type (row +0xc). Bytes.
+- Most weapons use group 0: w00 156 of 200, w01 191 of 197, w07 164 of 187, w14 80 of 111. w08, w10 and w13 mostly use group 20. Bytes.
+- Armor has no motion group: for every slot but 7 and 8, `0x288d10` reaches `0x289128`, which sets all four motion lists of the part to null. Bytes.
+
+## Attaching
+
+- `0x288d10(hunter, slot, part)` slot 7 or 8 gets the MOD's file ID from `0x286ac0(hunter, type, slot - 7, model)`: two bases per type, filled on first use at `0x286b18`, plus the model. The lookup `0x152960` and the setter `0x3071f8` are the same code armor uses. Bytes.
+- The CTC and CCL gates `0x287128` and `0x287148` are false for slots 7 and 8. Bytes.
+- `0x2893a8` stores the group at part `+0x13a4` and attaches motion lists 0 and 1 by `0x286c2c` (groups 0 and the weapon's), and 2 and 3 by `0x286e28`, with `0x3072b8`. Bytes.
+- `0x2892e8` then stores the display type at part `+0x13a8` and the carry type at `+0x13ac`, and sets one more per-type file by `0x287024(hunter, type)` and `0x3072f8`. All of these use the real model at part `+0x137c`. Bytes.
+- Install (`0x289670`, at `0x289758`) hands the weapon unit the piece, group, display type, carry type, model (`+0x1384`) and the four lists (`+0x1390` to `+0x139c`). What display and carry type change on screen is not traced. Bytes for the handoff.
+- `0x27b918` is hunter `+0x13cc` bit 3 (Prowler); that path goes through `0x2837fc` and `0x28353c` instead. Bytes.
