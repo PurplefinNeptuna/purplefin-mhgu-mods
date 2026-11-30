@@ -1,0 +1,17 @@
+{
+  "damage-numbers": "r48",
+  "imgui-meter": "r4",
+  "key-quest-markers": "r36",
+  "lock-on-target": "r6",
+  "modern-weapon-controls": "r15",
+  "online-roaming": "r16",
+  "please-do-better": "r37",
+  "purple-lib": "r34",
+  "purple-lib-tester": "r22",
+  "shared-urgent-quests": "r2",
+  "skin-loader": "r54",
+  "village-quests-in-hub": "r7",
+  "wishfinder": "r150",
+  "wishfinder-mwt-bridge": "r11",
+  "world-sharpness-gauge": "r70"
+}

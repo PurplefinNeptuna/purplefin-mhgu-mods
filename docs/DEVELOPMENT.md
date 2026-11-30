@@ -89,6 +89,15 @@ commit adds or changes holds one statement and is at most 120 characters (`scrip
 Never meet the limit by joining lines, shortening names or dropping comments. Split the file by topic
 instead. Older lines are checked once a commit touches them.
 
+A mod's next version must pass on every line, not only the changed ones.
+`scripts/line_rule_baseline.json` holds each mod's version when this began. Once a mod is on a
+newer version, the mod's pre-commit hook checks every tracked source file in full
+(`code_rules.py --whole-mod`). A new mod has no entry, so this applies from its second commit.
+The commit that `start` makes is exempt. The next commit brings the whole mod to the rule.
+That commit changes no behavior, and it may also split files that grow past 600 lines.
+`python3 scripts/code_rules.py --all-lines --repo mods/NAME` lists what is left to fix.
+Never raise or add an entry in the baseline.
+
 `scripts/code_size_limits.json` lists the files that were already longer, each with its length
 as a ceiling; a mod's own files are listed in that mod's `scripts/code_size_limits.json`, keyed
 from the mod's folder. A listed file may shrink but not grow; when it shrinks, lower its entry in the

@@ -11,6 +11,11 @@ past its entry, and when it shrinks the entry must come down with it, so the lis
 Every line the commit adds or changes must also pass `line_rules`, so a file cannot meet its limit
 by packing code onto fewer lines. Tests stay out of source files: an added or changed
 `#[cfg(test)]` line is refused outside a `tests/` folder (AGENTS.md, "Tests outside source").
+
+  --whole-mod (with --repo, the mod pre-commit hook) once a mod is on a version newer than its entry in
+              scripts/line_rule_baseline.json, or is a new mod with no entry, every line of every tracked
+              source file must pass `line_rules`. The commit that starts a version is exempt.
+  --all-lines list every line of every tracked source file that fails `line_rules`, without deciding
 """
 import json
 import re
@@ -26,6 +31,8 @@ SOURCE = re.compile(r'\.(rs|c|cc|cpp|h|hpp|py|S|s|sh|js|ts|lua)$')
 SKIP = re.compile(r'(^|/)(vendor|third_party)/|^tools/|/book/html/|/tests/oracle/assets/')
 ROOT = Path(__file__).resolve().parent.parent
 LIMITS = ROOT / 'scripts/code_size_limits.json'
+# Each mod's version when the line rule began to cover whole mods; only later versions must pass on every line.
+BASELINE = ROOT / 'scripts/line_rule_baseline.json'
 
 
 def problems(lines, limits):
@@ -53,7 +60,61 @@ def inline_tests(path, text, changed):
             yield f'{path}:{number}: tests go in the crate\'s tests/ folder, not in a #[cfg(test)] block'
 
 
+def version_number(version):
+    return int(re.match(r'r(\d+)', version)[1])
+
+
+def whole_mod_applies(staged, head, baseline):
+    """Whether every line of the mod must pass. `staged` and `head` are its DISTRIBUTION.json records,
+    `head` None before the mod's first commit. The commit that starts a version (a new mod, or a new rN)
+    is exempt, so the commit after it is the one that brings the whole mod to the rule."""
+    if head is None or head['version'] != staged['version']:
+        return False
+    since = baseline.get(staged['mod'])
+    return since is None or version_number(staged['version']) > version_number(since)
+
+
+def all_lines(repo, staged):
+    """line_rules problems on every line of every tracked source file in `repo`, paths relative to it."""
+    out = subprocess.run(['git', 'ls-files'], cwd=repo, capture_output=True, text=True, check=True).stdout
+    for path in out.splitlines():
+        # SKIP expects a folder before book/html/, as in a workspace path.
+        if not SOURCE.search(path) or SKIP.search('/' + path):
+            continue
+        if not staged and not (repo / path).exists():
+            continue
+        text = content(repo, path, staged).decode('utf-8', 'replace')
+        yield from line_rules.problems(path, text, set(range(1, text.count('\n') + 2)))
+
+
+def record(repo, revision):
+    """DISTRIBUTION.json at `revision` (':' is the index), or None when that revision has none."""
+    shown = subprocess.run(['git', 'show', f'{revision}DISTRIBUTION.json'], cwd=repo, capture_output=True, text=True)
+    return json.loads(shown.stdout) if shown.returncode == 0 else None
+
+
+def whole_mod(repo):
+    """The --whole-mod check, on the staged copy of the mod repo `repo`. Returns the exit code."""
+    staged = record(repo, ':')
+    if staged is None or not whole_mod_applies(staged, record(repo, 'HEAD:'), json.loads(BASELINE.read_text())):
+        return 0
+    found = list(all_lines(repo, True))
+    for p in found:
+        print(p, file=sys.stderr)
+    if found:
+        print(f'Line rule: {staged["mod"]} {staged["version"]} is newer than its scripts/line_rule_baseline.json '
+              f'entry, so every line of its source must pass, not only the lines this commit changes.',
+              file=sys.stderr)
+    return 1 if found else 0
+
+
 def self_check():
+    baseline = {'a': 'r5'}
+    assert not whole_mod_applies({'mod': 'a', 'version': 'r5'}, {'mod': 'a', 'version': 'r5'}, baseline)
+    assert whole_mod_applies({'mod': 'a', 'version': 'r6'}, {'mod': 'a', 'version': 'r6'}, baseline)
+    assert not whole_mod_applies({'mod': 'a', 'version': 'r6'}, {'mod': 'a', 'version': 'r5'}, baseline)
+    assert whole_mod_applies({'mod': 'new', 'version': 'r2'}, {'mod': 'new', 'version': 'r2'}, baseline)
+    assert not whole_mod_applies({'mod': 'new', 'version': 'r1'}, None, baseline)
     assert list(inline_tests('mods/x/core/src/a.rs', 'fn a() {}\n#[cfg(test)]\nmod tests {}', {2}))
     assert not list(inline_tests('mods/x/core/src/a.rs', '#[cfg(test)]', set()))
     assert not list(inline_tests('mods/x/core/tests/a.rs', '#[cfg(test)]', {1}))
@@ -113,6 +174,12 @@ if __name__ == '__main__':
         at = args.index('--repo')
         repo = Path(args[at + 1]).resolve()
         del args[at:at + 2]
+    if '--whole-mod' in args:
+        sys.exit(whole_mod(repo))
+    if '--all-lines' in args:
+        listed = list(all_lines(repo, False))
+        print('\n'.join(listed))
+        sys.exit(1 if listed else 0)
     files = tracked(repo, [a for a in args if a != '--staged'])
     if staged and not files:
         sys.exit(0)

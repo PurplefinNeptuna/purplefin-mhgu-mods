@@ -61,7 +61,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   that splits the file first, in its own behaviour-neutral commit. Files already longer
   may only shrink ("Source file size" in docs/DEVELOPMENT.md; the pre-commit hook checks).
   Every added or changed line holds one statement and stays within 120 characters, so never
-  meet the limit by packing code onto fewer lines.
+  meet the limit by packing code onto fewer lines. A mod's next version must pass on every
+  line: the first commit after `start` fixes the whole mod ("Source file size" in docs/DEVELOPMENT.md).
 - **Tests outside source.** Rust tests go in the crate's `tests/` folder (`core/tests/*.rs`), never in a
   `#[cfg(test)]` block inside `src/`. Python and ARM tests stay in the mod's `tests/`. The pre-commit
   hook refuses an added `#[cfg(test)]` line (`scripts/code_rules.py`). WishFinder still has inline
