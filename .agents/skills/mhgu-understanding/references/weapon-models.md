@@ -51,6 +51,7 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 ## Attaching
 
 - `0x288d10(hunter, slot, part)` slot 7 or 8 gets the MOD's file ID from `0x286ac0(hunter, type, slot - 7, model)`: two bases per type, filled on first use at `0x286b18`, plus the model. The lookup `0x152960` and the setter `0x3071f8` are the same code armor uses. Bytes.
+- `0x288e18` calls the setter even when the lookup returned null; only the release at `0x887660` is skipped. So a weapon whose archive lacks piece 1, such as Long Sword 175, gets a null model there and shows none. Bytes.
 - The CTC and CCL gates `0x287128` and `0x287148` are false for slots 7 and 8. Bytes.
 - `0x2893a8` stores the group at part `+0x13a4` and attaches motion lists 0 and 1 by `0x286c2c` (groups 0 and the weapon's), and 2 and 3 by `0x286e28`, with `0x3072b8`. Bytes.
 - `0x2892e8` then stores the display type at part `+0x13a8` and the carry type at `+0x13ac`, and sets one more per-type file by `0x287024(hunter, type)` and `0x3072f8`. All of these use the real model at part `+0x137c`. Bytes.
