@@ -46,7 +46,7 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 - Before writing a native field by hand, find what reads it and what gates that read. If a setter exists, use it. A field that reads back your value has only been stored; World Sharpness Gauge wrote fields nothing consumed in three separate rounds.
 - Use Forge headers and APIs first. When you must go lower, write the verified gap next to the code.
 - Keep PIC and `-nostartfiles` / `-Wl,-z,text` in every Rust/GCC NRO target.
-- Install hooks all-or-nothing, with signature checks before any write and rollback on failure. A pre/post-only entry hook accepts another plugin's Forge hook over its first eight bytes ([Chaining](references/hooks-and-lifetimes.md#chaining-onto-another-plugins-hook)).
+- Install hooks all-or-nothing, with rollback on failure. Before any write, check only the build ID and each hook site's 8 bytes ([Minimal guards](references/hooks-and-lifetimes.md#minimal-guards)).
 - Copy values out of game memory inside the hook; render and log from copies later.
 - Run `python3 scripts/mod_distribution.py check` before every commit.
 - Say exactly what was validated and what was not.
@@ -80,7 +80,7 @@ Topic-specific mistakes live with their topic: native GUI in [Native GUI extensi
 | Rebuilding a release to "promote" it | Promotion ships the existing candidate bytes unchanged (playbook P5). |
 | Trusting a nonzero `Hook` record | Forge returns one even on failure. Check the trampoline bytes and executable mapping. |
 | Hooking a function that starts with `ldr rX,[pc,#N]` | PC-relative instructions break when copied. Pick another site. |
-| Refusing to load because another plugin hooked the same entry | A pre/post-only hook chains onto it. Read the whole function to confirm the hook is only that, then accept the foreign hook. |
+| Refusing to load because another plugin hooked nearby code | Check only the build ID and each hook site's 8 bytes. An entry hook that calls its original accepts the foreign hook. |
 | Reading the local player index from sUserInfo | Use session `0x188ca48` +0x30 (input-and-actions in mhgu-understanding). |
 | Shipping a texture or table extracted from the game | Read it from the user's `app:/nativeNX/` at run time, sized from the file header, because other mods may replace it ([Game files at runtime](references/game-files-at-runtime.md)). |
 | Fixing `check` failures by editing release folders by hand | Use `package NAME --refresh-support` for doc-only changes. |

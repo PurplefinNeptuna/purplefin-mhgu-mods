@@ -5,7 +5,7 @@ Players run our plugins beside these. Each entry says what the mod changes, wher
 ## Rules that hold for all of them
 
 - Never key behaviour off another mod's file name, ini keys, log lines or hook list: they change between builds (KatSmithy's file was renamed once). Detect a plugin by `app:/nativeNX/plugins/NAME.nro` existing, and read its memory only for one pinned build ID ([Plugin bridges](plugin-bridges.md)).
-- Entry hooks that only run before or after the original accept a foreign Forge hook over the first eight bytes ([Hooks and lifetimes](hooks-and-lifetimes.md#chaining-onto-another-plugins-hook)).
+- A plugin checks only the build ID and its hook sites' 8 bytes. An entry hook that calls its original accepts a foreign Forge hook there ([Minimal guards](hooks-and-lifetimes.md#minimal-guards)).
 - Read a foreign NRO's `movw`/`movt` constants and immediates to find its candidate hook sites before a run; they are candidates, not proven sites.
 - Some mods install late (first update, or after a delay). A rule as weak as "install at the first update" loses a guarded site to nobody and wins it from them. WishFinder waits for the foreign hook and installs on top.
 

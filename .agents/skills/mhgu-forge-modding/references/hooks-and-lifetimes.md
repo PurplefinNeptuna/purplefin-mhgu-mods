@@ -8,7 +8,7 @@ Record function purpose, callers, ARM/Thumb state, displaced instructions, argum
 
 Ordinary ARM Forge hooks replace eight bytes with `0xE51FF004` (`ldr pc,[pc,#-4]`) and a detour address. The returned trampoline copies the displaced bytes and appends the same literal branch plus target+8. The pinned implementation copies instructions without a general relocation engine. Choose position-independent pairs or supply an explicitly verified relocation. PC-relative loads, branches, and partial instruction boundaries cannot be copied blindly. Do not infer Thumb safety from an ARM fixture.
 
-Before publication, verify title/build scope, complete supporting signatures, checked address arithmetic, alignment, mapping permissions, nonoverlap, reserved hook ranges (a pre/post-only entry hook [may share a site](#chaining-onto-another-plugins-hook)), and instruction forms. A library filename/build ID is insufficient. Check the returned original pointer, executable mapping, displaced words, return instruction, and continuation.
+Before publication, verify title/build scope, the build ID and each hook site's 8 bytes ([Minimal guards](#minimal-guards)), checked address arithmetic, alignment, mapping permissions, nonoverlap, reserved hook ranges (an entry hook that calls its original [may share a site](#minimal-guards)), and instruction forms. A library filename/build ID is insufficient. Check the returned original pointer, executable mapping, displaced words, return instruction, and continuation.
 
 Forge returns a `Hook` record even when creation fails; nonzero target/detour fields do not prove success. Supply and validate the original output where the installation needs a callable original. All hooks required for one feature must succeed before enabling it.
 
@@ -25,26 +25,33 @@ At `forge_onInit` every plugin is already loaded, so look another plugin up then
 
 `forge_onUpdate`'s argument is `sMain::mDeltaTime` (main+0x68, `forge_plugin_onUpdateHook` in `tools/forge-local/source/forge/plugin.cpp`), a frame count, not seconds: 2.0 a frame at 30 fps. Scale timers by it as frames.
 
-## Chaining onto another plugin's hook
+## Minimal guards
 
-An entry hook that only runs code before or after the original needs no guard against another plugin's Forge hook on the same entry. It must not refuse the site, list it as occupied, or disable itself when a later plugin covers its branch. Forge copies the foreign `ldr pc,[pc,#-4]` and its literal into the new trampoline as a pair, and that pair is position-independent, so the call runs newest hook, older hook, then the game's function from target+8.
+A guard checks only what the plugin's own writes depend on. A wider check refuses whenever another plugin hooks nearby code, so it makes every later mod incompatible.
 
-Read the whole function and your detour before classing a hook this way. All of these must hold:
+- **Once, before any hook:** the program and the 1.4.0 build ID (the GNU note at main+0x172e52c). That proves every offset the plugin calls or reads.
+- **Each hook site:** the 8 bytes the hook replaces, and nothing around them.
+- **Never:** bytes of a function the plugin only calls, or code before or after a site.
+- **A value the code depends on** (an immediate Definitive Edition changes, a stride, a literal): read and check it where it is used. When it differs, that feature stays off.
+- **Offline:** `scripts/verify.py` may compare longer windows against the pinned NSO. They never run in the plugin.
 
-- Every path through the detour calls the original exactly once, with the arguments it received, and returns its result. A detour that skips the original, or changes an argument or the result, is not pre/post-only.
-- It is an entry hook. Interior taps and direct patches depend on the exact bytes they replace.
-- The function's callers and body were read: its return paths, tail calls, and anything branching to entry+4 (P4 step 3).
-- The post part tolerates a foreign hook that skipped the game's function. It must check what it reads rather than assume the body ran.
+A hook site holds the game's 8 bytes, or another plugin's Forge pair: `e51ff004` plus any literal. An entry hook whose detour calls the original on every path accepts that pair. Forge copies the pair into the new trampoline as it stands. The pair is position-independent, so the call runs the newest hook, the older hook, then the game's function from target+8.
 
-All hooks of one feature still install together, so a strict hook in the set refuses for the whole feature. Check each hook on its own and mark only the ones that qualify; a mod's other windows, which are only compared or called through their entry, accept a foreign hook too. `chains` and `window_matches` in `mods/please-do-better/core/src/hooks.rs` mark and check such entries, and its trampoline check accepts the foreign pair Forge copied.
+Such a detour may change an argument or the result. It calls the original once. Its post part checks what it reads, because a foreign hook may have skipped the game's body. It never refuses the site, lists it as occupied, or turns itself off when a later plugin covers its branch.
 
-Check stacking with a real foreign hook on the entry at install, not with any log that merely loads. The direct test swaps a strict build for a lenient one under the same plugin set. On MHGURecomp beside KatLib and UIScale, a World Sharpness Gauge build with exact windows logs `code mismatch`. The same build with chaining windows loads and works.
+These keep the exact 8 bytes, with no foreign pair:
+
+- Interior taps and direct patches, which replace exact instructions.
+- A detour that skips the original on some path, since it would cut out the other plugin's hook.
+- An entry whose first words are replayed by a fixed gateway (Please do Better's `0x381FEC`).
+
+All hooks of one feature still install together, so a strict hook in the set refuses for the whole feature. Read the whole function and the detour before classing a hook (P4 step 3).
+
+Check stacking with a real foreign hook on the entry at install, not with any log that merely loads. On MHGURecomp, the MHGU SDK (Frontier Style weapons) hooks some of our hook sites and functions right after others. It loads first when its folder sorts first.
 
 Install failures log below Forge's shipped `level = error`, so a silent mod may have refused. MHGU DPS Meter (v1.3.1 installed) defers its hooks to after the first update and chains over existing branches, so it lies over ours without reaching our load check.
 
-To find overlaps before a run, compare the ARM `movw`/`movt` constants in a foreign NRO against your windows; these are candidates, not proven hook sites.
-
-What changes is narrow. The window still compares every byte past the first eight, and the build checks stay, so a different game build is still refused. Only the exact pair `e51ff004` plus any literal is accepted in those eight bytes; any other difference is a mismatch. Run the P4 step 3 relocation check against the original NSO bytes, and compare the trampoline against the live words captured just before hooking. `window_matches` in `mods/world-sharpness-gauge/core/src/lib.rs` is the current form, with a fixture covering all four cases. Copy it, since no mod builds against a sibling.
+To find overlaps before a run, compare the addresses a foreign NRO passes to `forge_hook_create` with your hook sites. Some NROs build them with `movw`/`movt`, others with add-immediates, so simulate the registers. These are candidates, not proven hook sites.
 
 ## Sites Forge itself owns
 

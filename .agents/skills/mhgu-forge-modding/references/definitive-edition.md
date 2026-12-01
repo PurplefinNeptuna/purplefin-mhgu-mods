@@ -29,7 +29,7 @@ The FFXIVGenU plugin checks the selector's bytes.
 Its other changes are new jump immediates at sites it already patched.
 No 3.1.1 record falls inside a signature window of any of our mods (every mod's `signatures.rs` windows checked against the IPS diff).
 It keeps `allocations.toml` and its 51 quest files; eight quests changed their files but not their maps or boss records (WishFinder's stand-in rule still applies, read with its `generate_quests.py`).
-A new signature window needs this check: parse the IPS and look for a record inside it.
+A new hook site, or a code word a mod reads, needs this check: parse the IPS and look for a record there.
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 
