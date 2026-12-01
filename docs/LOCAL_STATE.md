@@ -17,7 +17,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
 | Lock-on Target | r7 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r6 accepted on MHGU Recomp |
 | Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
-| Multiplayer Roaming (`online-roaming`) | r16 | READY_TO_DISTRIBUTE, release | Multiplayer, user report; Eden and MHGU Recomp installed |
+| Multiplayer Roaming (`online-roaming`) | r17 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites; manifest.json) | Not run; r16 accepted from a multiplayer user report |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
 | Purple-lib | r35 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r34 on MHGU Recomp and Eden |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
@@ -42,7 +42,7 @@ The rollback for a current build that has no run of its own.
 | Key Quest Markers | r36 (r31 before it) | `build/key-quest-markers/releases/r36/`, `candidates/r36/`, `backups/accepted/key-quest-markers/r31-before-r32/` |
 | Lock-on Target | r6 (r2 before it) | `backups/accepted/lock-on-target/r6-before-r7/`, `candidates/r6/`, `r2/` |
 | Modern Weapon Controls | r14 | `build/modern-weapon-controls/candidates/r14/` |
-| Multiplayer Roaming | r16 | `build/online-roaming/candidates/r16/` |
+| Multiplayer Roaming | r16 | `backups/accepted/online-roaming/r16-before-r17/`, `build/online-roaming/candidates/r16/` |
 | Please do Better | r37 (r31 on Eden, r30 on Ryubing) | `build/please-do-better/candidates/r37/`, `r31/`, `r30/` |
 | Purple-lib | r34 (r33 before it) | `backups/accepted/purple-lib/r34-before-r35/`, `candidates/r34/`, `backups/accepted/purple-lib/r33-before-r34/`, `candidates/r33/`, `r22/`, `r21/`, `r20/`, `r19/`, `r18/`, `r17/`, `r16/` |
 | Purple-lib Tester | r11 | `build/purple-lib-tester/candidates/r11/` |
