@@ -55,5 +55,12 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - The CTC and CCL gates `0x287128` and `0x287148` are false for slots 7 and 8. Bytes.
 - `0x2893a8` stores the group at part `+0x13a4` and attaches motion lists 0 and 1 by `0x286c2c` (groups 0 and the weapon's), and 2 and 3 by `0x286e28`, with `0x3072b8`. Bytes.
 - `0x2892e8` then stores the display type at part `+0x13a8` and the carry type at `+0x13ac`, and sets one more per-type file by `0x287024(hunter, type)` and `0x3072f8`. All of these use the real model at part `+0x137c`. Bytes.
-- Install (`0x289670`, at `0x289758`) hands the weapon unit the piece, group, display type, carry type, model (`+0x1384`) and the four lists (`+0x1390` to `+0x139c`). What display and carry type change on screen is not traced. Bytes for the handoff.
+- Install (`0x289670`, at `0x289758`) hands the weapon unit the piece, group, display type, carry type, the MOD resource (`+0x1384`, which the setter `0x3071f8` stores) and the four lists (`+0x1390` to `+0x139c`). The model number stays at `+0x137c` and `+0x1380`. What display and carry type change on screen is not traced. Bytes.
 - `0x27b918` is hunter `+0x13cc` bit 3 (Prowler); that path goes through `0x2837fc` and `0x28353c` instead. Bytes.
+
+## Weapon color
+
+- Weapon BaseData has `mColorIndex` (Great Sword: byte 18 of a 33-byte file row, runtime `+0x16`). It indexes `table\equipBaseColorData` (`rEquipBaseColorData`, file ID `0xdde3`, in `loc/arc/resident.arc`): 125 rows of three bytes, R, G, B. Row 0 is white. Bytes, the 1.4.0 RomFS.
+- Few weapons use it. 3 of 137 Great Sword rows do: Yukumo Edge 101 and Yukumo Pure Edge 102, which share model 163, and Vulcanis 109 (255, 55, 35). Their archives hold one material and one texture set, so the index tints the model at runtime. Bytes; that it is a tint is inference from the shared model.
+- The resident data manager loads the table into `+0x180` (`0x13caac`). `0x13f670(out, manager, index)` writes a row as RGBA, alpha from a default. Bytes.
+- `0x1270e0(out, data)` calls the data's slot `0x44`, `getColorIndex` (`0xf6d38` for Great Swords), then `0x13f670`. It sits at slot `0x58` of the weapon data vtables (`0x1737974` for Great Swords). Which code applies the color to the hunter's weapon is not traced. Bytes.
