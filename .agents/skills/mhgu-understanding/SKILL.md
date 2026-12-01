@@ -121,6 +121,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 | Pickup and BBQ jingles | [Jingles](references/jingles.md) |
 | Motion sound events (MSS) | [Motion sounds](references/motion-sounds.md) |
 | Sessions, member state, who spawns for whom, travel codes, functions that take an entry hook | [Multiplayer and areas](references/multiplayer-and-areas.md), by address in [Multiplayer findings](references/multiplayer-findings.md) |
+| Text chat: message, senders, routing targets, gates, groups, chat log | [Text chat](references/chat.md) |
 | The game's allocators and what a full one does | [Allocators](references/allocators.md) |
 | ARC, GMD and texture layouts, language codes, how the resource manager shares files | [File formats](references/file-formats.md) |
 | Which tools edit a resource, which wiki `.bt` templates fit | [Resource editing](references/resource-editing.md) |
