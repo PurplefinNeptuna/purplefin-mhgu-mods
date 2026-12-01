@@ -57,9 +57,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   Quote log values verbatim; a number that is not in the log is invented. Quote
   the tester's requirement verbatim too, and build to those words rather than a
   paraphrase. An empty search counts only after the tool finds a known positive.
-- **Short source files.** Under 600 lines, one topic per file. A change that would pass
-  that splits the file first, in its own behaviour-neutral commit. Files already longer
-  may only shrink ("Source file size" in docs/DEVELOPMENT.md; the pre-commit hook checks).
+- **Short source files.** Under 600 lines, one topic per file, with no exceptions. A file at
+  600 or more is split by topic first, in its own behavior-neutral commit, before any commit
+  that touches it ("Source file size" in docs/DEVELOPMENT.md; the pre-commit hook checks).
   Every added or changed line holds one statement and stays within 120 characters, so never
   meet the limit by packing code onto fewer lines. A mod's next version must pass on every
   line: the first commit after `start` fixes the whole mod ("Source file size" in docs/DEVELOPMENT.md).

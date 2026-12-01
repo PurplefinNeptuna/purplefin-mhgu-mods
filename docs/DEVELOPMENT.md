@@ -72,8 +72,9 @@ read the error and the code that raised it before treating it as a rule.
 ## Source file size
 
 A hand-written source file (Rust, C, C++, Python, shell, assembly, JS) stays under 600 lines
-and holds one topic: one screen, one table, one hook family. When a change would push a file
-past 600, split it first, as its own commit with no behaviour change, and then make the change.
+and holds one topic: one screen, one table, one hook family. There are no exceptions. When a
+change would push a file past 600, or touches a file already at 600 or more, split it first,
+as its own commit with no behavior change, and then make the change.
 Split along the topics the file already has (`mods/wishfinder/src/native/` is the model: a
 `mod.rs` with the shared state and helpers, then one file per screen) and never into numbered
 parts. Tests follow the same rule: one test file per area.
@@ -94,17 +95,17 @@ A mod's next version must pass on every line, not only the changed ones.
 newer version, the mod's pre-commit hook checks every tracked source file in full
 (`code_rules.py --whole-mod`). A new mod has no entry, so this applies from its second commit.
 The commit that `start` makes is exempt. The next commit brings the whole mod to the rule.
-That commit changes no behavior, and it may also split files that grow past 600 lines.
+That commit changes no behavior, and it also splits every file of 600 lines or more.
 `python3 scripts/code_rules.py --all-lines --repo mods/NAME` lists what is left to fix.
 Never raise or add an entry in the baseline.
 
-`scripts/code_size_limits.json` lists the files that were already longer, each with its length
-as a ceiling; a mod's own files are listed in that mod's `scripts/code_size_limits.json`, keyed
-from the mod's folder. A listed file may shrink but not grow; when it shrinks, lower its entry in the
-same commit, and remove the entry once the file is under 600. Never raise an entry or add a
-new one. `scripts/code_rules.py` checks this in the pre-commit hook (`python3
-scripts/code_rules.py` checks every tracked file; `--repo mods/NAME` reads a mod's own repo). Generated and third-party trees (`vendor/`,
-`tools/`, mdBook's `book/html/`, rendered test assets) are exempt.
+`scripts/code_rules.py` refuses a staged file of 600 lines or more in the pre-commit hook, and
+in a mod newer than its baseline it refuses every such file in the mod (`python3
+scripts/code_rules.py` checks every tracked file; `--repo mods/NAME` reads a mod's own repo).
+Some files written before this rule are still longer; each is split before its next change. A
+mod's old `scripts/code_size_limits.json` is no longer read: delete it in the commit that splits
+its last long file. Generated and third-party trees (`vendor/`, `tools/`, mdBook's `book/html/`,
+rendered test assets) are not hand-written and are not checked.
 
 ## Native implementation rules
 

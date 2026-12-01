@@ -5,16 +5,15 @@ Usage: code_rules.py [--staged] [--repo DIR] [FILE...]
   --staged    check the staged copy of each file (the pre-commit hook)
   --repo DIR  the git repo FILE paths are relative to: a mod's own submodule (default: the workspace)
   no FILE     check every tracked source file
-A file over LIMIT lines is refused unless a scripts/code_size_limits.json lists it: the workspace's,
-or for a file under mods/NAME/ that mod's own, keyed from the mod's folder. A listed file may not grow
-past its entry, and when it shrinks the entry must come down with it, so the list only falls.
+A file of LIMIT lines or more is refused, with no exceptions: split it by topic before the commit.
 Every line the commit adds or changes must also pass `line_rules`, so a file cannot meet its limit
 by packing code onto fewer lines. Tests stay out of source files: an added or changed
 `#[cfg(test)]` line is refused outside a `tests/` folder (AGENTS.md, "Tests outside source").
 
   --whole-mod (with --repo, the mod pre-commit hook) once a mod is on a version newer than its entry in
               scripts/line_rule_baseline.json, or is a new mod with no entry, every line of every tracked
-              source file must pass `line_rules`. The commit that starts a version is exempt.
+              source file must pass `line_rules` and stay under LIMIT lines. The commit that starts a
+              version is exempt.
   --all-lines list every line of every tracked source file that fails `line_rules`, without deciding
 """
 import json
@@ -30,22 +29,14 @@ SOURCE = re.compile(r'\.(rs|c|cc|cpp|h|hpp|py|S|s|sh|js|ts|lua)$')
 # Generated or third-party: mdBook output, rendered test assets, vendored and tool trees.
 SKIP = re.compile(r'(^|/)(vendor|third_party)/|^tools/|/book/html/|/tests/oracle/assets/')
 ROOT = Path(__file__).resolve().parent.parent
-LIMITS = ROOT / 'scripts/code_size_limits.json'
 # Each mod's version when the line rule began to cover whole mods; only later versions must pass on every line.
 BASELINE = ROOT / 'scripts/line_rule_baseline.json'
 
 
-def problems(lines, limits):
+def problems(lines):
     for path, count in sorted(lines.items()):
-        ceiling = limits.get(path)
-        if ceiling is None:
-            if count >= LIMIT:
-                yield f'{path}: {count} lines (limit {LIMIT}); split it by topic before adding more'
-        elif count > ceiling:
-            yield f'{path}: {count} lines, over its ceiling of {ceiling}; split it rather than grow it'
-        elif count < ceiling:
-            fix = 'remove its entry' if count < LIMIT else f'set its entry to {count}'
-            yield f'{path}: shrank to {count} lines; {fix} in its scripts/code_size_limits.json'
+        if count >= LIMIT:
+            yield f'{path}: {count} lines (limit {LIMIT}); split it by topic first, in its own commit'
 
 
 INLINE_TEST = re.compile(r'^\s*#\[cfg\(test\)\]')
@@ -75,7 +66,7 @@ def whole_mod_applies(staged, head, baseline):
 
 
 def all_lines(repo, staged):
-    """line_rules problems on every line of every tracked source file in `repo`, paths relative to it."""
+    """line_rules and size problems on every tracked source file in `repo`, paths relative to it."""
     out = subprocess.run(['git', 'ls-files'], cwd=repo, capture_output=True, text=True, check=True).stdout
     for path in out.splitlines():
         # SKIP expects a folder before book/html/, as in a workspace path.
@@ -84,6 +75,7 @@ def all_lines(repo, staged):
         if not staged and not (repo / path).exists():
             continue
         text = content(repo, path, staged).decode('utf-8', 'replace')
+        yield from problems({path: count(repo, path, staged)})
         yield from line_rules.problems(path, text, set(range(1, text.count('\n') + 2)))
 
 
@@ -103,7 +95,7 @@ def whole_mod(repo):
         print(p, file=sys.stderr)
     if found:
         print(f'Line rule: {staged["mod"]} {staged["version"]} is newer than its scripts/line_rule_baseline.json '
-              f'entry, so every line of its source must pass, not only the lines this commit changes.',
+              f'entry, so every source file must pass, not only the lines this commit changes.',
               file=sys.stderr)
     return 1 if found else 0
 
@@ -119,20 +111,9 @@ def self_check():
     assert not list(inline_tests('mods/x/core/src/a.rs', '#[cfg(test)]', set()))
     assert not list(inline_tests('mods/x/core/tests/a.rs', '#[cfg(test)]', {1}))
     assert not list(inline_tests('mods/x/tests/hooks-harness/src/lib.rs', '#[cfg(test)]', {1}))
-    limits = {'a.rs': 700}
-    assert not list(problems({'a.rs': 700, 'b.rs': 599}, limits))
-    assert len(list(problems({'a.rs': 701, 'b.rs': 600}, limits))) == 2
-    assert 'remove its entry' in next(problems({'a.rs': 500}, limits))
+    assert not list(problems({'b.rs': 599}))
+    assert len(list(problems({'a.rs': 1400, 'b.rs': 600}))) == 2
     assert SKIP.search('mods/x/vendor/y.rs') and SKIP.search('mods/p/book/html/book.js') and not SKIP.search('mods/x/src/a.rs')
-
-
-def load_limits():
-    """Every ceiling keyed by workspace path: the workspace's own and each checked-out mod's."""
-    limits = json.loads(LIMITS.read_text())
-    for own in ROOT.glob('mods/*/scripts/code_size_limits.json'):
-        prefix = own.parent.parent.relative_to(ROOT).as_posix() + '/'
-        limits.update({prefix + p: n for p, n in json.loads(own.read_text()).items()})
-    return limits
 
 
 def tracked(repo, paths):
@@ -183,12 +164,8 @@ if __name__ == '__main__':
     files = tracked(repo, [a for a in args if a != '--staged'])
     if staged and not files:
         sys.exit(0)
-    limits = load_limits()
-    # A listed file that was deleted or moved leaves its entry behind.
-    gone = [p for p in limits if not (ROOT / p).exists()]
-    found = [f'{p}: no longer exists; remove its entry' for p in gone]
     # A tracked file deleted in the working tree has nothing to count.
-    found += list(problems({p: count(repo, r, staged) for p, r in files.items() if staged or (repo / r).exists()}, limits))
+    found = list(problems({p: count(repo, r, staged) for p, r in files.items() if staged or (repo / r).exists()}))
     lines = list(dense(repo, files, staged))
     for p in found + lines:
         print(p, file=sys.stderr)
