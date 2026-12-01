@@ -13,7 +13,7 @@ An IPS32 file for main (`FB08F1D20FD1204FE7070672777F869B.ips`, file offset - 0x
 | `0x3bb318` star board fill (`board_put`) | `e28ff790` both | `tour_board` puts its Harvest Tours and ported quests first and returns 0; the fill's own code follows | Village Quests in Hub r7 accepts it and flips around the fill's three callers; r6 refuses it |
 | `0xb80fd0` atlas lookup | `e28ff771` both | To +0xabfd8; stub +0x3614 / +0x3a64, handler +0xd47c / +0xdbbc, the same code; claims only ids with top 24 bits `0x4d4800` | WishFinder accepts it and still gets the game's record for ids 9 and 21 |
 | `0x19443c` item obtained bit | `e28ff798` / `e28ff799` | To +0x7f444 / +0xbf444; stub +0x4344 / +0x47dc, handler +0x8ad0 / +0x9148, the same code; replaces the function | WishFinder r147 accepts both |
-| `0x6fcebc` smithy picker | `e3005bf5` both | Raises the last item id from 2989 to 3061 | WishFinder accepts it |
+| `0x6fcebc` smithy picker | `e3005bf5` both | Raises the last item id from 2989 to 3061 | WishFinder checks this word at start and accepts it; 2.0.0's `#0xbed` keeps it off |
 | `0x3a3874` capture and break record | `e28ff790` both | 3.0.0 handler +0x9458 serves its monsters from `mhgu_de/*.bin` | Read by WishFinder's table builders |
 | `0x152960` file lookup by ID | `e28ff79a` both | 3.0.0 handler +0x71d8 through the stub at +0x148; returns 0 below ID `0x10700` and serves only its packages' `FILE` chunks | |
 | `0xac0ec` dropped-material carve pick | `e28ff79c` both | | |
