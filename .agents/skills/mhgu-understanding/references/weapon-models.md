@@ -61,6 +61,9 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 ## Weapon color
 
 - Weapon BaseData has `mColorIndex` (Great Sword: byte 18 of a 33-byte file row, runtime `+0x16`). It indexes `table\equipBaseColorData` (`rEquipBaseColorData`, file ID `0xdde3`, in `loc/arc/resident.arc`): 125 rows of three bytes, R, G, B. Row 0 is white. Bytes, the 1.4.0 RomFS.
-- Few weapons use it. 3 of 137 Great Sword rows do: Yukumo Edge 101 and Yukumo Pure Edge 102, which share model 163, and Vulcanis 109 (255, 55, 35). Their archives hold one material and one texture set, so the index tints the model at runtime. Bytes; that it is a tint is inference from the shared model.
+- Few weapons use it. 3 of 137 Great Sword rows do: Yukumo Edge 101 and Yukumo Pure Edge 102, which share model 163, and Vulcanis 109 (255, 55, 35). Their archives hold one material and one texture set. Bytes.
 - The resident data manager loads the table into `+0x180` (`0x13caac`). `0x13f670(out, manager, index)` writes a row as RGBA, alpha from a default. Bytes.
-- `0x1270e0(out, data)` calls the data's slot `0x44`, `getColorIndex` (`0xf6d38` for Great Swords), then `0x13f670`. It sits at slot `0x58` of the weapon data vtables (`0x1737974` for Great Swords). Which code applies the color to the hunter's weapon is not traced. Bytes.
+- `0x1270e0(out, data)` calls the data's slot `0x44`, `getColorIndex` (`0xf6d38` for Great Swords), then `0x13f670`. It sits at slot `0x58` of the weapon data vtables (`0x1737974` for Great Swords). Bytes.
+- `0xdb3e0(out, item, alpha)` is an equipment item's color, by its kind (`[item+4] & 31`); a weapon's comes from `0x1270e0`. Bytes.
+- `0x28799c(hunter, slot)` sets a part's colors; `0x288af8` calls it after install, and `0x289b0c` to `0x289c70` call it for every slot. For slots 7 and 8 (`0x287a0c`) it gets the carried weapon item with `0xdf814(equipment + 4, 0)`, its color with `0xdb3e0`, and stores it with `0x53ae0c(part, &rgba, 3)` as the part's color 3. Bytes.
+- Color 3 tints a weapon drawn with unlit materials (`nDraw::MaterialConstant`); with the stock lit materials it shows no tint. Run: a skin on Vulcanis turned red only in Unlit.
