@@ -33,6 +33,20 @@ Source: [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wish
 
 Replaces weapon crafting, upgrades and armor crafting. It hooks the smithy update `0x6f1ae8` in its `forge_onInit`, only if the entry still has its original bytes. It leaves smithy state 5 and state 7 with +0x5c below 7 to the game. Written in Rust; its wish list, lines, levels and armor pieces live in its image at offsets that move per release (0.50, 0.55, 0.59, 0.60 are mapped). Layout and the update procedure: [the bridge](../../../../mods/wishfinder-mwt-bridge/docs/worked/mwt-bridge.md), `scripts/mwt_layout.py`.
 
+## MHGU SDK (Frontier Style weapons)
+
+`mhgu-sdk.nro` (build ID 559686b6, forge-rs 1.5.0) is the framework under eight plugins: Magnet Spike, Tonfa and six Extreme movesets. Read from its NROs and a MHGU Recomp run on 2026-12-01.
+
+- It calls `forge_hook_create` on about 160 game sites and checks no bytes first, so a hook of ours on the same entry stacks in either order. Its weapon plugins hook about 25 more.
+- Several targets are built with `add` from another site's offset, so a `movw`/`movt` scan misses them. Simulate the adds up to each `forge_hook_create` call to list them.
+- It hooks `0x2ecefc`, command eligibility. Modern Weapon Controls holds that site strictly and turns its remap off (`Control hook changed`).
+- It draws the smithy's top menu from a stack copy of the game's four rows plus its own at 3. Its smithy hook routes A on rows 3 and 4. WishFinder r151 adds its row from the panel's body `0x592ffc`.
+- It hooks both World Sharpness Gauge sharpness functions, `0x29cdfc` and `0x2ad288`. The gauge drew normally beside it.
+- Damage Numbers' hooks sit next to its own (`0x9d67c` ends at `0x9d6f8`) without overlap, and the numbers showed in a quest with Magnet Spike.
+- It saves its own JSON in the save folder and imports no mutex call, so it writes without the game's save lock.
+
+Source: its NROs, `recomplog.txt` of that run, [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md#the-mhgu-sdk).
+
 ## Free Transmog
 
 Free Transmog 1.7.3 (`free_transmog.nro`) adds a transmog screen to the item box and the smithy. Its `forge_onInit` checks the original first words of every site it hooks, the smithy update `0x6f1ae8` included. On any mismatch it installs no hook at all. A plugin that hooks `0x6f1ae8` must therefore install after it.

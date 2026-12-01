@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current version: **3.1.0** (tag `v3.1.0`, commit `bd3785d`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold 3.0.0; its `mhgu-de-install.json` names the release. Other versions write other words, so never carry a site or count across versions.
+Current version: **3.1.1** (tag `v3.1.1`, commit `67b8914`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -20,7 +20,16 @@ An IPS32 file for main (`FB08F1D20FD1204FE7070672777F869B.ips`, file offset - 0x
 | `0x15339c` resource path formatter | `e28ff799` / `e28ff79a` | First word replaced, so that entry cannot take a Forge hook | Skin Loader hooks the `sprintf` site `0x153b60` instead |
 | `0x12e7e0` | none / `e28ff79a` | `gear_rapidshot` (`module/gear_hooks.txt`) | |
 
-It leaves the start code `0x3ad988`, the pop file choice `0x31a404` and `0x3a8ccc` alone. A new signature window needs this check: parse the IPS and look for a record inside it.
+It leaves the start code `0x3ad988`, the pop file choice `0x31a404` and `0x3a8ccc` alone.
+
+3.1.1's IPS has 324 records.
+It writes the same words as 3.1.0 at every site in the table above.
+Its battle theme hooks moved off the selector `0x4e60d4` to the selector's four calls: `0x4de1bc`, `0x4e4524`, `0x4e567c` and `0x4e5b00` (`module/bgm.c`).
+The FFXIVGenU plugin checks the selector's bytes.
+Its other changes are new jump immediates at sites it already patched.
+No 3.1.1 record falls inside a signature window of any of our mods (every mod's `signatures.rs` windows checked against the IPS diff).
+It keeps `allocations.toml` and its 51 quest files; eight quests changed their files but not their maps or boss records (WishFinder's stand-in rule still applies, read with its `generate_quests.py`).
+A new signature window needs this check: parse the IPS and look for a record inside it.
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 
