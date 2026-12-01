@@ -37,7 +37,8 @@ What to do:
 
 - **Find your coordinate space once per frame.** Damage Numbers is the worked example ([crop and projection](../../../../mods/damage-numbers/docs/worked/damage-view.md)). It detects Recomp by the zero `CmdBuffer.Data` after NewFrame and uses Forge's display size there; elsewhere it uses the applied crop. When the projection's shape differs from the display by more than 2%, it places the picture as the largest centred rectangle of that shape.
 - **Zero m[8]/m[9] before projecting** a world point with the game's projection. The game leaves them 0, and Recomp's FSR puts jitter there, which makes overlay text shake.
-- **Never write through `ImVector::Data`.** Pass offsets to ImGui calls instead. Damage Numbers' vertex edits land on the null page on Recomp, so its Wilds and Rise styles lose their outline stretch there (not fixed).
+- **Never write through `ImVector::Data` on Recomp.** Recomp backs the null page with memory, so the write lands at guest addresses near 0 instead of faulting (`forge_guest_fault` in its `runtime/forge.c` only logs it). Pass offsets to ImGui calls instead.
+- **Offset text by whole pixels.** `ImFont::RenderText` truncates the text origin (`IM_TRUNC`, `imgui_draw.cpp`), so a fractional offset flips between 0 and 1 px as the text moves. Damage Numbers keeps its fractional vertex shift on Forge and draws whole-pixel outline copies when `render::host_lists` sees host lists.
 - **Free every ImGui object you create**, or the shared Recomp pool drains. Use `mods/imgui-meter` to count mints and frees per plugin.
 - **Do not hook the ImGui implementation** to observe other plugins: Recomp's HLE stubs are not functions, so Forge refuses the hook. Rewrite the plugin's own `R_ARM_JUMP_SLOT` instead (imgui-meter, KatSmithy bridge).
 
@@ -80,7 +81,7 @@ Other people's plugins differ by host too. KatLib and UIScale load on MHGURecomp
 | Importing MHGURecomp's extra calls (`forge_input_getMouse`, `setKeybind`, `isMenuOpen`) | Stock Forge does not export them, so the import check fails on Switch and emulators. No optional-import method is researched. |
 | Placing ImGui drawing from HUD node positions, or cutting a HUD sprite with a scissor | gu-native and UIScale move HUD quads after the game draws them. Use the sprite's own geometry at its draw ([HUD movers](gui-masks-and-movers.md#hud-movers-gu-native-and-uiscale)). |
 | Treating Forge's `io.DisplaySize` as the game's picture | It is the swapchain (Switch), the window surface (MHGURecomp) or the whole window with a letterboxed picture inside (gu-native) ([Runtimes](#imgui-on-each-host)). |
-| Writing through `ImDrawList` `VtxBuffer.Data` or other `ImVector` data | On MHGURecomp and gu-native those read 0 (guest mirrors), so the write hits the null page. Pass offsets to ImGui calls. |
+| Writing through `ImDrawList` `VtxBuffer.Data` or other `ImVector` data | On MHGURecomp and gu-native those read 0 (guest mirrors), so the write hits the null page, which Recomp backs with memory. Pass whole-pixel offsets to ImGui calls. |
 | Creating ImGui objects every frame without destroying them | MHGURecomp shares one 8192-slot mirror pool among all plugins; when it fills, every plugin's drawing stops. Count with `mods/imgui-meter`. |
 | Using `i32::saturating_add`/`saturating_sub` | They compile to QADD/QSUB, which Ryubing 1.3.3 cannot run, and `-dsp` does not stop them in ARM mode. Use plain or u32-capped arithmetic and gate the build ([Diagnostics](diagnostics.md)). |
 | Laying out ImGui text to Roboto's widths only | MHGURecomp falls back to a wider font. Measure and fall back to smaller sizes ([Rendering](rendering-and-settings.md#fonts-and-text-fit)). |
