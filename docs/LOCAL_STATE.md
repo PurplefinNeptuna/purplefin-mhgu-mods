@@ -15,7 +15,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Damage Numbers | r49 | DEVELOPMENT candidate (no vertex writes on MHGU Recomp; line rule) | Accepted on MHGU Recomp; r48 PUBLISHED |
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
-| Lock-on Target | r6 | PUBLISHED, GitHub release | MHGU Recomp |
+| Lock-on Target | r7 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r6 accepted on MHGU Recomp |
 | Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
 | Multiplayer Roaming (`online-roaming`) | r16 | READY_TO_DISTRIBUTE, release | Multiplayer, user report; Eden and MHGU Recomp installed |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
@@ -40,7 +40,7 @@ The rollback for a current build that has no run of its own.
 | --- | --- | --- |
 | Damage Numbers | r49 (r38 on Eden) | `candidates/r49/`, `backups/accepted/damage-numbers/r48-before-r49/`, `candidates/r48/`, `r47/`, `r42/`, `r38-accepted/` |
 | Key Quest Markers | r36 (r31 before it) | `build/key-quest-markers/releases/r36/`, `candidates/r36/`, `backups/accepted/key-quest-markers/r31-before-r32/` |
-| Lock-on Target | r6 (r2 before it) | `build/lock-on-target/releases/r6/`, `candidates/r6/`, `r2/` |
+| Lock-on Target | r6 (r2 before it) | `backups/accepted/lock-on-target/r6-before-r7/`, `candidates/r6/`, `r2/` |
 | Modern Weapon Controls | r14 | `build/modern-weapon-controls/candidates/r14/` |
 | Multiplayer Roaming | r16 | `build/online-roaming/candidates/r16/` |
 | Please do Better | r37 (r31 on Eden, r30 on Ryubing) | `build/please-do-better/candidates/r37/`, `r31/`, `r30/` |
