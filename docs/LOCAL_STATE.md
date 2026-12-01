@@ -22,7 +22,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r35 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r34 on MHGU Recomp and Eden |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
-| Skin Loader | r63 | DEVELOPMENT candidate (player sync in a chat line, works beside the MHGU SDK), with a `-fast` package | Not run; r54 accepted on MHGU Recomp |
+| Skin Loader | r64 | DEVELOPMENT candidate (sync line holds only two IDs; sent on join and Mod Options close), with a `-fast` package | r63 ran beside the MHGU SDK; r54 accepted on MHGU Recomp |
 | Village Quests in Hub | r7 | READY_TO_DISTRIBUTE, release | Accepted on Eden beside MHGU Definitive Edition 3.1.0 and without it |
 | WishFinder (was Wishlist) | r152 | DEVELOPMENT candidate (start-up checks only the build ID, hook sites and picker; row beside the MHGU SDK) | Not run; r150 accepted on MHGU Recomp and Eden. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
