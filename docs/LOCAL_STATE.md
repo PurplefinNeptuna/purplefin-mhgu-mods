@@ -22,7 +22,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r35 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r34 on Eden |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
-| Skin Loader | r70 | DEVELOPMENT candidate (Hunters page, one Skin lighting row, Hide sheathed weapons in the mask apply), with a `-fast` package | Not run; r69 hid nothing; r67 accepted on MHGU Recomp |
+| Skin Loader | r71 | DEVELOPMENT candidate (r70 with hide-weapon diagnostics), with a `-fast` package | Not run; r70 missed a joined player; r67 accepted on MHGU Recomp |
 | Village Quests in Hub | r8 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
 | WishFinder (was Wishlist) | r152 | DEVELOPMENT candidate (start-up checks only the build ID, hook sites and picker; row beside the MHGU SDK) | Accepted on MHGU Recomp beside the MHGU SDK; r150 on Eden. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
