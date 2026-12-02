@@ -15,18 +15,18 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Damage Numbers | r49 | DEVELOPMENT candidate (no vertex writes on MHGU Recomp; line rule) | Accepted on MHGU Recomp; r48 PUBLISHED |
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
-| Lock-on Target | r7 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r6 accepted on MHGU Recomp |
+| Lock-on Target | r7 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
-| Multiplayer Roaming (`online-roaming`) | r17 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites; manifest.json) | Not run; r16 accepted from a multiplayer user report |
+| Multiplayer Roaming (`online-roaming`) | r17 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
-| Purple-lib | r35 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r34 on MHGU Recomp and Eden |
+| Purple-lib | r35 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r34 on Eden |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
-| Skin Loader | r64 | DEVELOPMENT candidate (sync line holds only two IDs; sent on join and Mod Options close), with a `-fast` package | r63 ran beside the MHGU SDK; r54 accepted on MHGU Recomp |
-| Village Quests in Hub | r8 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r7 accepted on Eden beside MHGU Definitive Edition 3.1.0 and without it |
-| WishFinder (was Wishlist) | r152 | DEVELOPMENT candidate (start-up checks only the build ID, hook sites and picker; row beside the MHGU SDK) | Not run; r150 accepted on MHGU Recomp and Eden. Needs Key Quest Markers r20+ |
+| Skin Loader | r64 | DEVELOPMENT candidate (sync line holds only two IDs; sent on join and Mod Options close), with a `-fast` package | Accepted on MHGU Recomp beside the MHGU SDK |
+| Village Quests in Hub | r8 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
+| WishFinder (was Wishlist) | r152 | DEVELOPMENT candidate (start-up checks only the build ID, hook sites and picker; row beside the MHGU SDK) | Accepted on MHGU Recomp beside the MHGU SDK; r150 on Eden. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
-| World Sharpness Gauge | r71 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Not run; r70 PUBLISHED, MHGU Recomp; r68 on Eden and Ryubing |
+| World Sharpness Gauge | r71 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r70 PUBLISHED; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
 
 Ryujinx and Switch hardware are unconfirmed for every mod unless its
@@ -40,18 +40,18 @@ The rollback for a current build that has no run of its own.
 | --- | --- | --- |
 | Damage Numbers | r49 (r38 on Eden) | `candidates/r49/`, `backups/accepted/damage-numbers/r48-before-r49/`, `candidates/r48/`, `r47/`, `r42/`, `r38-accepted/` |
 | Key Quest Markers | r36 (r31 before it) | `build/key-quest-markers/releases/r36/`, `candidates/r36/`, `backups/accepted/key-quest-markers/r31-before-r32/` |
-| Lock-on Target | r6 (r2 before it) | `backups/accepted/lock-on-target/r6-before-r7/`, `candidates/r6/`, `r2/` |
+| Lock-on Target | r7 (r6 before it) | `candidates/r7/`, `backups/accepted/lock-on-target/r6-before-r7/`, `candidates/r6/`, `r2/` |
 | Modern Weapon Controls | r14 | `build/modern-weapon-controls/candidates/r14/` |
-| Multiplayer Roaming | r16 | `backups/accepted/online-roaming/r16-before-r17/`, `build/online-roaming/candidates/r16/` |
+| Multiplayer Roaming | r17 (r16 before it) | `candidates/r17/`, `backups/accepted/online-roaming/r16-before-r17/`, `build/online-roaming/candidates/r16/` |
 | Please do Better | r37 (r31 on Eden, r30 on Ryubing) | `build/please-do-better/candidates/r37/`, `r31/`, `r30/` |
-| Purple-lib | r34 (r33 before it) | `backups/accepted/purple-lib/r34-before-r35/`, `candidates/r34/`, `backups/accepted/purple-lib/r33-before-r34/`, `candidates/r33/`, `r22/`, `r21/`, `r20/`, `r19/`, `r18/`, `r17/`, `r16/` |
+| Purple-lib | r35 (r34 before it) | `candidates/r35/`, `backups/accepted/purple-lib/r34-before-r35/`, `candidates/r34/`, `backups/accepted/purple-lib/r33-before-r34/`, `candidates/r33/`, `r22/`, `r21/`, `r20/`, `r19/`, `r18/`, `r17/`, `r16/` |
 | Purple-lib Tester | r11 | `build/purple-lib-tester/candidates/r11/` |
 | Shared Urgent Quests | r2 | `build/shared-urgent-quests/candidates/r2/` |
-| Skin Loader | r50 (r49 before it) | `backups/accepted/skin-loader/r50-before-r51/release/`, `candidates/r50/`, `backups/accepted/skin-loader/r49-before-r50/release/`, `backups/accepted/skin-loader/r49-withdrawn/`, `backups/accepted/skin-loader/r35-before-r36/`, `candidates/r27/`, `backups/accepted/skin-loader/r18-before-r19/`, `candidates/r18/` |
-| Village Quests in Hub | r7 (r6 before it) | `backups/accepted/village-quests-in-hub/r7-before-r8/`, `candidates/r7/`, `r6/` |
-| WishFinder | r150 (r149 before it) | `backups/accepted/wishfinder/r150-before-r151/`, `build/wishfinder/candidates/r150/`, `backups/accepted/wishfinder/r149-before-r150/`, `build/wishfinder/candidates/r149/`, `r148/`, `r147/`, `r146/`, `r145/`, `r134/`, `r131/`, `r127/`, `r122/`, `r119/`, `r114/`, `r111/`, `r107/`, `r105/`, `r103/`, `r102/`, `r92/`, `r86/`, `r85/`, `r82/`, `r76/`, `r72/` |
+| Skin Loader | r64 (r50 the last release) | `candidates/r64/`, `backups/accepted/skin-loader/r50-before-r51/release/`, `candidates/r50/`, `backups/accepted/skin-loader/r49-before-r50/release/`, `backups/accepted/skin-loader/r49-withdrawn/`, `backups/accepted/skin-loader/r35-before-r36/`, `candidates/r27/`, `backups/accepted/skin-loader/r18-before-r19/`, `candidates/r18/` |
+| Village Quests in Hub | r8 (r7 before it) | `candidates/r8/`, `backups/accepted/village-quests-in-hub/r7-before-r8/`, `candidates/r7/`, `r6/` |
+| WishFinder | r152 (r150 before it) | `build/wishfinder/candidates/r152/`, `backups/accepted/wishfinder/r150-before-r151/`, `build/wishfinder/candidates/r150/`, `backups/accepted/wishfinder/r149-before-r150/`, `build/wishfinder/candidates/r149/`, `r148/`, `r147/`, `r146/`, `r145/`, `r134/`, `r131/`, `r127/`, `r122/`, `r119/`, `r114/`, `r111/`, `r107/`, `r105/`, `r103/`, `r102/`, `r92/`, `r86/`, `r85/`, `r82/`, `r76/`, `r72/` |
 | WishFinder bridge for My Weapon Tree | r11 | `build/wishfinder-mwt-bridge/candidates/r11/`, `r10/` |
-| World Sharpness Gauge | r70 (r68 on Eden and Ryubing) | `backups/accepted/world-sharpness-gauge/r70-before-r71/`, `candidates/r70/`, `r68/` |
+| World Sharpness Gauge | r71 (r70 before it; r68 on Eden and Ryubing) | `candidates/r71/`, `backups/accepted/world-sharpness-gauge/r70-before-r71/`, `candidates/r70/`, `r68/` |
 
 Older accepted C++ builds: `build/modern-weapon-controls/candidates/r10/`,
 `build/please-do-better/candidates/r23/` and `r17-config1/`.
