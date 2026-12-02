@@ -24,7 +24,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r73 | READY_TO_DISTRIBUTE, release (Hunters page, one Skin lighting row, Hide sheathed weapons), with a `-fast` package | Accepted on MHGU Recomp |
 | Village Quests in Hub | r8 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
-| WishFinder (was Wishlist) | r153 | DEVELOPMENT, candidate (Wishlist button: R Stick or L Stick) | NOT RUN; r152 accepted on MHGU Recomp beside the MHGU SDK. Needs Key Quest Markers r20+ |
+| WishFinder (was Wishlist) | r153 | READY_TO_DISTRIBUTE, release (Wishlist button: R Stick or L Stick) | Accepted on Eden; r152 on MHGU Recomp beside the MHGU SDK. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
 | World Sharpness Gauge | r71 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
@@ -49,7 +49,7 @@ The rollback for a current build that has no run of its own.
 | Shared Urgent Quests | r2 | `build/shared-urgent-quests/candidates/r2/` |
 | Skin Loader | r73 (r50 before it) | `build/skin-loader/releases/r73/`, `candidates/r72/`, `candidates/r67/`, `candidates/r65/`, `candidates/r64/`, `backups/accepted/skin-loader/r50-before-r51/release/`, `candidates/r50/`, `backups/accepted/skin-loader/r49-before-r50/release/`, `backups/accepted/skin-loader/r49-withdrawn/`, `backups/accepted/skin-loader/r35-before-r36/`, `candidates/r27/`, `backups/accepted/skin-loader/r18-before-r19/`, `candidates/r18/` |
 | Village Quests in Hub | r8 (r7 before it) | `build/village-quests-in-hub/releases/r8/`, `backups/accepted/village-quests-in-hub/r7-before-r8/`, `candidates/r7/`, `r6/` |
-| WishFinder | r152 (r150 before it) | `backups/accepted/wishfinder/r152-before-r153/`, `build/wishfinder/candidates/r152/`, `backups/accepted/wishfinder/r150-before-r151/`, `build/wishfinder/candidates/r150/`, `backups/accepted/wishfinder/r149-before-r150/`, `build/wishfinder/candidates/r149/`, `r148/`, `r147/`, `r146/`, `r145/`, `r134/`, `r131/`, `r127/`, `r122/`, `r119/`, `r114/`, `r111/`, `r107/`, `r105/`, `r103/`, `r102/`, `r92/`, `r86/`, `r85/`, `r82/`, `r76/`, `r72/` |
+| WishFinder | r153 (r152 before it) | `build/wishfinder/releases/r153/`, `backups/accepted/wishfinder/r152-before-r153/`, `build/wishfinder/candidates/r152/`, `backups/accepted/wishfinder/r150-before-r151/`, `build/wishfinder/candidates/r150/`, `backups/accepted/wishfinder/r149-before-r150/`, `build/wishfinder/candidates/r149/`, `r148/`, `r147/`, `r146/`, `r145/`, `r134/`, `r131/`, `r127/`, `r122/`, `r119/`, `r114/`, `r111/`, `r107/`, `r105/`, `r103/`, `r102/`, `r92/`, `r86/`, `r85/`, `r82/`, `r76/`, `r72/` |
 | WishFinder bridge for My Weapon Tree | r11 | `build/wishfinder-mwt-bridge/candidates/r11/`, `r10/` |
 | World Sharpness Gauge | r71 (r70 before it; r68 on Eden and Ryubing) | `build/world-sharpness-gauge/releases/r71/`, `backups/accepted/world-sharpness-gauge/r70-before-r71/`, `candidates/r70/`, `r68/` |
 
