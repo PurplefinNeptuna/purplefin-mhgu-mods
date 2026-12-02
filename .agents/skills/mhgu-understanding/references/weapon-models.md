@@ -58,6 +58,15 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - Install (`0x289670`, at `0x289758`) hands the weapon unit the piece, group, display type, carry type, the MOD resource (`+0x1384`, which the setter `0x3071f8` stores) and the four lists (`+0x1390` to `+0x139c`). The model number stays at `+0x137c` and `+0x1380`. What display and carry type change on screen is not traced. Bytes.
 - `0x27b918` is hunter `+0x13cc` bit 3 (Prowler); that path goes through `0x2837fc` and `0x28353c` instead. Bytes.
 
+## Hiding parts
+
+- Hunter parts 0 to 8 sit at `+0x2384 + slot * 4`. A part draws while bit 11 of its `+0xc` is set; the DTI `Draw` getter `0x8881c4` reads that bit as byte `+0xd` bit 3. Bytes.
+- `0x27bdd8(hunter, apply)`: with `apply` 1 it sets each part's draw bit from the u16 at hunter `+0x2464`, one bit per part, set to hide. Its only caller is `0x27bd80` in `0x27bce0`. Bytes.
+- `0x27bce0` is reached from vtable slot 10 of `uPlayerLobby` (`0x28cdcc`) and of every `uPlayerQuestNN` (`0x29c368`), and through thunks from `uPlayerPreview` and `uOtomoLobby`. That slot 10 is the per-frame update is inference from its code. Bytes, DTI vtables.
+- In `0x27bce0`, vtable slot 147 returning 0 sets bits 7 and 8 (the weapon pieces). Slot 147 is `0x27c348`, byte `+0x146f`, for lobby and quest hunters. `uPlayerPreview` overrides it with `0x298ec4`, which also needs byte `+0x2739`, set by the cutscene actor's `ActorWeaponVisibleFlag` (`0x279f14`). Bytes.
+- `+0x2464` is cleared at `0x27a49c` and `0x27ba48`; `0x28867c(hunter, slot)` sets one bit. Bytes.
+- The weapon is drawn while hunter `+0x2749` bit 0 is set (getter `0x2a2444`). Bytes.
+
 ## Weapon color
 
 - Weapon BaseData has `mColorIndex` (Great Sword: byte 18 of a 33-byte file row, runtime `+0x16`). It indexes `table\equipBaseColorData` (`rEquipBaseColorData`, file ID `0xdde3`, in `loc/arc/resident.arc`): 125 rows of three bytes, R, G, B. Row 0 is white. Bytes, the 1.4.0 RomFS.
