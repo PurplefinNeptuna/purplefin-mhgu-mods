@@ -15,7 +15,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Damage Numbers | r49 | DEVELOPMENT candidate (no vertex writes on MHGU Recomp; line rule) | Accepted on MHGU Recomp; r48 PUBLISHED |
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
-| Lock-on Target | r7 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
+| Lock-on Target | r7 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
 | Multiplayer Roaming (`online-roaming`) | r17 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
@@ -26,7 +26,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Village Quests in Hub | r8 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
 | WishFinder (was Wishlist) | r152 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID, hook sites and picker; row beside the MHGU SDK) | Accepted on MHGU Recomp beside the MHGU SDK; r150 on Eden. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
-| World Sharpness Gauge | r71 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r70 PUBLISHED; r68 on Eden and Ryubing |
+| World Sharpness Gauge | r71 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
 
 Ryujinx and Switch hardware are unconfirmed for every mod unless its
