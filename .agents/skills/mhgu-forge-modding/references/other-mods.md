@@ -37,7 +37,7 @@ Replaces weapon crafting, upgrades and armor crafting. It hooks the smithy updat
 
 `mhgu-sdk.nro` (build ID 559686b6, forge-rs 1.5.0) is the framework under eight plugins: Magnet Spike, Tonfa and six Extreme movesets. Read from its NROs and a MHGU Recomp run on 2026-12-01.
 
-- Its update of 2026-12-02 (build ID 5d14f4ce) hooks 25 more sites and drops 6, counted over all nine NROs. None is one of our hook sites; the shared sites listed below stay hooked. Not run with our mods yet.
+- Its update of 2026-12-02 (build ID 5d14f4ce) hooks 25 more sites and drops 6, counted over all nine NROs. None is one of our hook sites; the shared sites listed below stay hooked. A MHGU Recomp run loaded it with all our SDK-facing mods, and Skin Loader sync worked.
 - New targets include `0x275a68` (hunter creator) and `0x5c7638` (online name tags). Multiplayer Roaming only calls them, so its start-up check ignores them, and its calls now run through the SDK's hooks.
 - It calls `forge_hook_create` on about 160 game sites and checks no bytes first, so a hook of ours on the same entry stacks in either order. Its weapon plugins hook about 25 more.
 - Several targets are built with `add` from another site's offset, so a `movw`/`movt` scan misses them. Simulate the adds up to each `forge_hook_create` call to list them.
