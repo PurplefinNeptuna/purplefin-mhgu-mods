@@ -146,6 +146,9 @@ def spec_for(mod, root=ROOT):
             # A file from another version's build would ship that version's bytes under this version's name.
             require(not source.startswith('build/') or f'/{spec.get("version")}/' in source,
                     f'Extra archive {name} takes {source} from another version than {spec.get("version")}')
+    # folders: empty folders in every ZIP of the release, such as a skins mod folder for players to fill.
+    for folder in spec.get('folders', []):
+        require(relative(folder).parts[0] != spec.get('package_name'), f'Folder inside the package: {folder}')
     payloads = spec.get('payloads')
     require(isinstance(payloads, dict) and payloads, f'No declared payloads: {mod}')
     for path, record in payloads.items():
@@ -170,15 +173,19 @@ def release_dir(spec, root=ROOT):
     return local(root, f'build/{spec["mod"]}/releases/{spec["version"]}')
 
 
-def make_zip(payloads, package_name, support):
+def make_zip(payloads, package_name, support, folders=()):
     entries = {f'{package_name}/{name}': blob for name, blob in payloads.items()}
     entries.update(support)
-    return zip_bytes(entries)
+    return zip_bytes(entries, folders)
 
 
-def zip_bytes(entries):
+def zip_bytes(entries, folders=()):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, 'w') as archive:
+        for folder in sorted(folders):
+            info = zipfile.ZipInfo(folder + '/', (1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o40755 << 16 | 0x10
+            archive.writestr(info, b'')
         for name, blob in sorted(entries.items()):
             info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
@@ -199,9 +206,10 @@ def expected_files(spec, root=ROOT):
                'GAMEBANANA_README.html': gamebanana_readme_html(read(root, spec['readme']), spec['gamebanana']),
                'NOTICES.txt': b'\n\n'.join(blob.strip() for _, blob in notices) + b'\n',
                'NOTICES.html': notices_html(notices)}
-    zipped = make_zip(payloads, spec['package_name'], {p: support[p] for p in ARCHIVED_SUPPORT})
+    folders = spec.get('folders', [])
+    zipped = make_zip(payloads, spec['package_name'], {p: support[p] for p in ARCHIVED_SUPPORT}, folders)
     support.update({name: read(root, source) for name, source in spec.get('support', {}).items()})
-    support.update({name: zip_bytes({inner: read(root, source) for inner, source in entries.items()})
+    support.update({name: zip_bytes({inner: read(root, source) for inner, source in entries.items()}, folders)
                     for name, entries in spec.get('archives', {}).items()})
     evidence = {p: digest(read(root, p)) for p in
                 spec['evidence']['static'] + spec['evidence'].get('manual', [])}
@@ -253,8 +261,12 @@ def verify_release(spec, root=ROOT):
         require(archive.testzip() is None, 'ZIP CRC failed')
         members = {p: b for p, b in expected.items() if p.startswith(spec['package_name'] + '/')}
         members.update({name: expected[name] for name in ARCHIVED_SUPPORT})
-        require(archive.namelist() == sorted(members), 'ZIP inventory mismatch')
+        folders = [f + '/' for f in sorted(spec.get('folders', []))]
+        require(archive.namelist() == folders + sorted(members), 'ZIP inventory mismatch')
         for entry in archive.infolist():
+            if entry.filename in folders:
+                require(stat.S_ISDIR(entry.external_attr >> 16), 'ZIP folder entry must be a folder')
+                continue
             relative(entry.filename)
             require(stat.S_ISREG(entry.external_attr >> 16), 'ZIP entry must be a regular file')
             require(archive.read(entry) == members[entry.filename], 'ZIP member mismatch')
@@ -333,10 +345,11 @@ def package(mod, root=ROOT, refresh_support=False):
         if actual.get(metadata) != files.get(metadata):
             mod_manifest(spec, root)
         payloads = {p[len(prefix):]: actual.get(p, files[p]) for p in runtime}
-        require(actual.get(spec['archive']) in (
-                    make_zip(payloads, spec['package_name'],
-                             {p: actual[p] for p in ARCHIVED_SUPPORT if p in actual}),
-                    make_zip(payloads, spec['package_name'], {})),
+        # A refresh may add the spec's empty folders to a ZIP made before them.
+        require(actual.get(spec['archive']) in [
+                    make_zip(payloads, spec['package_name'], support, folders)
+                    for support in ({p: actual[p] for p in ARCHIVED_SUPPORT if p in actual}, {})
+                    for folders in ((), spec.get('folders', []))],
                 'Existing ZIP differs from its runtime/documentation; preserve/migrate it explicitly')
         require(refresh_support, 'Support files changed; use --refresh-support to back up and refresh them')
         require(actual.keys() <= files.keys() and files.keys() - actual.keys() <=
