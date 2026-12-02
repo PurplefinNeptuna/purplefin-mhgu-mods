@@ -22,7 +22,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r35 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r34 on Eden |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
-| Skin Loader | r73 | DEVELOPMENT candidate (r72 without the hide diagnostics), with a `-fast` package | Not run; r72 accepted on MHGU Recomp |
+| Skin Loader | r73 | DEVELOPMENT candidate (Hunters page, one Skin lighting row, Hide sheathed weapons), with a `-fast` package | Accepted on MHGU Recomp |
 | Village Quests in Hub | r8 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
 | WishFinder (was Wishlist) | r152 | DEVELOPMENT candidate (start-up checks only the build ID, hook sites and picker; row beside the MHGU SDK) | Accepted on MHGU Recomp beside the MHGU SDK; r150 on Eden. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
@@ -47,7 +47,7 @@ The rollback for a current build that has no run of its own.
 | Purple-lib | r35 (r34 before it) | `candidates/r35/`, `backups/accepted/purple-lib/r34-before-r35/`, `candidates/r34/`, `backups/accepted/purple-lib/r33-before-r34/`, `candidates/r33/`, `r22/`, `r21/`, `r20/`, `r19/`, `r18/`, `r17/`, `r16/` |
 | Purple-lib Tester | r11 | `build/purple-lib-tester/candidates/r11/` |
 | Shared Urgent Quests | r2 | `build/shared-urgent-quests/candidates/r2/` |
-| Skin Loader | r72 (r50 the last release) | `candidates/r72/`, `candidates/r67/`, `candidates/r65/`, `candidates/r64/`, `backups/accepted/skin-loader/r50-before-r51/release/`, `candidates/r50/`, `backups/accepted/skin-loader/r49-before-r50/release/`, `backups/accepted/skin-loader/r49-withdrawn/`, `backups/accepted/skin-loader/r35-before-r36/`, `candidates/r27/`, `backups/accepted/skin-loader/r18-before-r19/`, `candidates/r18/` |
+| Skin Loader | r73 (r50 the last release) | `candidates/r73/`, `candidates/r72/`, `candidates/r67/`, `candidates/r65/`, `candidates/r64/`, `backups/accepted/skin-loader/r50-before-r51/release/`, `candidates/r50/`, `backups/accepted/skin-loader/r49-before-r50/release/`, `backups/accepted/skin-loader/r49-withdrawn/`, `backups/accepted/skin-loader/r35-before-r36/`, `candidates/r27/`, `backups/accepted/skin-loader/r18-before-r19/`, `candidates/r18/` |
 | Village Quests in Hub | r8 (r7 before it) | `candidates/r8/`, `backups/accepted/village-quests-in-hub/r7-before-r8/`, `candidates/r7/`, `r6/` |
 | WishFinder | r152 (r150 before it) | `build/wishfinder/candidates/r152/`, `backups/accepted/wishfinder/r150-before-r151/`, `build/wishfinder/candidates/r150/`, `backups/accepted/wishfinder/r149-before-r150/`, `build/wishfinder/candidates/r149/`, `r148/`, `r147/`, `r146/`, `r145/`, `r134/`, `r131/`, `r127/`, `r122/`, `r119/`, `r114/`, `r111/`, `r107/`, `r105/`, `r103/`, `r102/`, `r92/`, `r86/`, `r85/`, `r82/`, `r76/`, `r72/` |
 | WishFinder bridge for My Weapon Tree | r11 | `build/wishfinder-mwt-bridge/candidates/r11/`, `r10/` |
