@@ -12,7 +12,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 
 | Mod | Current | Status | Runtime |
 | --- | --- | --- | --- |
-| Damage Numbers | r50 | DEVELOPMENT candidate (source files split under 600 lines; manifest.json) | Not run; r49 accepted on MHGU Recomp; r48 PUBLISHED |
+| Damage Numbers | r51 | DEVELOPMENT candidate (start-up checks only the build ID and hook sites) | Not run; r50 accepted on MHGU Recomp; r48 PUBLISHED |
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
 | Lock-on Target | r7 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
@@ -38,7 +38,7 @@ The rollback for a current build that has no run of its own.
 
 | Mod | Build | Where |
 | --- | --- | --- |
-| Damage Numbers | r49 (r38 on Eden) | `candidates/r49/`, `backups/accepted/damage-numbers/r48-before-r49/`, `candidates/r48/`, `r47/`, `r42/`, `r38-accepted/` |
+| Damage Numbers | r50 (r38 on Eden) | `candidates/r50/`, `candidates/r49/`, `backups/accepted/damage-numbers/r48-before-r49/`, `candidates/r48/`, `r47/`, `r42/`, `r38-accepted/` |
 | Key Quest Markers | r36 (r31 before it) | `build/key-quest-markers/releases/r36/`, `candidates/r36/`, `backups/accepted/key-quest-markers/r31-before-r32/` |
 | Lock-on Target | r7 (r6 before it) | `build/lock-on-target/releases/r7/`, `backups/accepted/lock-on-target/r6-before-r7/`, `candidates/r6/`, `r2/` |
 | Modern Weapon Controls | r14 | `build/modern-weapon-controls/candidates/r14/` |
