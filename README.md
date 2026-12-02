@@ -20,7 +20,7 @@ others are still private, so their folders stay empty in a clone.
 | [Please do Better](https://github.com/PurplefinNeptuna/mhgu-please-do-better) | Gives reward slots granted by Luck a white frame. It can also force Miraculous Luck and multiply item quantities. |
 | Purple-lib | Lets other mods put their settings in the game's Options window and add topics to its help screens. It changes nothing by itself. |
 | Shared Urgent Quests | Lets you clear a Hub urgent quest by joining someone else's session. |
-| Skin Loader | Puts an installed skin on the armor your hunter wears. Only the look changes. |
+| Skin Loader | Puts installed skins on the armor your hunter wears and the weapon you carry. Only the look changes. |
 | Village Quests in Hub | Lets you post Village quests from the Hub or the Hunters' Pub, so other hunters can join. |
 | WishFinder | Keeps a wishlist from the smithy, adds up the materials, and pins the quests that give what you're short of. |
 | WishFinder bridge for My Weapon Tree | Copies My Weapon Tree's wish list into WishFinder. |
