@@ -63,10 +63,10 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - Hunter parts 0 to 8 sit at `+0x2384 + slot * 4`. A part draws while bit 11 of its `+0xc` is set; the DTI `Draw` getter `0x8881c4` reads that bit as byte `+0xd` bit 3. Bytes.
 - `0x27bdd8(hunter, apply)`: with `apply` 1 it sets each part's draw bit from the u16 at hunter `+0x2464`, one bit per part, set to hide. Its only caller is `0x27bd80` in `0x27bce0`. Bytes.
 - `0x27bce0` is reached from vtable slot 10 of `uPlayerLobby` (`0x28cdcc`) and of every `uPlayerQuestNN` (`0x29c368`), and through thunks from `uPlayerPreview` and `uOtomoLobby`. In `0x29c368` the call sits behind byte `+0x3274`.
-- Two MHGU Recomp runs: a hook on `0x27bdd8` hid this player's sheathed weapon, but not another player's after an area change; and writing the draw bit after the game's update did not hide this player's weapon. So for this player's hunter the mask reaches the parts inside each update, before drawing (inference from those runs). Why another player's hunter is missed is open. Bytes, DTI vtables, the runs.
+- Two MHGU Recomp runs: a hook on `0x27bdd8` hid this player's sheathed weapon, but not another player's after an area change; and writing the draw bit after the game's update did not hide this player's weapon. So for this player's hunter the mask reaches the parts inside each update, before drawing (inference from those runs). Another player's hunter was missed because its drawn bit read 1 (below). Bytes, DTI vtables, the runs.
 - In `0x27bce0`, vtable slot 147 returning 0 sets bits 7 and 8 (the weapon pieces). Slot 147 is `0x27c348`, byte `+0x146f`, for lobby and quest hunters. `uPlayerPreview` overrides it with `0x298ec4`, which also needs byte `+0x2739`, set by the cutscene actor's `ActorWeaponVisibleFlag` (`0x279f14`). Bytes.
 - `+0x2464` is cleared at `0x27a49c` and `0x27ba48`; `0x28867c(hunter, slot)` sets one bit. Bytes.
-- The weapon is drawn while hunter `+0x2749` bit 0 is set (getter `0x2a2444`). Bytes.
+- The weapon is drawn while hunter `+0x2749` bit 0 is set (getter `0x2a2444`). Bytes. Another player's town hunter (`uPlayerLobby`) can read 1 there while its weapon is on its back. A MHGU Recomp run, logged per member.
 
 ## Weapon color
 
