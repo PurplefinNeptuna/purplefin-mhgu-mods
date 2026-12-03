@@ -74,3 +74,4 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
   4. Screen `RGBA8` color with that depth. Characters draw here, and slot 0 is mostly texture 832 (handle `0x12000340`).
 - Inference: these are the shadow map (three 1024 cascades), the depth prepass, the shadow mask, and the main pass.
 - A 256x1 `RGBA8` pass with no indexed draws can come first.
+- Texture 832 is the screen shadow mask. Its blue is about 1 where the sun is blocked and about 0 in sun. It covers characters' own pixels, including a hunter's own back and a monster's shadow over a hunter. Run on MHGU Recomp, with screenshots. No mask is drawn in a village house.
