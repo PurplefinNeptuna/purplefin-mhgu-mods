@@ -27,6 +27,8 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - NVN uniform binding i appears as `cb(i+3)` in translated shaders.
 - The unlit material's shader ("Base Color", FNV-1a 64 over 0x300 bytes `0x96F18A048B1BCADB`, 29 copies) computes `rgb = texture.rgb * cb4[3].rgb * cb3[0][0]` and `a = texture.a * cb4[3].a`, discarding below 0.001. It reads nothing else from `cb4`. Translated shader.
 - Its control section (FNV-1a 64 over 0x704 bytes) is `0x966a06f682cc5c7f`. Two full-screen post shaders share it. Bytes.
+- The first 0x704 control bytes do not name a shader: the 12613 blobs have 184 such prefixes. The whole 0x848-byte
+  section does (12605 distinct, none shared by two codes). Bytes.
 - On a skin draw `cb4[3]` is 1, 1, 1, 1, and material-file constants (`fDiffuseColor`, `fConstantColor`, `fEmissionColor`, `fAlbedoColor`) do not change it. Run and tester.
 - `cb3[0]` is `CBHDRFactor`: compress encode 0.5, decode 2.0. The scene buffer stores color times 0.5. Run.
 
