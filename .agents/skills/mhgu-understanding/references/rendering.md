@@ -6,6 +6,8 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 
 - The game calls NVN through a table of 478 pointers at main+`0x191f700`..`0x191fe78`, in BSS (writable). Its loader fills it at startup in the order of the game's `nvn*` name strings (main+`0x154b65b`..`0x1571bb6`). Bytes; slot names fit one base for 22 slots taken from a working Recomp plugin.
 - Slots used so far: `nvnCommandBufferBeginRecording` `0x191fc48`, `BindProgram` `0x191fc78`, `BindUniformBuffer` `0x191fc84`, `BindTexture` `0x191fc9c`, `DrawArrays` `0x191fcd0`, `DrawElementsBaseVertex` `0x191fcd8`, `UpdateUniformBuffer` `0x191fd9c`, `nvnTexturePoolRegisterTexture` `0x191f870`, `nvnQueuePresentTexture` `0x191f7c8`. The memory pool, buffer and texture builders' `SetDevice` are at `0x191f820`, `0x191f8a4` and `0x191f8e8`.
+- Slot k is main+`0x191f700` + 4k for the k-th name: `SetViewport` 387, `SetDepthRange` 392, `SetPolygonOffsetClamp` 407, `BindDepthStencilState` 347, `nvnDepthStencilStateGetDepthFunc` 311. Bytes.
+- The game takes NVN floats in VFP registers (hard float). A soft-float plugin needs an assembly thunk for them.
 - On MHGU Recomp the entries are the host's own stubs; on Eden they point into the game's NVN driver code. Run (Recomp and Eden).
 - In gameplay the game draws only through `DrawArrays` (full-screen and 2D) and `DrawElementsBaseVertex` (models). It never calls the instanced, indirect or plain `DrawElements` entries, `BindUniformBuffers`, `BindTextures` or `UpdateUniformBuffer`. Run.
 - A texture handle's low 20 bits are its texture pool slot. `rTexture +0xd0` (`mpTexture`) points to an `nDraw::Texture`, whose word at +0x34 is that slot. Run: a skin's albedo slot is the one its draws bind.
@@ -60,6 +62,10 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 ## Lights and shadows
 
 - `uStableShadow` (DTI vft `0x178c980`, 400 bytes): `mpDepthMap` +48, `mpTargetLight` +108, `mTargetLightEnable` +112, `mLightDir` +352, `mShadowAttn` +124, `mDeferredShadow` +302. DTI.
+- The shadow projection (main+0x9788b8) has x and y rows 1 / +80 and 1 / +84 and depth row
+  1 / (1 - (`mShadowViewDistance` +72 + `mBackforwardViewDistance` +96)) (main+0x978b80). Bytes.
+- `mShadowDepthBias` (+180) above 0 picks a shader variant (main+0x96e8c4). The game's rasterizer state calls
+  `nvnCommandBufferSetPolygonOffsetClamp` with factor +48, units +40 (an int) and clamp +44 (main+0xbc16f4). Bytes.
 - The target light is a `uInfiniteLight` (vft `0x178b774`) or `uFestaInfiniteLight` (vft `0x176bfe0`), direction `mDir` at +960. DTI and run.
 - `mDir` points from the scene toward the light, in a world where y is up. A daylight village logged -0.58, 0.79, 0.18 and -0.78, 0.62, 0.11. Ground shadows fall away from it. Run and tester.
 - With the target light off, `mLightDir` read 0, 1, 0 on the same run. Run.
