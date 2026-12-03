@@ -78,7 +78,10 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
   2. Depth only, screen-sized `DEPTH24_STENCIL8`.
   3. Screen `RGBA8` color with that depth; the most drawn slot 0 handle uses sampler 0x640.
   4. Screen `RGBA8` color with that depth. Characters draw here, and slot 0 is mostly texture 832 (handle `0x12000340`).
-- Inference: these are the shadow map (three 1024 cascades), the depth prepass, the shadow mask, and the main pass.
+- Inference: these are the shadow map, the depth prepass, the shadow mask, and the main pass.
+- The shadow map holds three 1024x1024 cascades: a hunter's shadow draws set viewports at y 0, 1024 and 2048. Run on MHGU Recomp.
+- Those draws use depth test 4 (`NVN_DEPTH_FUNC_LEQUAL`), and their command buffers set no depth range. Run on MHGU Recomp.
+- Quests on that run read `uStableShadow` +72 as 10000, +96 as 6000, and +80 and +84 as 1000. Run on MHGU Recomp.
 - A 256x1 `RGBA8` pass with no indexed draws can come first.
 - Texture 832 is the screen shadow mask. Its blue is about 1 where the sun is blocked and about 0 in sun. It covers characters' own pixels, including a hunter's own back and a monster's shadow over a hunter. Run on MHGU Recomp, with screenshots. No mask is drawn in a village house.
 - In the shadow map pass, a model's draws reuse the index buffer, base vertex and index count of its main pass draws.
