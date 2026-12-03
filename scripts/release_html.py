@@ -192,6 +192,35 @@ def compact_html(html):
     return re.sub(r'</li>\n(</[uo]l>)(?=\n|$)', r'<br><br></li>\n\1', html)
 
 
+def guide_sections(text):
+    """Split release-guide Markdown at its `## ` headings outside code blocks: the text before the first, then
+    (heading, body) pairs."""
+    lead, found, fence = [], [], False
+    for line in text.splitlines():
+        if line.strip().startswith('```'):
+            fence = not fence
+        if not fence and line.startswith('## '):
+            found.append((line[3:].strip(), []))
+        else:
+            (found[-1][1] if found else lead).append(line)
+    return '\n'.join(lead), [(heading, '\n'.join(body)) for heading, body in found]
+
+
+def collapsible_html(blob, compact):
+    """The guide with each `## ` section in a <details> block that opens on its heading. The title and the
+    introduction stay shown."""
+    def render(text):
+        html = readme_html(text.encode('utf-8')).decode('utf-8').strip()
+        return compact_html(html) if compact else html
+
+    lead, sections = guide_sections(blob.decode('utf-8'))
+    output = [render(lead)] if lead.strip() else []
+    for heading, body in sections:
+        output += ['<details>', '<summary><strong>' + readme_inline(heading) + '</strong></summary>', render(body),
+                   '</details>']
+    return '\n'.join(output)
+
+
 def gamebanana_readme_html(blob, profile):
     """Platform description with policy-specific disclosures and current credits."""
     validate_gamebanana(profile)
@@ -213,8 +242,12 @@ def gamebanana_readme_html(blob, profile):
             output += ['<li>' + link(record) + ' by ' + escape(record['author']) + '</li>'
                        for record in asset[group]]
             output.append('</ul>')
-    guide = readme_html(blob).decode('utf-8').strip()
-    output.append(compact_html(guide) if profile.get('compact_html') else guide)
+    compact = profile.get('compact_html')
+    if profile.get('collapsible'):
+        output.append(collapsible_html(blob, compact))
+    else:
+        guide = readme_html(blob).decode('utf-8').strip()
+        output.append(compact_html(guide) if compact else guide)
     if profile['credits']:
         output += ['<h2>Credits</h2>', '<ul>']
         output += ['<li>' + link(credit) + ' by ' + escape(credit['author']) + '</li>'
