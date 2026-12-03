@@ -67,3 +67,10 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - 1016 read the pixel position (`gl_FragCoord` xy over the render scale), and all 1016 use texture binding 0. Bytes.
 - In soft particles, binding 0 is scene depth (0x1c38740). Translated shader.
 - In lit materials such as 0x2a6a56c, binding 0's channels are max'd with `cb9[1]` y or z, then scaled by `cb8[0]`. Translated shader. Inference: binding 0 there is a deferred screen-space shadow mask.
+- A gameplay frame starts with four render target changes. Run on MHGU Recomp, village and a daytime quest:
+  1. Depth only, 1024x3072 `DEPTH32F`.
+  2. Depth only, screen-sized `DEPTH24_STENCIL8`.
+  3. Screen `RGBA8` color with that depth; the most drawn slot 0 handle uses sampler 0x640.
+  4. Screen `RGBA8` color with that depth. Characters draw here, and slot 0 is mostly texture 832 (handle `0x12000340`).
+- Inference: these are the shadow map (three 1024 cascades), the depth prepass, the shadow mask, and the main pass.
+- A 256x1 `RGBA8` pass with no indexed draws can come first.
