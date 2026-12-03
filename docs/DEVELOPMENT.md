@@ -249,8 +249,8 @@ publication. Packaging does not publish or establish moderation approval.
 `"compact_html": true` in the `gamebanana` record spaces the guide part of that
 page with `<br><br>` instead of `<p>`. The packager appends the record's credits
 there, so a README with its own Credits section lists them twice.
-`"collapsible": true` puts each `## ` section of the guide in a `<details>` block that opens on its
-heading. The title, the introduction, the AI disclosure and the credits stay shown.
+`"collapsible": true` puts each `## ` section of the guide in a `<details open>` block. It starts open,
+and its heading closes it. The title, the introduction, the AI disclosure and the credits stay shown.
 
 GameBanana can reject literal INI text such as `style = wilds` as forbidden
 inline styling. HTML code examples encode equals signs as `&#61;` so displayed

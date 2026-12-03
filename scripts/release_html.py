@@ -207,8 +207,8 @@ def guide_sections(text):
 
 
 def collapsible_html(blob, compact):
-    """The guide with each `## ` section in a <details> block that opens on its heading. The title and the
-    introduction stay shown."""
+    """The guide with each `## ` section in a <details> block, shown open, that its heading closes and opens. The
+    title and the introduction stay shown."""
     def render(text):
         html = readme_html(text.encode('utf-8')).decode('utf-8').strip()
         return compact_html(html) if compact else html
@@ -216,7 +216,7 @@ def collapsible_html(blob, compact):
     lead, sections = guide_sections(blob.decode('utf-8'))
     output = [render(lead)] if lead.strip() else []
     for heading, body in sections:
-        output += ['<details>', '<summary><strong>' + readme_inline(heading) + '</strong></summary>', render(body),
+        output += ['<details open>', '<summary><strong>' + readme_inline(heading) + '</strong></summary>', render(body),
                    '</details>']
     return '\n'.join(output)
 
