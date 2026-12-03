@@ -19,6 +19,11 @@ Forge 1.5.1 has no draw hooks. Skin Loader swaps entries of the game's NVN funct
 - Recognize a program by its GLSLC control section, which is CPU memory everywhere; shader code is not.
 - Get the device from the game's builder `SetDevice` calls, then make a small CPU-uncached, GPU-cached memory pool in plugin memory. For a draw, write the values with `UpdateUniformBuffer` inline, bind the buffer, draw, then bind the game's buffer again.
 - Prove each step with a forced, unmistakable value on every host before connecting live data.
+- To run your own shader, rebuild the game's program from `root.arc` (control and code side by side there), matched by
+  its whole control section, and bind it in a shader-code pool. Translate it with Ryujinx's ShaderTools before a run.
+- Ryujinx 1.3.3 drops a texture fetch's coordinates when the fetch's first color channel goes unused, so the fetch
+  samples undefined coordinates. A rebuilt fragment program must keep every channel it fetches in use. Source:
+  Skin Loader r80 run and ShaderTools.
 
 Worked example: [Skin Loader: Keep skin colors](../../../mods/skin-loader/docs/worked/skin-loader-color.md).
 
