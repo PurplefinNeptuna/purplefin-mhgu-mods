@@ -22,6 +22,8 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - MHGURecomp's `cache/programs.bin` keys each drawn program by its code hash (`code_hash` in its `exec.c`), which ties a cached program to its package bytes. Bytes.
 - In memory, the package resource is at `*(*(main+0x2126afc) + 274748)`. Record i is 18 words at data word 4106 + 18 i: fragment shader object at [9], program object at [14] (its NVNprogram at +8). A shader object has vtable main+`0x1837710`, code at word [22] and its GLSLC control section (magic `0x98761234`) at word [24]. Run on both hosts.
 - On Eden the code is GPU memory; the control section is CPU memory on every host. Run.
+- A loaded control section is not inside its package blob: no Base Color shader had the blob header before it
+  and its code after it, on MHGU Recomp, Eden or Ryubing. The code has to come from `root.arc`. Run.
 - NVN uniform binding i appears as `cb(i+3)` in translated shaders.
 - The unlit material's shader ("Base Color", FNV-1a 64 over 0x300 bytes `0x96F18A048B1BCADB`, 29 copies) computes `rgb = texture.rgb * cb4[3].rgb * cb3[0][0]` and `a = texture.a * cb4[3].a`, discarding below 0.001. It reads nothing else from `cb4`. Translated shader.
 - Its control section (FNV-1a 64 over 0x704 bytes) is `0x966a06f682cc5c7f`. Two full-screen post shaders share it. Bytes.
