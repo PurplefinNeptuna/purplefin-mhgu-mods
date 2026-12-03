@@ -14,6 +14,12 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 ## Shaders
 
 - The compiled shaders are `nativeNX/sa/NX/root.arc`, entry `sc\NX\root` (type `rShaderPackage`, `SPK\0`, 6311 programs). Its first 0xdf20c bytes are tables, the rest code. `AppShaderPackage.mfx` holds names and constant-buffer layouts only. Bytes.
+- Each shader in the code part is a blob: a 36-byte header (package hash twice, total size, a count word, 0, 0, control size, code size, control size), the GLSLC control section, then the code. 12613 blobs: 6310 vertex, 6303 fragment. Bytes.
+- Code is a 0x30-byte NVN header (only the magic `0x12345678`), the 0x50-byte Maxwell SPH, then instructions. Every fourth 64-bit word is a scheduling word. Bytes.
+- SPH word 6 is the input mask: 4 bits per vertex attribute, or 2 interpolation bits per component in a fragment shader. Word 13 holds vertex outputs: position at bits 12..15, generic k at bit 16 + 4k. Word 18 is the fragment color output mask. Bytes, compared across variants.
+- Control section fields: code end +0x6f8, embedded constant size +0x6fc and offset +0x700 (from the code start), total code size +0x704, register count +0x70c. Base Color's embedded constant is 0.001 at code +0x200. Bytes.
+- Base Color's vertex programs (code offsets in the package) read only position (attribute 0) and UV (2 or 3): none, 1, 2, 4 or 8 bones, fetched as matrix rows from a texture. No normal. They are straight-line: the only branch is the self-branch after EXIT. Bytes and translated shaders.
+- MHGURecomp's `cache/programs.bin` keys each drawn program by its code hash (`code_hash` in its `exec.c`), which ties a cached program to its package bytes. Bytes.
 - In memory, the package resource is at `*(*(main+0x2126afc) + 274748)`. Record i is 18 words at data word 4106 + 18 i: fragment shader object at [9], program object at [14] (its NVNprogram at +8). A shader object has vtable main+`0x1837710`, code at word [22] and its GLSLC control section (magic `0x98761234`) at word [24]. Run on both hosts.
 - On Eden the code is GPU memory; the control section is CPU memory on every host. Run.
 - NVN uniform binding i appears as `cb(i+3)` in translated shaders.
