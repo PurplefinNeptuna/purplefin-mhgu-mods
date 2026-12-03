@@ -24,6 +24,7 @@ The game can present a smaller crop of an unchanged swapchain (handheld mode). s
 - Viewport 0's camera is sFestaCamera +0x54. The game's camera gates read it as the current camera (`0x18ffc`: `ldr r4, [r0, #0x54]`). Bytes.
 - Camera classes, by vtable: `uQuestCamera` `0x1730d0c`, `uVillageCamera` `0x1730e10`, `uSubSceneCamera` `0x1730d90` (all `uFestaCamera`), `uFreeCamera` `0x178aaf0` and `uMotionCamera` `0x178c348` (`uCamera`). DTI.
 - Each one keeps `mFarPlane` +48, `mNearPlane` +52, `mAspect` +56, `mFov` +60, `mCameraPos` +64, `mCameraUp` +80 and `mTargetPos` +96. DTI for the first four; inference for `uMotionCamera`, from its `uCamera` parent.
-- A unit walk can hold more than one camera unit. Only the viewport says which one the picture uses. Inference.
+- In the village and in quests, viewport 0 holds the first `uVillageCamera` or `uQuestCamera` a unit walk finds. Run on MHGU Recomp.
+- Viewport 7 holds a `uFreeCamera` at 0, 200, -700, looking at 0, 200, 0, in every area. Title and loading screens put another such camera in viewport 0. A `uSubSceneCamera` once filled viewport 6 before the first area. Run on MHGU Recomp.
 - Village, hub and house cameras can't be turned by the player. A capture of `uVillageCamera` samples in the camera function's arguments lagged the picture (one MHGU Recomp report; cause unknown).
-- In the village, a screen-space effect lined up with the picture gave wrong results: shadows that didn't match it (MHGU Recomp screenshots). Quests with the turnable camera looked right. Open: which camera, viewport or mask the village picture uses.
+- A screen-space shadow effect gave wrong results in the village, with the same camera and the same screen shadow mask as quests (MHGU Recomp screenshots). So the camera is not the cause. Run.
