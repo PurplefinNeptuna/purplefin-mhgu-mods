@@ -56,3 +56,14 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 
 - `sUnit` (cell main+`0x2126f48`) has 32 move lines of 24 bytes from +0x1c. A line's first unit is at +0xc, a unit's next at +0x14 (`sUnit::registerUnit` `0xc067ec`). A unit's class is its vtable (DTI `vft`). Bytes and run.
 - Each area's scheduler sets its lights, `uMhFilter` top, middle and bottom, `uColorFog`, `uBloomFilter`, `uColorCorrectFilter` and `uStableShadow`. Many animate within an area. No area uses `uToneMapControl`. Bytes.
+
+## Lights and shadows
+
+- `uStableShadow` (DTI vft `0x178c980`, 400 bytes): `mpDepthMap` +48, `mpTargetLight` +108, `mTargetLightEnable` +112, `mLightDir` +352, `mShadowAttn` +124, `mDeferredShadow` +302. DTI.
+- The target light is a `uInfiniteLight` (vft `0x178b774`) or `uFestaInfiniteLight` (vft `0x176bfe0`), direction `mDir` at +960. DTI and run.
+- `mDir` points from the scene toward the light, in a world where y is up. A daylight village logged -0.58, 0.79, 0.18 and -0.78, 0.62, 0.11. Ground shadows fall away from it. Run and tester.
+- With the target light off, `mLightDir` read 0, 1, 0 on the same run. Run.
+- Of 2097 distinct fragment shaders in `root.arc`, 49 sample with a depth compare, and none of those reads the pixel position. Bytes.
+- 1016 read the pixel position (`gl_FragCoord` xy over the render scale), and all 1016 use texture binding 0. Bytes.
+- In soft particles, binding 0 is scene depth (0x1c38740). Translated shader.
+- In lit materials such as 0x2a6a56c, binding 0's channels are max'd with `cb9[1]` y or z, then scaled by `cb8[0]`. Translated shader. Inference: binding 0 there is a deferred screen-space shadow mask.
