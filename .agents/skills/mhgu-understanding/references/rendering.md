@@ -75,3 +75,16 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - Inference: these are the shadow map (three 1024 cascades), the depth prepass, the shadow mask, and the main pass.
 - A 256x1 `RGBA8` pass with no indexed draws can come first.
 - Texture 832 is the screen shadow mask. Its blue is about 1 where the sun is blocked and about 0 in sun. It covers characters' own pixels, including a hunter's own back and a monster's shadow over a hunter. Run on MHGU Recomp, with screenshots. No mask is drawn in a village house.
+- In the shadow map pass, a model's draws reuse the index buffer, base vertex and index count of its main pass draws.
+  Two head draws in the main pass matched four to six shadow map draws per frame. Run on MHGU Recomp.
+
+## Model joints
+
+- `uModel` (DTI vft `0x178bf48`): joint count at +0x490 and the joint array at +0x494, 160 bytes per joint. Bytes
+  of the `mJoint` getters at main+0x93c228 and +0x93c238.
+- +0x498 points to a byte table from joint number to joint index; 255 means none. Bytes of main+0x93c240.
+- main+0x93c240 returns a joint's world matrix, at joint +16, or the model's own matrix at +176 when the number has
+  no joint. The 64-byte matrix keeps its translation in its last row, so a joint's world position is joint +64..+75.
+  Inference from the MtMatrix layout; not read at runtime yet.
+- The DTI type list gives `uModel::Joint` 192 bytes, a 64-bit layout; the 160-byte stride above is the target's.
+- An attached model's parent is `mpParent` (+48), and `mParentNo` (+52) is a joint number of it. DTI.
