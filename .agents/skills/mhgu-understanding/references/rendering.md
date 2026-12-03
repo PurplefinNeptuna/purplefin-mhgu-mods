@@ -89,6 +89,10 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - That hunter, standing: index 9 (98.8 above the hunter's `mPos`) is the neck, and index 10 (104.4) the head.
   Indices 28 and 40 sit on index 10 and start two 11-joint chains that hang to about 52. Feet are near 5 to 10.
   Index 0 reads 103.1. Run.
-- The word at joint +144 is not a plain joint number: it read 0xff00 for index 0 and 0x11000000 for index 1. Run.
+- A male hunter in the village had the same 73 joints, with the neck (index 9) at 98.9 and the head (10) at 104.4.
+  Another local hunter had only 19 joints, standing about 1.5 times as tall: neck 148.6, head 154.5. Run.
+- Joint +147 is the same byte for the same joint in both skeletons: 3 at the neck and 4 at the head. The whole word
+  at +144 can differ in its low bytes, as 0x04000400 and 0x04000800 for a head. Run. Inference: +147 is the joint
+  number that the +0x498 table maps.
 - The DTI type list gives `uModel::Joint` 192 bytes, a 64-bit layout; the 160-byte stride above is the target's.
 - An attached model's parent is `mpParent` (+48), and `mParentNo` (+52) is a joint number of it. DTI.
