@@ -30,15 +30,17 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   trees, retired mods, `backups/`, personal email and home path removed) and on
   2026-11-24 (mods moved to their own repos); older commit hashes resolve only
   in `/mnt/storage2/Programs/MHGU_Modding-pre-rewrite.git` and
-  `/mnt/storage2/Programs/MHGU_Modding-pre-split.git`. Never create duplicate clones/worktrees
-  or restore the retired loader, Better Input, renderer, mutex or PC patches,
-  GURecomp or Forge PC ports.
+  `/mnt/storage2/Programs/MHGU_Modding-pre-split.git`. Never delete either mirror or create
+  duplicate clones/worktrees, or restore the retired loader, Better Input, renderer, mutex
+  or PC patches, GURecomp or Forge PC ports.
 - **Authorization.** Preparing work never installs, activates, launches an
   emulator, changes emulator settings, edits saves, publishes or pushes. Commit
   validated, coherent changes locally after checking staged paths, run
   `python3 scripts/mod_distribution.py check` first and keep the custom hooks.
   A mod change is committed in the mod's repo first, then its new pointer in
-  the main repo, whose hook checks that mod's packages.
+  the main repo, whose hook checks that mod's packages. Publishing follows
+  docs/DEVELOPMENT.md "Publishing a mod repo": a full, untruncated history scan read
+  in full, then the visibility change as its own later step.
 - **Preserve** unrelated work, original dumps, library inputs, saves and research
   inputs in `work/`. `backups/` is an optional local archive: agents do not delete
   it, the user may clear it, and nothing may depend on it. Each mod's last
@@ -66,6 +68,17 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 - **Tests outside source.** Rust tests go in the crate's `tests/` folder (`core/tests/*.rs`), never in a
   `#[cfg(test)]` block inside `src/`. Python and ARM tests stay in the mod's `tests/`. The pre-commit
   hook refuses an added `#[cfg(test)]` line (`scripts/code_rules.py`). No mod has inline tests left.
+- **Comment placement.** A comment line goes above the code it describes, never trailing at the
+  right of a statement or a closing brace. When you edit part of a file, move its trailing comments up.
+- **No stale example comments.** After an API or behavior change, re-read every comment in the
+  examples and API docs and fix each one the change made wrong or out of date, in the same change.
+  An example states only the limits its author works within, not a game limit the library lifts.
+- **Commit messages.** Describe the change in your own words from the diff. Never paste the user's
+  request or phrasing into a subject or body. Quoting the tester verbatim stays in `EVIDENCE.json`
+  and the docs.
+- **Third-party sources.** A third-party checkout this repo reads from or generates from lives in
+  `references/NAME/`, with a `references/provenance.json` entry and a row in docs/TOOLS.md. Never
+  keep it only in the session scratchpad.
 - **Know a test's cost before running it.** An emulator test that hooks every instruction in Python
   is slow; hook only the addresses it handles (KQM's `tests/native_adapter.py`: 152 s to 5 s). Run the
   one step you need, once. Prove a timing or measuring command on a
@@ -77,7 +90,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   `.agents/skills/humanizer/SKILL.md` (read the whole file; mark the tells, draft,
   check, final) before it is built, packaged or committed. Show the final text to
   the user in the reply. No exception for short or temporary text. Read the skill
-  file directly if the Skill tool does not list it.
+  file directly if the Skill tool does not list it. The pass also covers an API book,
+  example code comments and the strings an example shows in game. Text copied from a
+  license, notice or standard is a tell: rewrite it in plain words.
 - **American English (hard rule).** Every new or changed word in user-facing text, docs, comments
   and commit messages uses American spelling: color, gray, behavior, center, organize. The
   pre-commit hooks refuse British spellings on added or changed lines (`scripts/spelling_rules.py`:
@@ -139,7 +154,12 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   new payload into build, verify and package only in the phase that ships it.
   `DISTRIBUTION.json` is authoritative.
   Start, promote, withdraw and roll back only with `scripts/mod_lifecycle.py`, never by
-  hand. Every `./build.sh` runs through the candidate guard ("Version and status changes"
+  hand. Run `start` first, on a clean mod repo, before any code change of the new version;
+  never build, test, stash or check out older source while `scripts/paths.py` names a
+  released or packaged version. Never `start` for metadata alone, and ask before starting
+  a version the user did not ask for. Every build, candidate folder and logged label is a
+  plain `rN`: a test build is a normal candidate, never `rN-dev` or `rN-probe`.
+  Every `./build.sh` runs through the candidate guard ("Version and status changes"
   in docs/DEVELOPMENT.md); when it refuses, start a new version, never work around it.
 - **No compatibility with unreleased versions (hard rule).** Keep backward compatibility only with
   what a READY_TO_DISTRIBUTE or PUBLISHED release wrote or read (its `DISTRIBUTION.json` status).
@@ -148,7 +168,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 - **manifest.json.** Every new candidate or release ships the mod-manager
   `manifest.json` beside `romfs/`, registered as a payload (format: "Releases" in
   docs/DEVELOPMENT.md; rules: `scripts/mod_manifest.py`); `package` refuses one
-  without it. Only each mod's last `manifest.txt` version re-packages with it.
+  without it. Only each mod's last `manifest.txt` version re-packages with it. A mod's known
+  GameBanana page goes in its `gamebananalink` at that mod's next needed build, and the same link
+  in its publication record; never ask for a link the workspace already has.
 
 ## Getting work done
 
@@ -157,6 +179,16 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   `PurplefinNeptuna/mhgu-NAME`) and add it as a submodule, so its source never
   enters the main repo. Then
   work through "New plugin: definition of done" in docs/DEVELOPMENT.md.
+- **Ask before a public contract changes.** An API version number, a table layout or an exported
+  behavior other mods read changes only after the user says yes in chat. A step inside a plan they
+  approved is not that yes. After a crash report, explain the cause and propose the fix before
+  building or committing it.
+- **Check the premise in the data first.** Before planning or implementing a feature about game
+  content, compute the set it would affect from RomFS, the main executable or a save, then report
+  its size and examples before any code.
+- **Ask for the run plainly.** When a build or phase needs the tester's in-game run, ask near the
+  top of the report: what to install, what to check and which logs to send. Name the missing run
+  as the blocker before moving to the next phase.
 - Phased plans (`work/*/PLAN.md`): finish the current phase completely,
   including its exit evidence and any candidate packaging it asks for. Then
   report what the next phase needs. Do a plan's numbered steps in order, as
@@ -164,7 +196,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   hook, a copied constant for a derived size). If a step can't be done, leave
   out the code that depends on it and report that step as the blocker. When a
   step finishes, update that step and every section that restates its facts, so
-  the plan never contradicts itself.
+  the plan never contradicts itself. An open-items section lists only what is still open;
+  a settled decision is stated once, where the design describes it.
 - Before reporting work done, review it as someone else's change: "Review before you
   report" in forge-modding `references/validation-and-delivery.md`. Passing tests are not that review.
 - When the user accepts a behaviour or closes a phase, run forge-modding P7
@@ -209,6 +242,12 @@ describe the project as it is now, not how it got here.
 - **The tester** is "the tester" or they/them, never he or she.
 - **One home per fact.** Link instead of copying. When you remove a section or
   file, fix what points at it.
+- **Short sentences.** Write short sentences, about 20 words or fewer. Split a longer one into two
+  or three short ones, a list or a table, never a chain of clauses. Comments in shipped examples
+  follow it too.
+- **API books for mod authors.** A human-facing book follows forge-modding `references/api-books.md`:
+  one section per function with its signature, parameters, return, when to call, notes and a short
+  example, written as fresh prose. Never re-split the agent-facing API.md into it.
 - **Size.** Keep a `DEVELOPMENT.md` under 500 lines and other project docs under
   350. Over that, merge facts and drop narrative. Don't split a file to hide it.
 - **`work/` notes.** Write standing facts from the start, by topic, with no dated or

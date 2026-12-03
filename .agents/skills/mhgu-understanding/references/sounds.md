@@ -22,6 +22,7 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
 ## Sound data
 
 - Menu sounds are `sound\se\system` in `loc/arc/resident.arc`: 36 waves (type `0x79c47b59`), bank `snd_sys_com` (SBKR, `0x15d782fb`) and request table `snd_sys_com` (SRQR, `0x1bcc4966`).
+- Name a sound through this resolver: the request's u16 group `+0x1e` and key byte `+2`, then the group's wave whose parameters 0x4c..0x4d hold the key. Never name one by SBKR file order or a guessed SRQR offset. Cross-check the name against a case the tester heard, and research until it is resolved rather than dropping it.
 - **How a request names a wave** (bytes of the loaders and lookups, checked on every request of `snd_sys_com`, `snd_sys_lb`, `snd_jingle_qst` and the `rt_jNN` banks: each resolves to one wave).
   - SRQR (`rSoundRequest`, vft `0x1794210`, load `0xb67a0c`): header +8 record count, records of 0x84 bytes from 0x34; `0xb68280(table, id)` finds a record by its u16 id at +0 through an index built at load (`0xb67cf0`). Record: byte +2 the key, s16 +0x1c the next request of a chain (-1 none), u16 +0x1e the bank group.
   - SBKR (`rSoundBank`, vft `0x1789758`, load `0x87654c`): magic, version 4, +8 group count, +0xc wave count, +0x10 a third count.

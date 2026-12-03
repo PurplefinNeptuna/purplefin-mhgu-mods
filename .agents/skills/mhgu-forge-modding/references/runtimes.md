@@ -12,6 +12,8 @@ One NRO runs on five hosts. Most bugs that show on one host only come from a row
 
 The tester runs Eden, Ryubing and MHGURecomp. Nobody here runs gu-native or a Switch, so findings for those two come from source and user reports only. Say so.
 
+Its license: upstream is under the "MHGU for Android License", all rights reserved, from version 0.1.7. Version 0.1.6 and earlier are MIT, and the local checkout is that era. Read its current source for facts; never copy code from 0.1.7 or later.
+
 ## Before you ship: one check per row
 
 1. **Instructions.** Run the build's instruction gates (`verify.py`). Ryubing 1.3.3 cannot run QADD/QSUB (`saturating_add`/`saturating_sub` emit them). MHGURecomp's interpreter aborts on NEON three-register-different forms other than VMULL/VMLAL/VMLSL (`VADDW` comes from widened compares). Fixes are in [Diagnostics](diagnostics.md).

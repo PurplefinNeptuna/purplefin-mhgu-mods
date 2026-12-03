@@ -25,6 +25,7 @@ No released source; read from their NROs, inis, logs and our runs.
   - Unguarded sites built as immediates: `0x3de4f8` (nav), `0x6f7220` (upgrade screen driver), `0xbc0e98` (preview viewport), `0x86d34c` (pad poll), `0x6f2c90` (category setter) and `0x70301c` (the upgrade). It calls the upgrade directly from its tree with the window still in the Forge list's state 3, so the screen does not describe the upgrade. Its hook set has changed between builds.
   - Its ini (`katsmithy.ini` in the save folder) keeps `nav_direct`, `upgrade_direct`, `hide_locked`, `owned_icons`, `rotstick = 1` (right stick axis rotates the preview; the click is free).
   - It borrows a weapon id for one frame for the preview, so read its node from `forge_onUpdate` and require the same value twice.
+  - When it asks WishFinder for a route, the kind (0 forge, 1 upgrade) is its own choice for the exact node the player is on. The steps below it come from `weapon_step`, so no `upgrade_step` call is needed.
   - Our bridge read two bss words and hooked its `ImDrawList_AddRectFilled` GOT slot for one pinned build. It is retired, since KatSmithy 8f93b and later call WishFinder themselves; see `mods/wishfinder-katsmithy-bridge/DEVELOPMENT.md` (in Git at `2888d72`). Everything read from that build (draw helpers, tree records, armor cells) is in `work/wishfinder-katsmithy-bridge/FINDINGS.md`.
 
 Source: [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md), [World Sharpness Gauge](../../../../mods/world-sharpness-gauge/docs/worked/sharpness-gauge.md).
@@ -41,7 +42,7 @@ Replaces weapon crafting, upgrades and armor crafting. It hooks the smithy updat
 - New targets include `0x275a68` (hunter creator) and `0x5c7638` (online name tags). Multiplayer Roaming only calls them, so its start-up check ignores them, and its calls now run through the SDK's hooks.
 - It calls `forge_hook_create` on about 160 game sites and checks no bytes first, so a hook of ours on the same entry stacks in either order. Its weapon plugins hook about 25 more.
 - Several targets are built with `add` from another site's offset, so a `movw`/`movt` scan misses them. Simulate the adds up to each `forge_hook_create` call to list them.
-- It hooks `0x2ecefc`, command eligibility. Modern Weapon Controls holds that site strictly and turns its remap off (`Control hook changed`).
+- It hooks `0x2ecefc`, command eligibility. Modern Weapon Controls holds that site strictly and turns its remap off (`Control hook changed`). It is our own local mod, so report such a conflict, but propose no new MWC version for third-party compatibility unless asked.
 - It draws the smithy's top menu from a stack copy of the game's four rows plus its own at 3. Its smithy hook routes A on rows 3 and 4. WishFinder r151 adds its row from the panel's body `0x592ffc`.
 - It hooks both World Sharpness Gauge sharpness functions, `0x29cdfc` and `0x2ad288`. The gauge drew normally beside it.
 - Damage Numbers' hooks sit next to its own (`0x9d67c` ends at `0x9d6f8`) without overlap, and the numbers showed in a quest with Magnet Spike.
