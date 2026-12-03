@@ -85,6 +85,10 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - +0x498 points to a byte table from joint number to joint index; 255 means none. Bytes of main+0x93c240.
 - main+0x93c240 returns a joint's world matrix, at joint +16, or the model's own matrix at +176 when the number has
   no joint. The 64-byte matrix keeps its translation in its last row, so a joint's world position is joint +64..+75.
-  Inference from the MtMatrix layout; not read at runtime yet.
+  Run on MHGU Recomp: a female hunter's 73 joints read at sensible heights, standing in a quest.
+- That hunter, standing: index 9 (98.8 above the hunter's `mPos`) is the neck, and index 10 (104.4) the head.
+  Indices 28 and 40 sit on index 10 and start two 11-joint chains that hang to about 52. Feet are near 5 to 10.
+  Index 0 reads 103.1. Run.
+- The word at joint +144 is not a plain joint number: it read 0xff00 for index 0 and 0x11000000 for index 1. Run.
 - The DTI type list gives `uModel::Joint` 192 bytes, a 64-bit layout; the 160-byte stride above is the target's.
 - An attached model's parent is `mpParent` (+48), and `mParentNo` (+52) is a joint number of it. DTI.
