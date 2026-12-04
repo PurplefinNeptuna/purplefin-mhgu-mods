@@ -86,6 +86,18 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - Texture 832 is the screen shadow mask. Its blue is about 1 where the sun is blocked and about 0 in sun. It covers characters' own pixels, including a hunter's own back and a monster's shadow over a hunter. Run on MHGU Recomp, with screenshots. No mask is drawn in a village house. In the village, a hunter behind a large NPC takes no shadow from it, in stock armor too, and the mask at the hunter's pixels holds none. Run on MHGU Recomp, with screenshots.
 - In the shadow map pass, a model's draws reuse the index buffer, base vertex and index count of its main pass draws.
   Two head draws in the main pass matched four to six shadow map draws per frame. Run on MHGU Recomp.
+- 49 distinct fragment shaders in `root.arc` sample with a depth compare, each with exactly 4 such fetches. The most
+  common, code `0x1b96474`, has 41 copies. Bytes.
+- `0x1b96474` writes one shadow amount to all four channels. Translated shader:
+  - Generics 0, 1 and 2 hold one cascade's coordinates each (x, y, depth). It takes the first that fits its tests
+    around y 1/6, 1/2 and 5/6, so the cascades fill thirds of the shadow map.
+  - It averages 4 compare fetches offset by `cb6[17].zw`.
+  - It gives 0 where the normal (generic 5) faces away from the light, `-cb6[1].yzw`.
+  - Generic 4's w is a distance: no shadow past `cb6[2].z`, and a fade by `cb6[2].w` and `cb6[22].y`.
+- Inference: these are pass 3's shaders, so a model not drawn in pass 3 gets the mask of whatever is behind it.
+- Package records (data word 4106, 18 words): columns 1 and 2 have 6310 and 6302 distinct values. Read as vertex
+  and fragment blob indices, in file order from 0 or 1, they don't pair Base Color with its known vertex shaders.
+  Bytes.
 
 ## Model joints
 
