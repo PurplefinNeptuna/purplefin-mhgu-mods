@@ -94,7 +94,27 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
   - It averages 4 compare fetches offset by `cb6[17].zw`.
   - It gives 0 where the normal (generic 5) faces away from the light, `-cb6[1].yzw`.
   - Generic 4's w is a distance: no shadow past `cb6[2].z`, and a fade by `cb6[2].w` and `cb6[22].y`.
-- Inference: these are pass 3's shaders, so a model not drawn in pass 3 gets the mask of whatever is behind it.
+- A hunter's draws into the mask target reuse its main pass keys and run this algorithm: vertex `0x19564b4`,
+  fragment `0x35f0c50` (code identical to one of the 49). Run on MHGU Recomp, 14 captures, shaders named by the
+  FNV-1a 64 of their whole 0x848-byte control section. A model not drawn there gets the mask of what is behind it.
+- That draw binds a 368-byte shadow buffer at vertex binding 3 and fragment binding 2, a 432-byte camera buffer
+  at vertex binding 1, and the shadow map at fragment texture 0. The map's sampler is `0x640`; its texture slot
+  changed between areas (`0xd01`, `0x781`, `0x1082`). Run on MHGU Recomp.
+- Shadow buffer rows (vec4). Run on MHGU Recomp:
+  - 1: yzw is the light's travel direction.
+  - 2: z is the view distance (10000), w its inverse.
+  - 3..6, 7..10 and 11..14: the cascades' world-to-map matrices, `p.x r0 + p.y r1 + p.z r2 + r3`. At the hunter's
+    position the three results fell in the map's top, middle and bottom thirds.
+  - 17: the map size (1024, 3072) and one texel.
+  - 21: x is a slope factor (2.857); z is a push along the light per unit of clip w (0).
+- Camera buffer rows: 0..3 view-projection and 7..10 view, both `p.x r0 + p.y r1 + p.z r2 + r3`, and 11..14 the
+  camera's world matrix, its position equal to `uCamera` `mCameraPos`. Run and translated shader.
+- The vertex shader writes the world position (generic 4 xyz), the view depth (generic 4 w), and the three cascade
+  coordinates (generics 0..2) of the world position moved by `-clip.w * r21.z` along the light. Translated shader.
+- The fragment's embedded constants are 1e-6, 0.4975, 0.1658333 and -5. Its result is 0 when the unit normal faces
+  away from the light, else `max(1 - clamp(f * r21.x), mean of 4 compares)` times a fade, with f the facing. The
+  fade is a smooth step of `5 - 5 * depth * r2.w`: full to 8000 units, 0 at 10000. Translated shader.
+- No 16-byte row of the shadow buffer appears in the area's `uStableShadow`. Run on MHGU Recomp.
 - Package records (data word 4106, 18 words): columns 1 and 2 have 6310 and 6302 distinct values. Read as vertex
   and fragment blob indices, in file order from 0 or 1, they don't pair Base Color with its known vertex shaders.
   Bytes.
