@@ -83,7 +83,7 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - Those draws use depth test 4 (`NVN_DEPTH_FUNC_LEQUAL`), and their command buffers set no depth range. Run on MHGU Recomp.
 - Quests on that run read `uStableShadow` +72 as 10000, +96 as 6000, and +80 and +84 as 1000. Run on MHGU Recomp.
 - A 256x1 `RGBA8` pass with no indexed draws can come first.
-- Texture 832 is the screen shadow mask. Its blue is about 1 where the sun is blocked and about 0 in sun. It covers characters' own pixels, including a hunter's own back and a monster's shadow over a hunter. Run on MHGU Recomp, with screenshots. No mask is drawn in a village house.
+- Texture 832 is the screen shadow mask. Its blue is about 1 where the sun is blocked and about 0 in sun. It covers characters' own pixels, including a hunter's own back and a monster's shadow over a hunter. Run on MHGU Recomp, with screenshots. No mask is drawn in a village house. In the village, a hunter behind a large NPC takes no shadow from it, in stock armor too, and the mask at the hunter's pixels holds none. Run on MHGU Recomp, with screenshots.
 - In the shadow map pass, a model's draws reuse the index buffer, base vertex and index count of its main pass draws.
   Two head draws in the main pass matched four to six shadow map draws per frame. Run on MHGU Recomp.
 

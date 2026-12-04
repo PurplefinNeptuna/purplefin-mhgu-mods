@@ -27,4 +27,4 @@ The game can present a smaller crop of an unchanged swapchain (handheld mode). s
 - In the village and in quests, viewport 0 holds the first `uVillageCamera` or `uQuestCamera` a unit walk finds. Run on MHGU Recomp.
 - Viewport 7 holds a `uFreeCamera` at 0, 200, -700, looking at 0, 200, 0, in every area. Title and loading screens put another such camera in viewport 0. A `uSubSceneCamera` once filled viewport 6 before the first area. Run on MHGU Recomp.
 - Village, hub and house cameras can't be turned by the player. A capture of `uVillageCamera` samples in the camera function's arguments lagged the picture (one MHGU Recomp report; cause unknown).
-- A screen-space shadow effect gave wrong results in the village, with the same camera and the same screen shadow mask as quests (MHGU Recomp screenshots). So the camera is not the cause. Run.
+- The village uses the same camera kind and the same screen shadow mask as quests, so a camera is not why shadows differ there (see `rendering.md`, "Lights and shadows"). Run on MHGU Recomp.
