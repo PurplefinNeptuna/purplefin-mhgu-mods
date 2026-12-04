@@ -111,9 +111,10 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
   camera's world matrix, its position equal to `uCamera` `mCameraPos`. Run and translated shader.
 - The vertex shader writes the world position (generic 4 xyz), the view depth (generic 4 w), and the three cascade
   coordinates (generics 0..2) of the world position moved by `-clip.w * r21.z` along the light. Translated shader.
-- The fragment's embedded constants are 1e-6, 0.4975, 0.1658333 and -5. Its result is 0 when the unit normal faces
-  away from the light, else `max(1 - clamp(f * r21.x), mean of 4 compares)` times a fade, with f the facing. The
-  fade is a smooth step of `5 - 5 * depth * r2.w`: full to 8000 units, 0 at 10000. Translated shader.
+- The fragment's embedded constants are 1e-6, 0.4975, 0.1658333 and -5 (bits `0x358637bd`, `0x3efeb852`,
+  `0x3e29d037`, `0xc0a00001`). Let f be the unit normal against the light. Below 0 the amount is 1, unlike
+  `0x1b96474`'s 0. Otherwise it is `max(1 - clamp(f * r21.x), mean of 4 compares)`. The fade multiplies it: a
+  smooth step of `5 - 5 * depth * r2.w`, full to 8000 units and 0 at 10000. Translated shader.
 - No 16-byte row of the shadow buffer appears in the area's `uStableShadow`. Run on MHGU Recomp.
 - Package records (data word 4106, 18 words): columns 1 and 2 have 6310 and 6302 distinct values. Read as vertex
   and fragment blob indices, in file order from 0 or 1, they don't pair Base Color with its known vertex shaders.
