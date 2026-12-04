@@ -34,7 +34,10 @@ A new hook site, or a code word a mod reads, needs this check: parse the IPS and
 4.0.0 (tag `v4.0.0`, commit `e987c26`) has 461 IPS records.
 Its only record inside a window offset named in our mods' sources is the smithy picker word above.
 That scan matched `0x00`-prefixed offsets in each mod's `src` and `scripts/verify.py`, so it covers each mod's `signatures.rs`.
-Its `allocations.toml` adds the Apex variants (`variant_alias`), guest intruders (`guest_add`, `upgrade_in`) and per-quest maps (`quest_maps`); no mod reads them yet.
+Its `allocations.toml` adds the Apex variants (`variant_alias`), guest intruders (`guest_add`, `upgrade_in`) and per-quest maps (`quest_maps`).
+Its 31 packages give 28 `port_monsters` entries of 208 bytes (3.1.1: 14 of 200 bytes), 4 maps, 35 tours and 2 quest maps.
+The compiler folds its three upgrades into code, so no array in `subsdk1` holds them.
+WishFinder reads the table from the loaded `subsdk1` without a version ([its tables](../../../../mods/wishfinder/docs/worked/wishfinder-tables.md)).
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 
