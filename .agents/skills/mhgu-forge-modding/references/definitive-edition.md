@@ -37,6 +37,12 @@ That scan matched `0x00`-prefixed offsets in each mod's `src` and `scripts/verif
 Its `allocations.toml` adds the Apex variants (`variant_alias`), guest intruders (`guest_add`, `upgrade_in`) and per-quest maps (`quest_maps`).
 Its 31 packages give 28 `port_monsters` entries of 208 bytes (3.1.1: 14 of 200 bytes), 4 maps, 35 tours and 2 quest maps.
 The compiler folds its three upgrades into code, so no array in `subsdk1` holds them.
+Each upgrade is an Apex, and `frenzy.c`'s `s_quests` rows name every Apex spawn, so those rows give the upgrades.
+The rows are 8 bytes {u32 quest, u16 ID, u8 state, u8 slot}, 113 of them, ended by a zero quest; 3.1.1 has none.
+`s_guest_adds` (3 records of 36 bytes, {u16 quest, u16 ID, u8 slot, u8 weight, ..}) adds guests the quest files leave out.
+The crystal groups sit at the end of `frenzy_species` (41 records of 160 bytes) and `frenzy_apex` (8 of 70).
+Each is three ranks of five {u8 chance, u8 count, u16 item} entries, closed by chance 255.
+These counts and sizes are from the 4.0.0 `subsdk1`, checked against its source by WishFinder's `tests/de_scan.py`.
 WishFinder reads the table from the loaded `subsdk1` without a version ([its tables](../../../../mods/wishfinder/docs/worked/wishfinder-tables.md)).
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
