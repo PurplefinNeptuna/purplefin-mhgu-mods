@@ -24,7 +24,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r112 | DEVELOPMENT candidate (white-skin diagnostics, no fix); r77 is READY_TO_DISTRIBUTE | r112 ran on MHGU Recomp (white skin = textures never marked); r111 ran on MHGU Recomp, white-skin bug still open; r110 ran on MHGU Recomp, white-skin bug still open; r109 accepted on MHGU Recomp (see-through edges); r107 superseded unrun; r106 probe ran on MHGU Recomp; r91 accepted on MHGU Recomp; r77 accepted on MHGU Recomp |
 | Village Quests in Hub | r8 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
-| WishFinder (was Wishlist) | r159 | DEVELOPMENT candidate (reads Definitive Edition's quest list, Apex and frenzy tables from its code) | Not run (r157 ran on Eden with DE 3.1.1); r153 accepted on Eden. Needs Key Quest Markers r20+ |
+| WishFinder (was Wishlist) | r159 | DEVELOPMENT candidate (reads Definitive Edition's quest list, Apex and frenzy tables from its code) | Ran on Eden with DE 3.1.1 (table matches the host), not with 4.0.0; r153 accepted on Eden. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
 | World Sharpness Gauge | r71 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
