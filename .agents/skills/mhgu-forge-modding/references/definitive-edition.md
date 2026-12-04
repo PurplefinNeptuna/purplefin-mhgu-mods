@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current version: **3.1.1** (tag `v3.1.1`, commit `67b8914`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
+Current version: **4.0.0** (tag `v4.0.0`, commit `e987c26`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -13,7 +13,7 @@ An IPS32 file for main (`FB08F1D20FD1204FE7070672777F869B.ips`, file offset - 0x
 | `0x3bb318` star board fill (`board_put`) | `e28ff790` both | `tour_board` puts its Harvest Tours and ported quests first and returns 0; the fill's own code follows | Village Quests in Hub r7 accepts it and flips around the fill's three callers; r6 refuses it |
 | `0xb80fd0` atlas lookup | `e28ff771` both | To +0xabfd8; stub +0x3614 / +0x3a64, handler +0xd47c / +0xdbbc, the same code; claims only ids with top 24 bits `0x4d4800` | WishFinder accepts it and still gets the game's record for ids 9 and 21 |
 | `0x19443c` item obtained bit | `e28ff798` / `e28ff799` | To +0x7f444 / +0xbf444; stub +0x4344 / +0x47dc, handler +0x8ad0 / +0x9148, the same code; replaces the function | WishFinder r147 accepts both |
-| `0x6fcebc` smithy picker | `e3005bf5` both | Raises the last item id from 2989 to 3061 | WishFinder checks this word at start and accepts it; 2.0.0's `#0xbed` keeps it off |
+| `0x6fcebc` smithy picker | `e3005bf5` both | Raises the last item id from 2989 to 3061 (4.0.0: `e3005c1b`, 3099) | WishFinder calls the picker and does not check this word |
 | `0x3a3874` capture and break record | `e28ff790` both | 3.0.0 handler +0x9458 serves its monsters from `mhgu_de/*.bin` | Read by WishFinder's table builders |
 | `0x152960` file lookup by ID | `e28ff79a` both | 3.0.0 handler +0x71d8 through the stub at +0x148; returns 0 below ID `0x10700` and serves only its packages' `FILE` chunks | |
 | `0xac0ec` dropped-material carve pick | `e28ff79c` both | | |
@@ -30,6 +30,11 @@ Its other changes are new jump immediates at sites it already patched.
 No 3.1.1 record falls inside a signature window of any of our mods (every mod's `signatures.rs` windows checked against the IPS diff).
 It keeps `allocations.toml` and its 51 quest files; eight quests changed their files but not their maps or boss records (WishFinder's stand-in rule still applies, read with its `generate_quests.py`).
 A new hook site, or a code word a mod reads, needs this check: parse the IPS and look for a record there.
+
+4.0.0 (tag `v4.0.0`, commit `e987c26`) has 461 IPS records.
+Its only record inside a window offset named in our mods' sources is the smithy picker word above.
+That scan matched `0x00`-prefixed offsets in each mod's `src` and `scripts/verify.py`, so it covers each mod's `signatures.rs`.
+Its `allocations.toml` adds the Apex variants (`variant_alias`), guest intruders (`guest_add`, `upgrade_in`) and per-quest maps (`quest_maps`); no mod reads them yet.
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 
