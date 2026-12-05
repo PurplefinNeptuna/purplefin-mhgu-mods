@@ -161,10 +161,9 @@ literal=<script>&
         self.assertIn(b'<p>One.</p>', plain)
         profile['compact_html'] = True
         html = distribution.gamebanana_readme_html(markdown, profile).decode()
-        self.assertIn('</h2>\nOne.<br><br>\n<ol>\n<li>First</li>\n<li>Copy:<ul>\n'
-                      '<li>Nested</li>\n</ul></li>\n<li>Last<br><br></li>\n</ol>\nTwo.<br><br>\n', html)
-        if profile['ai_code']['used']:
-            self.assertIn('<p>AI assistance from', html)
+        self.assertIn('</h2>\nOne.\n<ol>\n<li>First</li>\n<li>Copy:<br>Nested</li>\n'
+                      '<li>Last<br><br></li>\n</ol>\nTwo.<br><br>\n', html)
+        self.assertNotIn('<p>', html)
 
     def test_gamebanana_asset_credits_and_code_only_exceptions(self):
         profile = copy.deepcopy(self.spec['gamebanana'])

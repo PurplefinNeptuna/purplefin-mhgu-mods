@@ -185,9 +185,17 @@ def validate_gamebanana(profile):
                 'Describe the applicable GameBanana credit')
 
 
+def flat_sublist(match):
+    """A bulleted list inside a list item as lines under its text: GameBanana shows nested lists badly."""
+    return '<br>' + '<br>'.join(re.findall(r'<li>(.*?)</li>', match[1])) + '</li>'
+
+
 def compact_html(html):
-    """Space a rendered guide with line breaks: no <p>, two <br> after paragraphs and top-level lists."""
+    """Space a rendered guide with line breaks: no <p>, two <br> after paragraphs and top-level lists.
+    A paragraph that leads into a list, table or code block gets none, since those already start a line."""
     html = re.sub(r'<li><p>(.*?)</p>\n?(?=<[uo]l|</li>)', r'<li>\1', html)
+    html = re.sub(r'(?<!\n)<ul>\n((?:<li>.*?</li>\n)+)</ul></li>', flat_sublist, html)
+    html = re.sub(r'<p>(.*?)</p>(?=\n<(?:[uo]l|table|pre)[ >])', r'\1', html)
     html = re.sub(r'<p>(.*?)</p>', r'\1<br><br>', html)
     return re.sub(r'</li>\n(</[uo]l>)(?=\n|$)', r'<br><br></li>\n\1', html)
 
@@ -216,7 +224,7 @@ def collapsible_html(blob, compact):
     lead, sections = guide_sections(blob.decode('utf-8'))
     output = [render(lead)] if lead.strip() else []
     for heading, body in sections:
-        output += ['<details>', '<summary><strong>' + readme_inline(heading) + '</strong></summary>', render(body),
+        output += ['<details open>', '<summary><strong>' + readme_inline(heading) + '</strong></summary>', render(body),
                    '</details>']
     return '\n'.join(output)
 
@@ -229,11 +237,12 @@ def gamebanana_readme_html(blob, profile):
         return f'<a href="{escape(record["url"], quote=True)}">{escape(record["name"])}</a>'
 
     output = []
+    compact = profile.get('compact_html')
     code = profile['ai_code']
     if code['used']:
-        output += ['<h2><strong>AI-assisted code</strong></h2>',
-                   '<p>AI assistance from ' + ', '.join(link(tool) for tool in code['software']) + ': ' +
-                   escape(code['scope']) + '</p>']
+        scope = ('<p>AI assistance from ' + ', '.join(link(tool) for tool in code['software']) + ': ' +
+                 escape(code['scope']) + '</p>')
+        output += ['<h2><strong>AI-assisted code</strong></h2>', compact_html(scope) if compact else scope]
     for asset in profile['ai_assets']:
         output += ['<h2><strong>AI-generated assets</strong></h2>', '<p>' + escape(asset['description']) + '</p>']
         for group, heading in (('software', 'AI software'), ('inputs', 'Input credits'),
@@ -242,7 +251,6 @@ def gamebanana_readme_html(blob, profile):
             output += ['<li>' + link(record) + ' by ' + escape(record['author']) + '</li>'
                        for record in asset[group]]
             output.append('</ul>')
-    compact = profile.get('compact_html')
     if profile.get('collapsible'):
         output.append(collapsible_html(blob, compact))
     else:
