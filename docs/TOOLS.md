@@ -30,6 +30,7 @@ FFmpeg, Wine, Node, compiler/Qt are reused; no system packages installed.
 | [MHGU DTI dumper](https://github.com/Fexty12573/mhgu-dti-dumper) | Runtime reflection results indexed; extraction plugin removed after trial | `./scripts/tool.sh research find QUERY --kind dti` |
 | [forge-rs](https://github.com/Fexty12573/forge-rs) 2.0.0 | Rust Forge plugin crates and Cargo scaffold/build command; isolated runtime (every mod vendors 1.5.0) | `./scripts/tool.sh forge-rs status` |
 | Wiki model plugins | MHGU MaxScript import/export resources | `./scripts/tool.sh model-plugins` |
+| MHGU Appearance Studio 0.1 (MHGU外观工坊, Daozaa) | Windows app: model to armor MOD with CTC/CCL physics and motion preview; bundles stock player ARCs | Not launched; `tools/mhgu-appearance-workshop/MHGUAppearanceStudio/MHGUAppearanceStudio.exe` |
 | Wiki binary templates | 010 Editor `.bt` reference files | `./scripts/tool.sh templates` |
 
 Download hashes: `tools/downloads/download-manifest.json`. They were checked
@@ -57,6 +58,9 @@ with its revision in `references/provenance.json`.
 | MHGU Charge Blade to 4G docs | `references/MHGU-Charge-Blade-To-4G/` (`docs/` and `README.md` of https://github.com/Lawrence-al/MHGU-Charge-Blade-To-4G at commit `c1e5693`, in Chinese; later commits turn the docs into stubs pointing at the author's private notes). Charge Blade Forge plugins in Rust: moveset, SAED, hitdata, presentation |
 | Ryubing | same checkout, remote `ryubing` (https://git.ryujinx.app/projects/Ryubing.git), tag `ryubing-1.3.3` = upstream `1.3.3`, commit `e2143d43b` |
 | Daozaa's render plugins | `references/MHGU-Character-Render-Fix/` (commit `6844b31`) and `references/MHGU-Anime-Toon/` (commit `601fc87`), clones of https://github.com/Daozaa. C Forge plugins for Recomp that wrap the game's NVN table, as Skin Loader does. No license |
+| MT Framework Tools 1.4.28 | `references/MT_Framework_Tools/` (Daozaa, commit `70ed1aa`). Blender 3.0 add-on: MOD, TEX, CTC, CCL and XFS import and export. MIT |
+| MHGU Workshop 5.8.7 | `references/MHGU_Workshop/` (Daozaa, commit `2fd1064`). tkinter ARC, MRL and TEX editor. MIT |
+| MHGU Skin Exporter | `references/mhgu-skinloader-blenderexportplugin/` (morerokk, commit `20145dc`). Blender 4.2 add-on that writes Skin Loader skins. GPL-3.0-or-later |
 
 Ryubing 1.3.3 is built from `git archive ryubing-1.3.3` into
 `/mnt/storage2/Programs/Ryubing-1.3.3/src/` with the release workflow's command,
