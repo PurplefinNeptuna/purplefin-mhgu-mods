@@ -56,6 +56,7 @@ with its revision in `references/provenance.json`.
 | MHGU Definitive Edition 3.1.0 | `references/MHGU-Definitive-Edition/` (shallow clone of https://github.com/Scrimas/MHGU-Definitive-Edition at tag `v3.1.0`, commit `bd3785d`; WishFinder's `core/src/definitive_edition.rs` comes from its `allocations.toml`). Installed mod files: `/mnt/storage2/Programs/MHGU-DE/mod/` |
 | MHGU Charge Blade to 4G docs | `references/MHGU-Charge-Blade-To-4G/` (`docs/` and `README.md` of https://github.com/Lawrence-al/MHGU-Charge-Blade-To-4G at commit `c1e5693`, in Chinese; later commits turn the docs into stubs pointing at the author's private notes). Charge Blade Forge plugins in Rust: moveset, SAED, hitdata, presentation |
 | Ryubing | same checkout, remote `ryubing` (https://git.ryujinx.app/projects/Ryubing.git), tag `ryubing-1.3.3` = upstream `1.3.3`, commit `e2143d43b` |
+| Daozaa's render plugins | `references/MHGU-Character-Render-Fix/` (commit `6844b31`) and `references/MHGU-Anime-Toon/` (commit `601fc87`), clones of https://github.com/Daozaa. C Forge plugins for Recomp that wrap the game's NVN table, as Skin Loader does. No license |
 
 Ryubing 1.3.3 is built from `git archive ryubing-1.3.3` into
 `/mnt/storage2/Programs/Ryubing-1.3.3/src/` with the release workflow's command,
