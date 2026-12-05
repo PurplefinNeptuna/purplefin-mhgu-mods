@@ -59,6 +59,19 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - Lit and unlit materials use the same 12-byte command for each of these names. Option values: FAlbedoMap `0xa826a57e`, FAlbedoMapColorOnly `0x9e8c857f`, FTransparencyAlpha `0x8e54a573`, FTransparencyAlphaConstant `0x3ef66776`. Bytes.
 - Ported skins drawn only with lit materials wash out under lamps and bright areas; the same materials drawn unlit with this block look right, alpha cutouts included. Run, MHGU Recomp.
 
+## Chain physics and collision
+
+- CTC v0x16: a 0x3C header, then 80-byte chain records and 96-byte node records. The header holds the chain count at +0x10, the node count at +0x14 and the step time at +0x1C (1/60 s). Bytes, all 786 stock player CTC files.
+- Header bytes +0x34..+0x39 are 1 in every stock file. Ported skins use 3 or 6 in the first three. The `uCnsTinyChain` DTI lists six u8 solver counts in this order: `mSolveScrColNum`, `mSolveMdlColNum`, `mSolveChnColNum`, `mSolveSelColNum`, `mSolveAngNum`, `mSolveStrNum`. That these bytes are those counts is inference.
+- Chain record: node count, group word at +4, gravity float3 at +0x20, then damping, translation force, spring, wind, limit force, friction and reflect from +0x30. Names from the `cChainGroup` DTI and a third-party tool; bytes for the layout.
+- Node record: bone id at +0, first-of-chain flag at +2, collision radius at +8 (5.0 in stock), a 4x4 rest rotation at +0x10, then angle limit, mass and elasticity at +0x50. Bytes for the layout; names from the same tool.
+- A node's rest rotation points its first row at the next node, and the last node's is identity. A chain whose rest pose folds back on itself jitters every frame. Run.
+- Stock chains have 2 to 4 nodes (470 of 2, 446 of 3, 4 of 4). Their most common values (damping 0.02, translation force 1.0, gravity -980) make chains of 7 to 10 nodes flail. Chains of 5 bones and an end node, damping about 0.4 and gravity -300 swing smoothly. Bytes for the counts; run for the look.
+- Group word bit `0x04` turns collision on (`0x2304` against `0x2300`). It is set on chains in 66 stock body and 91 stock waist files. Bytes; the meaning comes from a third-party tool and the run below.
+- CCL v`0x80618`: a 16-byte header (`CCL\0`, version, count, count * 64), then 64-byte capsules. A capsule has u32 1, bone a and bone b as u16 at +4, enabled at +8, a start offset from bone a at +0x10, an end offset from bone b at +0x20 and the radius at +0x2C. Bytes, all 153 stock helm CCLs.
+- The game takes a CCL from the helm only: `0x288d10` asks for one on the helm, and `0x307278` stores it at part `+0x138c`. Capsules in the helm's CCL stop the chains of the body piece too. The hunter's joints 0 to 19 have no rest rotation, so an offset is a position minus the joint's. Run on MHGU Recomp, with a helm model that carries joints 0 to 19.
+- Stock helm CCLs use only joints 0 to 4. Stock helm models can carry as few joints as 2, 3 and 4 (f/001). Whether a capsule on a joint the helm model lacks works is open.
+
 ## Textures in armor
 
 - Part colour maps are DXT5/BC3 (TEX format byte +0xd `0x17`); `_BM+A` masks are BC4 (`0x19`). Data is the last `u32 @ +0x10` bytes, 16-byte blocks in the Switch block order; a block's two RGB565 end colours are at +8 and +10, so scaling those changes colour without decoding. TEX header: [Resources and tooling](file-formats.md#file-layouts).
