@@ -24,7 +24,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r130 | READY_TO_DISTRIBUTE, release | Accepted on MHGU Recomp and Eden, fast flavor included |
 | Village Quests in Hub | r8 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
-| WishFinder (was Wishlist) | r160 | DEVELOPMENT, candidate (reads Definitive Edition's quest list, Apex and frenzy tables from its code; fixes DE 4.0.1's map table) | NOT RUN; r159 accepted on Eden with DE 3.1.1 and 4.0.0. Needs Key Quest Markers r20+ |
+| WishFinder (was Wishlist) | r160 | DEVELOPMENT, candidate (reads Definitive Edition's quest list, Apex and frenzy tables from its code; fixes DE 4.0.1's map table) | Ran on Eden with DE 4.0.0 and 4.0.1, not accepted; r159 accepted with DE 3.1.1 and 4.0.0. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r11 | READY_TO_DISTRIBUTE, release | Eden with My Weapon Tree 0.67 and WishFinder r83 |
 | World Sharpness Gauge | r71 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
