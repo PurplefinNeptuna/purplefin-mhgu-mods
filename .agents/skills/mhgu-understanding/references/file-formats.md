@@ -8,8 +8,18 @@ Verified on the 1.4.0 RomFS with real files.
 | --- | --- |
 | ARC version 17 | 12-byte header: `ARC\0`, u16 version 17, u16 count. Then `count` 80-byte entries: 64-byte name, u32 type hash, u32 packed size, u32 flags, u32 offset. Each entry is one zlib stream; unpacked size is `flags & 0x1fffffff` (all 14,154 entries checked) |
 | GMD text | `GMD\0`; string count at +0x18, strings' byte size at +0x20; the strings are NUL-separated at the end of the file, UTF-8 |
-| `rTexture` (TEX) | `TEX\0`, 24-byte header. Byte 13 is the format: `0x07` RGBA8, `0x13` BC1, `0x17` BC3. The word at +8 holds mip count (bits 0..5), width (6..18) and height (19..31). Level 0 follows |
-| Texture layout | Tegra block-linear: GOBs of 64 bytes by 8 rows, 16 GOBs to a block, over texels (RGBA8) or 4x4 blocks (BC) |
+| `rTexture` (TEX) | `TEX\0`, 24-byte header. Byte 13 is the format: `0x07` RGBA8, `0x13` BC1, `0x17` BC3. The word at +8 holds mip count (bits 0..5), width (6..18) and height (19..31). +16 is the size of all levels. With one level, level 0 follows. With more, one word per level from level 1 follows first: its offset from level 0 (`boss_demo_00_HQ`, 11 levels, level 0 at +64) |
+| Texture layout | Tegra block-linear: GOBs of 64 bytes by 8 rows, 16 GOBs to a block, over texels (RGBA8) or 4x4 blocks (BC). A level under 128 rows uses the smallest power of two that covers its GOB rows. Each level is padded to whole blocks (all 11 levels of `boss_demo_00_HQ`) |
+| `rGUIFont` (GFD) | `GFD\0`; +0x10 page suffix, +0x14 font size, +0x18 page count, +0x1c record count. Then a path to the pages and 20-byte glyph records; see GFD fonts below |
+
+GFD fonts (`boss_demo` in `questUIDemo_eng.arc`, `font_festa`; page naming at `main+0xb82858`):
+
+- `boss_demo`'s header has six floats after +0x24, then the page path's length at +0x40, the path and a NUL.
+- Each record holds the code, a page byte, 12-bit x and y, and 12-bit width and height.
+- Then a mode byte, 12-bit advance width and height, the byte 20, two offset bytes and `ffff`.
+- Records are sorted by code. Mode 0 is a whole cell. Mode 1 is a tight box placed by the offset bytes.
+- Page files are `%s_%02d%s` of path, page and suffix. Suffix table `0x1794d5c`: 1 `_ID`, 2 `_HQ`.
+- Pages are white RGBA8 with the glyphs in alpha.
 
 Language folders and the game's language byte: `+0xa5` of the session (sGameControl), the object in cell `0x188ca48`. `cQuestData::getMessage` `0x37a2e4` reaches it through GOT word `0x1838bb4`, three loads; its jump table at `0x37a310` picks the text slot (`+236` English, `+240` French, `+252` Spanish, `+244` German, `+248` Italian, `+256` and `+260` the two Chinese). The game's own language setting decides it, not the console's.
 
