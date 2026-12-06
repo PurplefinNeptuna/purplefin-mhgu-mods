@@ -12,7 +12,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 
 | Mod | Current | Status | Runtime |
 | --- | --- | --- | --- |
-| Damage Numbers | r55 | DEVELOPMENT candidate (probe: the game's GUI also draws up to 32 numbers) | Not run; r51 accepted |
+| Damage Numbers | r55 | DEVELOPMENT candidate (probe: the game's GUI also draws up to 32 numbers) | Ran on MHGURecomp, numbers shown; r51 accepted |
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
 | Lock-on Target | r7 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
