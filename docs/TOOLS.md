@@ -60,7 +60,8 @@ with its revision in `references/provenance.json`.
 | Daozaa's render plugins | `references/MHGU-Character-Render-Fix/` (commit `6844b31`) and `references/MHGU-Anime-Toon/` (commit `601fc87`), clones of https://github.com/Daozaa. C Forge plugins for Recomp that wrap the game's NVN table, as Skin Loader does. No license |
 | MT Framework Tools 1.4.28 | `references/MT_Framework_Tools/` (Daozaa, commit `70ed1aa`). Blender 3.0 add-on: MOD, TEX, CTC, CCL and XFS import and export. MIT |
 | MHGU Workshop 5.8.7 | `references/MHGU_Workshop/` (Daozaa, commit `2fd1064`). tkinter ARC, MRL and TEX editor. MIT |
-| MHGU Skin Exporter | `tools/mhgu-skin-exporter/`, our fork of https://github.com/morerokk/mhgu-skinloader-blenderexportplugin (remote `upstream`, base `20145dc`, branch `skin-loader-physics`). Blender 4.2 add-on that writes Skin Loader skins. GPL-3.0-or-later |
+| MHGU Skin Exporter | `tools/mhgu-skin-exporter/`, our fork of https://github.com/morerokk/mhgu-skinloader-blenderexportplugin (remote `upstream`, base `20145dc`, branch `skin-loader-physics`). Blender 4.2 add-on that writes Skin Loader skins. GPL-3.0-or-later. Settings, the Height and Legs fit and checks for a Unity rip: its guide (`mdbook build guide`) |
+| AR bundle decrypter | `references/ar-bundle-decrypter/AR_Bundle_Decrypter.py`, one file from ResHax topic 19346, supplied by the user. Atelier Resleriana PC bundle cipher, used by `work/atelier-resleriana` (divisor fixed there). No license |
 
 Ryubing 1.3.3 is built from `git archive ryubing-1.3.3` into
 `/mnt/storage2/Programs/Ryubing-1.3.3/src/` with the release workflow's command,

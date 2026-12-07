@@ -72,6 +72,13 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - The game takes a CCL from the helm only: `0x288d10` asks for one on the helm, and `0x307278` stores it at part `+0x138c`. Capsules in the helm's CCL stop the chains of the body piece too. The hunter's joints 0 to 19 have no rest rotation, so an offset is a position minus the joint's. Run on MHGU Recomp, with a helm model that carries joints 0 to 19.
 - Stock helm CCLs use only joints 0 to 4. Stock helm models can carry as few joints as 2, 3 and 4 (f/001). Whether a capsule on a joint the helm model lacks works is open.
 
+## Hunter skeleton and motions
+
+- Player motion files are LMT v67: `LMT\0`, u16 version `0x43`, u16 motion count, then u32 motion offsets from +8. A motion header starts with its track table offset and track count. Track headers are 36 bytes, and their first four bytes are compression, usage, joint type and bone id. Bytes, all 40 player LMTs (2169 motions) in `nativeNX/arc/player/**/*.arc`.
+- In every one of those motions, only bone 0 has a position track (usage 1), plus bone 255 with usage 4. Every other bone has rotation tracks only. That usage 1 is local position, 4 absolute position and 0 local rotation comes from MT Framework tooling; inference.
+- So the game overwrites the hip joint's position each frame, and every other joint's offset comes from the model's own bone table. A skin whose hip joint sits below the hunter's floats by that distance. A skin that keeps the hip joint and starts shorter legs 20 units below it stands on the floor. Run, Eden.
+- Female hunter f/001: the body model spans y -107.0 to 70.1 (177.1 units), and the leg model's sole is at -105.0. Joints (hips at 0): head 50.9, hand 37.0, knee -58.6, ankle -94.6. Bytes.
+
 ## Textures in armor
 
 - Part colour maps are DXT5/BC3 (TEX format byte +0xd `0x17`); `_BM+A` masks are BC4 (`0x19`). Data is the last `u32 @ +0x10` bytes, 16-byte blocks in the Switch block order; a block's two RGB565 end colours are at +8 and +10, so scaling those changes colour without decoding. TEX header: [Resources and tooling](file-formats.md#file-layouts).
