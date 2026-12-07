@@ -79,6 +79,12 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - So the game overwrites the hip joint's position each frame, and every other joint's offset comes from the model's own bone table. A skin whose hip joint sits below the hunter's floats by that distance. A skin that keeps the hip joint and starts shorter legs 20 units below it stands on the floor. Run, Eden.
 - Female hunter f/001: the body model spans y -107.0 to 70.1 (177.1 units), and the leg model's sole is at -105.0. Joints (hips at 0): head 50.9, hand 37.0, knee -58.6, ankle -94.6. Bytes.
 
+## Model sizes
+
+- A female armor set's five models together hold 4,225 vertices (f/001) to 12,623 (f/681), median about 6,900, over 572 sets. HD Project's armor models are byte for byte the vanilla ones; it changes textures only. Bytes, 1.4.0 RomFS and the installed HD Project.
+- A monster's own body model (`enemy\emNNN\emNNN_NN\mod\emNNN_NN` inside `enemy/emNNN_NN.arc`) holds 2,104 to 16,590 triangles over 93 models, median 7,573. The one outlier is em087_00 at 37,863. The same archives also pack shared effect models, so count only the body entry. Bytes.
+- Heavier player models draw in game: a 25,804-triangle skin ran in Eden. The engine's real limit is unmeasured; the skin exporter refuses more than 20,000 by choice. Run.
+
 ## Textures in armor
 
 - Part colour maps are DXT5/BC3 (TEX format byte +0xd `0x17`); `_BM+A` masks are BC4 (`0x19`). Data is the last `u32 @ +0x10` bytes, 16-byte blocks in the Switch block order; a block's two RGB565 end colours are at +8 and +10, so scaling those changes colour without decoding. TEX header: [Resources and tooling](file-formats.md#file-layouts).
