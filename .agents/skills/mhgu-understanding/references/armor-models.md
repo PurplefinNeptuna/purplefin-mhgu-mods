@@ -78,6 +78,9 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - In every one of those motions, only bone 0 has a position track (usage 1), plus bone 255 with usage 4. Every other bone has rotation tracks only. That usage 1 is local position, 4 absolute position and 0 local rotation comes from MT Framework tooling; inference.
 - So the game overwrites the hip joint's position each frame, and every other joint's offset comes from the model's own bone table. A skin whose hip joint sits below the hunter's floats by that distance. A skin that keeps the hip joint and starts shorter legs 20 units below it stands on the floor. Run, Eden.
 - Female hunter f/001: the body model spans y -107.0 to 70.1 (177.1 units), and the leg model's sole is at -105.0. Joints (hips at 0): head 50.9, hand 37.0, knee -58.6, ankle -94.6. Bytes.
+- Its collarbone rises: shoulder joint 5 at (3.0, 35.0), upper arm 6 at (16.5, 37.0), so 2.0 up over 13.5 out. Bytes. Two third-party f/001 skins rise 1.6 and 2.0, and a third is level.
+- Skins whose collarbone fell about 2 units (rigs with a sloping clavicle) showed shoulders lower than the source art in game. Tester, Recomp. That a motion turns the stored offset, so the slope carries into every pose, is inference.
+- Raising such a collarbone to the full f/001 rise also tilts the skin on top of the shoulder. On a model that is flat on top of the shoulder, the tester saw the arm's joint end above the collarbone. Two models that slope down there looked right, and half the rise looked right on the flat one. Tester, Recomp.
 
 ## Model sizes
 
