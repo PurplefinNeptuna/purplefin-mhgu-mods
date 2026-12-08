@@ -3,6 +3,14 @@
 Skin Loader is the worked example (`mods/skin-loader/`: `src/hooks.rs`, `core/src/convert.rs`, `scripts/make_skin.py`). The game's side is in `mhgu-understanding` [Hunter armor](../../mhgu-understanding/references/armor-models.md).
 
 - An armor mod's download usually holds these same five archives at `romfs/nativeNX/arc/player/com/f/NNN/` (replacing an existing armor's look), sometimes an `exefs` IPS too. Its entries keep the `plNNN` names.
+## Where an installed skin lives
+
+An installed skin is always at `romfs/nativeNX/arc/skins/NAME/` or `romfs/nativeNX/arc/weaponskins/NAME/` inside a
+mod folder. No other directory under `nativeNX/arc/` holds skins: the rest are the game's own (`player`, `enemy`,
+`npc`, `otomo`, `quest`, `frontier`). The mod folder's name belongs to the user and is not stable. Eden and Ryubing
+carry `22_skin-loader-skins`, MHGURecomp carries `skin-loader-skins`. So search that path under every mod folder,
+never one hardcoded folder name. Part archives and `skin.json`: [Skin Loader paths](../../../../mods/skin-loader/docs/worked/skin-loader.md).
+
 ## Renaming an armor mod's files (the converter rule)
 
 Checked with `make_skin.py` on 18 real armor mods and the plugin's `core::convert` against it:
