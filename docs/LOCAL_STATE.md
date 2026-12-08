@@ -57,8 +57,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 
 ## Inputs and runtime paths
 
-Emulator, RomFS and library paths are in the root AGENTS.md, "Runtime evidence
-and installation paths". This table holds the rest.
+The table holds game inputs and build inputs. Emulators come after it.
 
 | Purpose | Path |
 | --- | --- |
@@ -74,6 +73,44 @@ Library target: game 1.4.0, cheat build FB08F1D20FD1204F, NSO
 FB08F1D20FD1204FE7070672777F869B. Check the launched version before executable
 work. HD resource priorities: [mods/hd-project/README.md](../mods/hd-project/README.md).
 DTI extraction is not enabled for gameplay.
+
+## Emulators and runtime paths
+
+- RomFS: `/mnt/storage2/Programs/MHGURecomp/data/romfs/` (MHGURecomp's copy of the 1.4.0 RomFS). The Eden dump at
+  `~/.local/share/eden/dump/0100770008DD8000/` keeps only `exefs` and `nso`.
+- Uninstalled library: `/mnt/storage2/ROM/Switch/cheats/mhgu/`.
+- Eden packages: `~/.local/share/eden/load/0100770008DD8000/`;
+  log: `~/.local/share/eden/log/eden_log.txt`.
+- Ryubing 1.3.3 (latest stable; what Ryujinx reporters run), the Ryujinx test
+  target: `/mnt/storage2/Programs/Ryubing-1.3.3/app/Ryujinx`, portable data in
+  `app/portable/` (mods `portable/mods/contents/0100770008dd8000/`, logs
+  `portable/Logs/`, MHGU save `portable/bis/user/save/0000000000000001/`).
+  Build steps are in docs/TOOLS.md. The user starts it with
+  `/mnt/storage2/Programs/Ryubing-1.3.3/run.sh`, which copies the Eden save in
+  and, after exit, back to Eden (Eden backups in `save-backups/eden/`), and
+  copies each Eden mod folder's `exefs`/`romfs` into Ryubing's mods. Enabled
+  state in `portable/games/0100770008dd8000/mods.json` is Ryubing's own; only a
+  mod new to that file starts with Eden's state. Never
+  symlink the save: LibHac deletes and renames slot `0` on every commit.
+- Ryujinx-Nextendo: `/mnt/storage2/Programs/Ryujinx-nextendo/portable/Logs/` and
+  `portable/mods/contents/0100770008dd8000/` under that installation. By the
+  user's decision it counts as a superset of Ryubing: a mod that works on
+  Ryubing is taken to work there, so install and test on Ryubing, not here.
+- MHGURecomp: `/mnt/storage2/Programs/MHGURecomp/`, Linux build (source at
+  `references/MHGURecomp/`). Each mod is a folder under `mods/` beside the
+  executable, NROs at `mods/NAME/romfs/nativeNX/plugins/`, ordered by
+  `mods/load_order.txt`; saves are in `~/.local/share/MHGURecomp/save/save_0/`.
+  The user starts it with `/mnt/storage2/Programs/MHGURecomp/run.sh`, which
+  copies the Eden save in and back (backups in `save-backups/eden/`), copies
+  each Eden mod's `romfs` into `mods/` except those in its `EXCLUDE` list.
+  Enabled state in `load_order.txt` is Recomp's own (`EXCLUDE` mods forced
+  off); only a mod new to that file starts with Eden's state. Its log is
+  `recomplog.txt` beside the executable, replaced each run: `run.sh` tees the
+  launcher and game output there, so the game's own `log.txt` is not written.
+- So Eden's `load/` folder is the one source of mod files for all three
+  emulators: a mod added or updated there reaches Ryubing and MHGURecomp at
+  their next `run.sh` launch. Enabling or disabling a mod in Eden does not
+  reach a host that already lists it; toggle it in that host.
 
 ## Recovery
 

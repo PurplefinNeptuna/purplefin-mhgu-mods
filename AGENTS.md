@@ -26,9 +26,7 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   baselines are submodules; update them from their official remotes. Each mod
   is its own private repo, `PurplefinNeptuna/mhgu-NAME`, checked out as the
   submodule `mods/NAME`; `hd-project`, `wiki-cheats` and `dti-dumper-support`
-  are untracked local folders. History was rewritten on 2026-11-11 (vendor
-  trees, retired mods, `backups/`, personal email and home path removed) and on
-  2026-11-24 (mods moved to their own repos); older commit hashes resolve only
+  are untracked local folders. Older commit hashes resolve only
   in `/mnt/storage2/Programs/MHGU_Modding-pre-rewrite.git` and
   `/mnt/storage2/Programs/MHGU_Modding-pre-split.git`. Never delete either mirror or create
   duplicate clones/worktrees, or restore the retired loader, Better Input, renderer, mutex
@@ -59,15 +57,13 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   Quote log values verbatim; a number that is not in the log is invented. Quote
   the tester's requirement verbatim too, and build to those words rather than a
   paraphrase. An empty search counts only after the tool finds a known positive.
-- **Short source files.** Under 600 lines, one topic per file, with no exceptions. A file at
-  600 or more is split by topic first, in its own behavior-neutral commit, before any commit
-  that touches it ("Source file size" in docs/DEVELOPMENT.md; the pre-commit hook checks).
-  Every added or changed line holds one statement and stays within 120 characters, so never
-  meet the limit by packing code onto fewer lines. A mod's next version must pass on every
-  line: the first commit after `start` fixes the whole mod ("Source file size" in docs/DEVELOPMENT.md).
-- **Tests outside source.** Rust tests go in the crate's `tests/` folder (`core/tests/*.rs`), never in a
-  `#[cfg(test)]` block inside `src/`. Python and ARM tests stay in the mod's `tests/`. The pre-commit
-  hook refuses an added `#[cfg(test)]` line (`scripts/code_rules.py`). No mod has inline tests left.
+- **Short source files.** Under 600 lines, one topic per file. Split a longer file by topic in its
+  own behavior-neutral commit before touching it. Each added or changed line holds one statement
+  within 120 characters; never pack code to meet that. The first commit after `start` fixes the
+  whole mod. The pre-commit hook checks ("Source file size" in docs/DEVELOPMENT.md).
+- **Tests outside source.** Rust tests go in the crate's `tests/` folder (`core/tests/*.rs`), never in
+  `#[cfg(test)]` inside `src/`. Python and ARM tests go in the mod's `tests/`. The hook checks
+  (`scripts/code_rules.py`).
 - **Comment placement.** A comment line goes above the code it describes, never trailing at the
   right of a statement or a closing brace. When you edit part of a file, move its trailing comments up.
 - **No stale example comments.** After an API or behavior change, re-read every comment in the
@@ -79,11 +75,10 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 - **Third-party sources.** A third-party checkout this repo reads from or generates from lives in
   `references/NAME/`, with a `references/provenance.json` entry and a row in docs/TOOLS.md. Never
   keep it only in the session scratchpad.
-- **Know a test's cost before running it.** An emulator test that hooks every instruction in Python
-  is slow; hook only the addresses it handles (KQM's `tests/native_adapter.py`: 152 s to 5 s). Run the
-  one step you need, once. Prove a timing or measuring command on a
-  fast step first: this shell is zsh without `bc` or `/usr/bin/time`, so time with Python's `time`
-  around `subprocess.run`.
+- **Know a test's cost before running it.** An emulator test should hook only the addresses it
+  handles, never every instruction in Python. Run the one step you need, once. Prove a timing
+  command on a fast step first: this shell is zsh without `bc` or `/usr/bin/time`, so time with
+  Python's `time` around `subprocess.run`.
 - **Humanize user-facing text (hard rule).** Every new or changed README, guide,
   release note, setting label, tooltip, in-game window or message, and log line a
   player reads MUST go through the full process in
@@ -94,10 +89,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   example code comments and the strings an example shows in game. Text copied from a
   license, notice or standard is a tell: rewrite it in plain words.
 - **American English (hard rule).** Every new or changed word in user-facing text, docs, comments
-  and commit messages uses American spelling: color, gray, behavior, center, organize. The
-  pre-commit hooks refuse British spellings on added or changed lines (`scripts/spelling_rules.py`:
-  Markdown lines and string literals). A test that feeds British input marks the line above with
-  `spelling: allow`. Fix older British text when you next edit that line.
+  and commit messages uses American spelling: color, gray, behavior. The hook checks changed lines
+  (`scripts/spelling_rules.py`). A test line that feeds British input gets `spelling: allow` above it.
 - **Every language.** A change to a mod's user-facing text goes into every language
   file it ships, in the same change.
 - **Research first.** Search saved Ghidra/DTI before gameplay code:
@@ -146,31 +139,25 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   commit. A skill reference holds facts verified in bytes or a run, each with its source;
   the rest says "inference". Checks for premises, conflicting readings, partial matches
   and failed cross-checks: mhgu-understanding research playbook, step 6.
-- **Versions.** A change to the runtime (NRO, data files, any payload the game loads)
-  gets a new version. A change that leaves the runtime as it is (READMEs, notices, the
-  API book, example code in the API kit, and `manifest.json` metadata such as the
-  GameBanana link or description) ships in the current version:
-  `python3 scripts/mod_distribution.py package NAME --refresh-support`. Wire a
-  new payload into build, verify and package only in the phase that ships it.
-  `DISTRIBUTION.json` is authoritative.
-  Start, promote, withdraw and roll back only with `scripts/mod_lifecycle.py`, never by
-  hand. Run `start` first, on a clean mod repo, before any code change of the new version;
-  never build, test, stash or check out older source while `scripts/paths.py` names a
-  released or packaged version. Never `start` for metadata alone, and ask before starting
-  a version the user did not ask for. Every build, candidate folder and logged label is a
-  plain `rN`: a test build is a normal candidate, never `rN-dev` or `rN-probe`.
-  Every `./build.sh` runs through the candidate guard ("Version and status changes"
-  in docs/DEVELOPMENT.md); when it refuses, start a new version, never work around it.
+- **Versions.** A runtime change (NRO, data files, any payload the game loads) gets a new
+  version. Anything else (READMEs, notices, the API book and its examples, `manifest.json`
+  metadata) ships in the current version with
+  `python3 scripts/mod_distribution.py package NAME --refresh-support`. `DISTRIBUTION.json`
+  is authoritative. Wire a new payload in only in the phase that ships it.
+  - Start, promote, withdraw and roll back only with `scripts/mod_lifecycle.py`. Run `start` on a
+    clean mod repo before any code change. Ask before starting a version the user did not ask for.
+  - Never build, test, stash or check out older source while `scripts/paths.py` names a released
+    or packaged version. When the candidate guard refuses, start a new version.
+  - Builds and labels are plain `rN`, never `rN-dev` or `rN-probe`. Details: "Version and status
+    changes" in docs/DEVELOPMENT.md.
 - **No compatibility with unreleased versions (hard rule).** Keep backward compatibility only with
   what a READY_TO_DISTRIBUTE or PUBLISHED release wrote or read (its `DISTRIBUTION.json` status).
   An INI key, value, file format, API shape or setting that only DEVELOPMENT candidates ever had
   gets no fallback, migration or alias: rename or drop it freely, and remove any such code you find.
-- **manifest.json.** Every new candidate or release ships the mod-manager
-  `manifest.json` beside `romfs/`, registered as a payload (format: "Releases" in
-  docs/DEVELOPMENT.md; rules: `scripts/mod_manifest.py`); `package` refuses one
-  without it. Only each mod's last `manifest.txt` version re-packages with it. A mod's known
-  GameBanana page goes in its `gamebananalink` at that mod's next needed build, and the same link
-  in its publication record; never ask for a link the workspace already has.
+- **manifest.json.** Every candidate or release ships `manifest.json` beside `romfs/` as a
+  payload ("Releases" in docs/DEVELOPMENT.md; rules in `scripts/mod_manifest.py`). A mod's known
+  GameBanana page goes in its `gamebananalink` and publication record at its next needed build.
+  Never ask for a link the workspace already has.
 
 ## Getting work done
 
@@ -263,44 +250,11 @@ In `.agents/skills/` it also refuses a sentence over 40 words, a line over 600 c
 repeated as the first section heading. Split a long sentence into short ones, a list or a table, never
 into a chain of clauses.
 
-## Runtime evidence and installation paths
+## Runtime evidence
 
-- RomFS: `/mnt/storage2/Programs/MHGURecomp/data/romfs/` (MHGURecomp's copy of the 1.4.0 RomFS). The Eden dump at
-  `~/.local/share/eden/dump/0100770008DD8000/` keeps only `exefs` and `nso`.
-- Uninstalled library: `/mnt/storage2/ROM/Switch/cheats/mhgu/`.
-- Eden packages: `~/.local/share/eden/load/0100770008DD8000/`;
-  log: `~/.local/share/eden/log/eden_log.txt`.
-- Ryubing 1.3.3 (latest stable; what Ryujinx reporters run), the Ryujinx test
-  target: `/mnt/storage2/Programs/Ryubing-1.3.3/app/Ryujinx`, portable data in
-  `app/portable/` (mods `portable/mods/contents/0100770008dd8000/`, logs
-  `portable/Logs/`, MHGU save `portable/bis/user/save/0000000000000001/`).
-  Build steps are in docs/TOOLS.md. The user starts it with
-  `/mnt/storage2/Programs/Ryubing-1.3.3/run.sh`, which copies the Eden save in
-  and, after exit, back to Eden (Eden backups in `save-backups/eden/`), and
-  copies each Eden mod folder's `exefs`/`romfs` into Ryubing's mods. Enabled
-  state in `portable/games/0100770008dd8000/mods.json` is Ryubing's own; only a
-  mod new to that file starts with Eden's state. Never
-  symlink the save: LibHac deletes and renames slot `0` on every commit.
-- Ryujinx-Nextendo: `/mnt/storage2/Programs/Ryujinx-nextendo/portable/Logs/` and
-  `portable/mods/contents/0100770008dd8000/` under that installation. By the
-  user's decision it counts as a superset of Ryubing: a mod that works on
-  Ryubing is taken to work there, so install and test on Ryubing, not here.
-- MHGURecomp: `/mnt/storage2/Programs/MHGURecomp/`, Linux build (source at
-  `references/MHGURecomp/`). Each mod is a folder under `mods/` beside the
-  executable, NROs at `mods/NAME/romfs/nativeNX/plugins/`, ordered by
-  `mods/load_order.txt`; saves are in `~/.local/share/MHGURecomp/save/save_0/`.
-  The user starts it with `/mnt/storage2/Programs/MHGURecomp/run.sh`, which
-  copies the Eden save in and back (backups in `save-backups/eden/`), copies
-  each Eden mod's `romfs` into `mods/` except those in its `EXCLUDE` list.
-  Enabled state in `load_order.txt` is Recomp's own (`EXCLUDE` mods forced
-  off); only a mod new to that file starts with Eden's state. Its log is
-  `recomplog.txt` beside the executable, replaced each run: `run.sh` tees the
-  launcher and game output there, so the game's own `log.txt` is not written.
-- So Eden's `load/` folder is the one source of mod files for all three
-  emulators: a mod added or updated there reaches Ryubing and MHGURecomp at
-  their next `run.sh` launch. Enabling or disabling a mod in Eden does not
-  reach a host that already lists it; toggle it in that host.
-- Never use a dual-GPU launcher: one of this machine's GPUs is assigned to a VM.
+Paths for RomFS, the library, each emulator's mods, logs and saves, and what each `run.sh`
+copies, are in docs/LOCAL_STATE.md, "Emulators and runtime paths". Never symlink an emulator save.
+Never use a dual-GPU launcher: one of this machine's GPUs is assigned to a VM.
 
 Folder presence proves no activation, and library contents are not installed
 mods. After a reported run or failure, read that emulator's latest log and
