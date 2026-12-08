@@ -67,9 +67,12 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - Node record: bone id at +0, first-of-chain flag at +2, collision radius at +8 (5.0 in stock), a 4x4 rest rotation at +0x10, then angle limit, mass and elasticity at +0x50. Bytes for the layout; names from the same tool.
 - A node's rest rotation points its first row at the next node, and the last node's is identity. A chain whose rest pose folds back on itself jitters every frame. Run.
 - Stock chains have 2 to 4 nodes (470 of 2, 446 of 3, 4 of 4). Their most common values (damping 0.02, translation force 1.0, gravity -980) make chains of 7 to 10 nodes flail. Chains of 5 bones and an end node, damping about 0.4 and gravity -300 swing smoothly. Bytes for the counts; run for the look.
-- Group word bit `0x04` turns collision on (`0x2304` against `0x2300`). It is set on chains in 66 stock body and 91 stock waist files. Bytes; the meaning comes from a third-party tool and the run below.
+- Group word bit `0x04` turns collision on (`0x2304` against `0x2300`). It is set on chains in 66 stock body and 91 stock waist files. Bytes; the meaning comes from a third-party tool.
 - CCL v`0x80618`: a 16-byte header (`CCL\0`, version, count, count * 64), then 64-byte capsules. A capsule has u32 1, bone a and bone b as u16 at +4, enabled at +8, a start offset from bone a at +0x10, an end offset from bone b at +0x20 and the radius at +0x2C. Bytes, all 153 stock helm CCLs.
-- The game takes a CCL from the helm only: `0x288d10` asks for one on the helm, and `0x307278` stores it at part `+0x138c`. Capsules in the helm's CCL stop the chains of the body piece too. The hunter's joints 0 to 19 have no rest rotation, so an offset is a position minus the joint's. Run on MHGU Recomp, with a helm model that carries joints 0 to 19.
+- The game takes a CCL from the helm only: `0x288d10` asks for one on the helm, and `0x307278` stores it at part `+0x138c`. Bytes.
+- A part's chains collide only with that part's own CCL. `0x289670` passes the part's `+0x1388` (CTC) and `+0x138c` (CCL) to `0x53a8a4` at `0x289818`. It runs in a later state of the part loader (`0x288aac`) than `0x288d10` (`0x288a7c`). Bytes.
+- So a helm's capsules never stop the body's chains. A skin whose helm held leg capsules of radius 15 showed the same body chains as without them. Run, MHGU Recomp.
+- The hunter's joints 0 to 19 have no rest rotation, so an offset is a position minus the joint's. Inference.
 - Stock helm CCLs use only joints 0 to 4. Stock helm models can carry as few joints as 2, 3 and 4 (f/001). Whether a capsule on a joint the helm model lacks works is open.
 
 ## Hunter skeleton and motions
