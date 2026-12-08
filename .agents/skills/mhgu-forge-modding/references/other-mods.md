@@ -26,7 +26,7 @@ No released source; read from their NROs, inis, logs and our runs.
   - Its ini (`katsmithy.ini` in the save folder) keeps `nav_direct`, `upgrade_direct`, `hide_locked`, `owned_icons`, `rotstick = 1` (right stick axis rotates the preview; the click is free).
   - It borrows a weapon id for one frame for the preview, so read its node from `forge_onUpdate` and require the same value twice.
   - When it asks WishFinder for a route, the kind (0 forge, 1 upgrade) is its own choice for the exact node the player is on. The steps below it come from `weapon_step`, so no `upgrade_step` call is needed.
-  - Our bridge read two bss words and hooked its `ImDrawList_AddRectFilled` GOT slot for one pinned build. It is retired, since KatSmithy 8f93b and later call WishFinder themselves; see `mods/wishfinder-katsmithy-bridge/DEVELOPMENT.md` (in Git at `2888d72`). Everything read from that build (draw helpers, tree records, armor cells) is in `work/wishfinder-katsmithy-bridge/FINDINGS.md`.
+  - Our bridge read two bss words and hooked its `ImDrawList_AddRectFilled` GOT slot for one pinned build. It is retired, since KatSmithy 8f93b and later call WishFinder themselves; see `mods/wishfinder-katsmithy-bridge/DEVELOPMENT.md` (in Git at `2888d72`).
 
 Source: [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md), [World Sharpness Gauge](../../../../mods/world-sharpness-gauge/docs/worked/sharpness-gauge.md).
 

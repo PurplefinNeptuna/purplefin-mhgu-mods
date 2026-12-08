@@ -352,3 +352,4 @@ personal address, a home path, ROM file names or release-site tags, decompiled c
 binary blob, or third-party material such as cheat lines (any code type), a copied cheat or wiki
 file, or those words inside code. Never truncate the scan's output; list every matching file and
 read it. Make the repo public only afterwards, as its own step, once the result is clean.
+Then link the mod in the main README's table. Check that an anonymous `git clone --recursive` gets it.
