@@ -78,6 +78,8 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - Such a piece moves only the hunter joints its stock model carries (the stock waist: 0, 1, 14, 15, 17, 18; in it joint 1 has no parent). A waist model carrying every joint drew whatever hung from joint 2 stretched to one far point. Bytes for the joint lists; run for the look; that the game moves only those joints is inference.
 - In a piece other than the body, a bone in no strand seems never to move. Skirt vertices with up to 0.12 of their weight on two thigh helper bones drew as long stripes there. Folding that weight onto the thigh joint fixed them. Run, MHGU Recomp; the cause is inference.
 - Only nodes are tested, so cloth between two strands passes through a capsule that fits between them. On a ported coat whose strands sat 22 to 30 units apart at the thigh, the leg went through the cloth while the strands bulged. Bytes for the loop; run for the look.
+- Stock skirts follow the legs by weight, not by collision. In the female waist models' 4-weight meshes, 2459 of 9500 vertices on strand bones also carry thigh or knee weight. The median thigh share is 0.30 to 0.75 in f/454, 707, 359, 334 and 521, and nearly all such vertices lie below the top of the thigh. Bytes.
+- A ported skirt given 0.6 thigh weight below the top of the thigh no longer let a running leg through. Giving each vertex to its nearest thigh stretched the skirt's center in a wide stance. Run, MHGU Recomp.
 - The hunter's joints 0 to 19 have no rest rotation, so an offset is a position minus the joint's. Inference.
 - Stock helm CCLs use only joints 0 to 4. Stock helm models can carry as few joints as 2, 3 and 4 (f/001). Whether a capsule on a joint the helm model lacks works is open.
 
