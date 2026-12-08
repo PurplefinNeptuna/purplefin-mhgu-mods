@@ -72,6 +72,9 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - The game takes a CCL from the helm only: `0x288d10` asks for one on the helm, and `0x307278` stores it at part `+0x138c`. Bytes.
 - A part's chains collide only with that part's own CCL. `0x289670` passes the part's `+0x1388` (CTC) and `+0x138c` (CCL) to `0x53a8a4` at `0x289818`. It runs in a later state of the part loader (`0x288aac`) than `0x288d10` (`0x288a7c`). Bytes.
 - So a helm's capsules never stop the body's chains. A skin whose helm held leg capsules of radius 15 showed the same body chains as without them. Run, MHGU Recomp.
+- A CCL set on the body part does stop the body's chains. The same leg capsules in the skin's body CCL bulged its coat and skirt. Run, MHGU Recomp, with Skin Loader attaching the body's CCL.
+- The solver tests a chain group against the CCL at `0x9e593c` only when its group word has bit `0x04`, the chain unit holds a CCL (`+0xa8`, `mpModelColRes`) and `mSolveMdlColNum` (`+0x96`) is not 0. It then tests each node with a radius at node `+0x10` above 0, by its type byte at `+0xe` (1: `0x9eaf7c`, 2: `0x9eb200`). Bytes.
+- Only nodes are tested, so cloth between two strands passes through a capsule that fits between them. On a ported coat whose strands sat 22 to 30 units apart at the thigh, the leg went through the cloth while the strands bulged. Bytes for the loop; run for the look.
 - The hunter's joints 0 to 19 have no rest rotation, so an offset is a position minus the joint's. Inference.
 - Stock helm CCLs use only joints 0 to 4. Stock helm models can carry as few joints as 2, 3 and 4 (f/001). Whether a capsule on a joint the helm model lacks works is open.
 
