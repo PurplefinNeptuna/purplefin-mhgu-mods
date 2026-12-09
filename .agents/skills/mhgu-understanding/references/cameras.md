@@ -2,11 +2,11 @@
 
 ## Camera snapshot and projection
 
-Within viewport scope, +0x24 points to the camera: `uQuestCamera` (vtable main+`0x1730d0c`) in quests, `uVillageCamera` (main+`0x1730e10`) in the village (saved DTI; both `uFestaCamera`, as is `uSubSceneCamera` main+`0x1730d90`). Check mappings/class and copy view/projection arrays and rectangle while native arguments are alive. Never retain matrix pointers for the render callback. Record the camera/viewport and actual display dimensions when diagnosing resolution-dependent placement.
+Inside the viewport function (`0xb8909c`), the `sCamera::Viewport` argument's +0x24 (`mpCamera`, 36 decimal, below) points to the camera: `uQuestCamera` (vtable main+`0x1730d0c`) in quests, `uVillageCamera` (main+`0x1730e10`) in the village (saved DTI; both `uFestaCamera`, as is `uSubSceneCamera` main+`0x1730d90`). Check mappings/class and copy view/projection arrays and rectangle while native arguments are alive. Never retain matrix pointers for the render callback. Record the camera/viewport and actual display dimensions when diagnosing resolution-dependent placement.
 
 The perspective builder main+`0x7c617c` stores `cot(fov/2)/aspect` at `[0]` and `cot(fov/2)` at `[5]`, so `[5]/[0]` is the picture's shape; it leaves m[8]/m[9] at 0 (a host upscaler may write jitter there).
 
-Native matrices use row-vector conventions. The current adapter constructs a row-major world-to-clip matrix suitable for column-vector projection:
+Native matrices use row-vector conventions (`clip = v * M`). To project with column vectors, build a row-major world-to-clip matrix that also transposes the result:
 
 ```text
 world_to_clip[row*4+col] = sum(view[col*4+k] * projection[k*4+row], k=0,1,2,3)
@@ -19,11 +19,13 @@ The game can present a smaller crop of an unchanged swapchain (handheld mode). s
 
 ## Which camera renders
 
+DTI gives offsets in decimal; code and the lines above use hex. They are the same fields: `mViewport` +48 is +0x30, `mpCamera` +36 is +0x24, so viewport 0's camera is sFestaCamera +0x30 + 0x24 = +0x54. A viewport's +48 (`mVisible`) and a camera's +48 (`mFarPlane`) belong to different objects.
+
 - `sFestaCamera` sits in cell main+`0x184d750`. Its `mViewport` array starts at +48, 432 bytes per `sCamera::Viewport`. Room for 8 fits before `mVirtualRect` at +3520. DTI.
 - A viewport has `mpCamera` at +36, `mpTestCamera` +40, `mVisible` +48, `mNo` +49 and `mPriority` +50. DTI.
 - Viewport 0's camera is sFestaCamera +0x54. The game's camera gates read it as the current camera (`0x18ffc`: `ldr r4, [r0, #0x54]`). Bytes.
 - Camera classes, by vtable: `uQuestCamera` `0x1730d0c`, `uVillageCamera` `0x1730e10`, `uSubSceneCamera` `0x1730d90` (all `uFestaCamera`), `uFreeCamera` `0x178aaf0` and `uMotionCamera` `0x178c348` (`uCamera`). DTI.
-- Each one keeps `mFarPlane` +48, `mNearPlane` +52, `mAspect` +56, `mFov` +60, `mCameraPos` +64, `mCameraUp` +80 and `mTargetPos` +96. DTI for the first four; inference for `uMotionCamera`, from its `uCamera` parent.
+- Each one keeps `mFarPlane` +48 (0x30), `mNearPlane` +52 (0x34), `mAspect` +56 (0x38), `mFov` +60 (0x3c), `mCameraPos` +64 (0x40), `mCameraUp` +80 (0x50) and `mTargetPos` +96 (0x60). DTI for the first four; inference for `uMotionCamera`, from its `uCamera` parent.
 - In the village and in quests, viewport 0 holds the first `uVillageCamera` or `uQuestCamera` a unit walk finds. Run on MHGU Recomp.
 - Viewport 7 holds a `uFreeCamera` at 0, 200, -700, looking at 0, 200, 0, in every area. Title and loading screens put another such camera in viewport 0. A `uSubSceneCamera` once filled viewport 6 before the first area. Run on MHGU Recomp.
 - Village, hub and house cameras can't be turned by the player. A capture of `uVillageCamera` samples in the camera function's arguments lagged the picture (one MHGU Recomp report; cause unknown).

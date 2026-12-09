@@ -33,12 +33,12 @@ Its license: upstream is under the "MHGU for Android License", all rights reserv
 | Can a plugin read draw-list buffers | Yes | No. `ImDrawList` is a guest mirror of a host object; `VtxBuffer.Data`, `CmdBuffer.Data` and other `ImVector` data words read 0 while `Size` is real | Same as MHGURecomp |
 | ImGui objects a plugin can hold | Heap only | 8192 mirrors shared by all plugins (`MAXM`, `forge_imgui.c:138`). Full pool: every plugin's drawing stops, with one log line naming nobody | Same pool code |
 | Default font | Roboto Medium | Roboto only when a mod layer ships `nativeNX/forge/fonts/Roboto-Medium.ttf`, else ImGui's wider vector default | A mod layer's Roboto, else Android's `/system/fonts/Roboto-Medium.ttf` or `RobotoStatic-Regular.ttf`, else ImGui's vector default (`overlay.cpp`) |
-| Temporal jitter in the game's projection | None | FSR writes per-frame jitter into projection m[8]/m[9] (`camera_jitter.c`) | Has `runtime/hle/camera_jitter.c` too (not read) |
+| Temporal jitter in the game's projection | None | With `[Upscaler] FSR = On`, writes per-frame jitter into m[8]/m[9] of the matrix the game's projection builds, in guest memory (`runtime/hle/camera_jitter.c`) | The same code (`src/runtime/hle/camera_jitter.c`). Its comment says "the GPU's copy", but the store goes to the game's own matrix |
 
 What to do:
 
 - **Find your coordinate space once per frame.** Damage Numbers is the worked example ([crop and projection](../../../../mods/damage-numbers/docs/worked/damage-view.md)). It detects Recomp by the zero `CmdBuffer.Data` after NewFrame and uses Forge's display size there; elsewhere it uses the applied crop. When the projection's shape differs from the display by more than 2%, it places the picture as the largest centered rectangle of that shape.
-- **Zero m[8]/m[9] before projecting** a world point with the game's projection. The game leaves them 0, and Recomp's FSR puts jitter there, which makes overlay text shake.
+- **Zero m[8]/m[9] before projecting** a world point with the game's projection. The game leaves them 0, and the FSR of MHGURecomp and gu-native puts jitter there, which makes overlay text shake.
 - **Never write through `ImVector::Data` on Recomp.** Recomp backs the null page with memory, so the write lands at guest addresses near 0 instead of faulting (`forge_guest_fault` in its `runtime/forge.c` only logs it). Pass offsets to ImGui calls instead.
 - **Offset text by whole pixels.** `ImFont::RenderText` truncates the text origin (`IM_TRUNC`, `imgui_draw.cpp`), so a fractional offset flips between 0 and 1 px as the text moves. Damage Numbers keeps its fractional vertex shift on Forge and draws whole-pixel outline copies when `render::host_lists` sees host lists.
 - **Free every ImGui object you create**, or the shared Recomp pool drains. Use `mods/imgui-meter` to count mints and frees per plugin.

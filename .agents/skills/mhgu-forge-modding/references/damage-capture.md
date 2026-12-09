@@ -16,7 +16,7 @@
 | `0x0aac54` | Blast detonation: reads the blast table s16 +0xc at entry |
 | `0x09978c` | Mount finisher inside monster update: r4 amount, `[sp+60]` work block |
 
-Typical nesting is collision 0, melee 6/tap 5, final damage 1. All five hit handlers are reached from the collision function, so its scope encloses every hit. Join final damage to the closest matching collision/monster scope, then pop only the returning scope. Camera viewport 3/tap 4 is a separate route. The Forge skill owns the assembly/TLS lifetime procedure.
+The numbers here are Damage Numbers' hook kinds, not viewport indexes. Typical nesting is collision 0, melee 6/tap 5, final damage 1. All five hit handlers are reached from the collision function, so its scope encloses every hit. Join final damage to the closest matching collision/monster scope, then pop only the returning scope. The viewport hook (kind 3) and camera tap (kind 4) are a separate route. The Forge skill owns the assembly/TLS lifetime procedure.
 
 ## Interpret outcome and owner
 
@@ -40,7 +40,7 @@ Damage Numbers accepts only `uQuestCamera`: with `uVillageCamera` accepted (r46,
 
 Calling the native projection main+`0x18a48` from `forge_onUpdate` instead of capturing in the viewport scope was measured and rejected: 6 of 64 hits within 2 px, median 7.2 px, max 102.4 px, growing with camera motion (`work/damage-numbers/projection-call/RESEARCH.md`).
 
-On Switch and the emulators use the applied visible size, not Forge's ImGui DisplaySize. MHGU can present a smaller crop of an unchanged swapchain (handheld mode), so DisplaySize can say 1920x1080 while 1280x720 is visible. Read sFestaRender (exact-type ID `0x300a6cd8`) inherited mDisplaySize at +0xb8/+0xbc each frame; +0xb0/+0xb4 are requested values that may still be pending.
+On Switch and the emulators use the applied visible size, not Forge's ImGui DisplaySize. MHGU can present a smaller crop of an unchanged swapchain (handheld mode), so DisplaySize can be larger than the visible picture. For example, it can say 1920x1080 while only 1280x720 is visible; the live sizes were never measured. Read sFestaRender (exact-type ID `0x300a6cd8`) inherited mDisplaySize at +0xb8/+0xbc each frame; +0xb0/+0xb4 are requested values that may still be pending.
 
 Native main+`0xbc0874` calls SetCrop main+`0x86a24c` and then updates that pair. The user reported the handheld case fixed on Switch and Android (build and hashes not stated; Damage Numbers `EVIDENCE.json`).
 
