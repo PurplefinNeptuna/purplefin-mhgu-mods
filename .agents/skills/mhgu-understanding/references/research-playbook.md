@@ -8,7 +8,7 @@ Bad: "find poison". Good: "which native function subtracts poison damage from mo
 
 | Kind | Example | Where to look first |
 | --- | --- | --- |
-| Runtime behaviour | When HP falls, who owns a hit | Ghidra functions, then DTI fields |
+| Runtime behavior | When HP falls, who owns a hit | Ghidra functions, then DTI fields |
 | Runtime object field | Monster HP offset | DTI properties, then the code that reads it |
 | Packed resource | Item table, GUI layout | Resource tools ([Find and edit resources without losing data](resource-editing.md)) |
 | Text | Quest names | GMD files |
@@ -119,7 +119,7 @@ Before you write it down or commit, answer each line. Any "no" means fix it firs
 8. Did you read a table or data words by eye from a listing? Print them with a script over `main_image()` and quote that output.
 
 9. Does this explanation predict something you have not looked at? Look at it first.
-10. Is every level, index and count labelled with the base it counts from, on both sides of the use?
+10. Is every level, index and count labeled with the base it counts from, on both sides of the use?
 
 ## 8. What not to do
 

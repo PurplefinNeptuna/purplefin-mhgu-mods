@@ -69,11 +69,11 @@ Close on a new press of A or Enter read with Forge's input (MHGU Recomp feeds no
 - Pack pieces into one small atlas (WishFinder: 256x144) and register one texture; free the CPU pixels once the texture holds them.
 - Cost: Forge's NVN backend keeps RGBA pixels and a GPU copy, 8 bytes a texel of the shared heap. Glyph sizes are baked into Forge's shared font atlas for the session, so use a few fixed font sizes.
 - Release: ImGui counts `UnusedFrames` only for its own atlases. Set `WantDestroy` and `UnusedFrames` yourself a few frames after the last draw, then unregister and destroy once the status reads `Destroyed` (`welcome::release`). See [Rendering](rendering-and-settings.md#assets-and-context-replacement).
-- The game multiplies vertex colour by the texel; ImGui does too. Grey art tinted by a vertex colour matches the game's own tints.
+- The game multiplies vertex color by the texel; ImGui does too. Gray art tinted by a vertex color matches the game's own tints.
 - On MHGURecomp every ImGui object is a mirror in a shared 8192-slot pool ([Runtimes](runtimes.md#imgui-on-each-host)); destroy what you create.
 
 ## Native textures instead
 
-A native GUI node draws a texture the row's resource already loads, so it needs no file read: find the loaded descriptor and logical atlas coordinates ([Art, colour and paired nodes](gui-insertion.md#art-colour-and-paired-nodes)). Atlas lookup `0xb80fd0` returns the loaded record for an id; Definitive Edition's IPS hooks that site and claims only its own ids (WishFinder *Other mods in the checked windows*), so check the record's id, size and texture word.
+A native GUI node draws a texture the row's resource already loads, so it needs no file read: find the loaded descriptor and logical atlas coordinates ([Art, color and paired nodes](gui-insertion.md#art-color-and-paired-nodes)). Atlas lookup `0xb80fd0` returns the loaded record for an id; Definitive Edition's IPS hooks that site and claims only its own ids (WishFinder *Other mods in the checked windows*), so check the record's id, size and texture word.
 
 Sources: `mods/skin-loader/{DEVELOPMENT.md,src/saved.rs,src/notice.rs,src/language.rs,scripts/cjk_fonts.py}`, `mods/wishfinder/{DEVELOPMENT.md,src/config.rs,src/settings/mod.rs,src/settings/builds.rs,core/src/quest_build.rs,core/src/texture.rs,core/src/imitation.rs}`, `mods/damage-numbers/DEVELOPMENT.md` (asset files), `tools/forge-local/source/forge/graphics/imgui_impl_nvn.cpp`.

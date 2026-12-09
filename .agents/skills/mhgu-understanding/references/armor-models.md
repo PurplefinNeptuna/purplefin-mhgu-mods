@@ -103,8 +103,8 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 
 ## Textures in armor
 
-- Part colour maps are DXT5/BC3 (TEX format byte +0xd `0x17`); `_BM+A` masks are BC4 (`0x19`). Data is the last `u32 @ +0x10` bytes, 16-byte blocks in the Switch block order; a block's two RGB565 end colours are at +8 and +10, so scaling those changes colour without decoding. TEX header: [Resources and tooling](file-formats.md#file-layouts).
-- Changing colour at load: `rTexture`'s load `0xb51464` reads the pixel buffer with `MtStream::read` (`0xb5189c`, buffer r5, size r6). It builds the GPU texture after (`0xb0804c`, `0xb0915c`), so code at `0xb518a0` sees every 2D texture's pixels once. r10 is the header from +4 (`[r10, #8]` the format word), the `rTexture` at `[sp, #0x2c]`. Textures already loaded keep their pixels, so a change shows only after the game frees and reloads them. Bytes, run.
+- Part color maps are DXT5/BC3 (TEX format byte +0xd `0x17`); `_BM+A` masks are BC4 (`0x19`). Data is the last `u32 @ +0x10` bytes, 16-byte blocks in the Switch block order; a block's two RGB565 end colors are at +8 and +10, so scaling those changes color without decoding. TEX header: [Resources and tooling](file-formats.md#file-layouts).
+- Changing color at load: `rTexture`'s load `0xb51464` reads the pixel buffer with `MtStream::read` (`0xb5189c`, buffer r5, size r6). It builds the GPU texture after (`0xb0804c`, `0xb0915c`), so code at `0xb518a0` sees every 2D texture's pixels once. r10 is the header from +4 (`[r10, #8]` the format word), the `rTexture` at `[sp, #0x2c]`. Textures already loaded keep their pixels, so a change shows only after the game frees and reloads them. Bytes, run.
 
 ## Which hunter is which
 

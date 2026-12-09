@@ -20,4 +20,4 @@ Manual scenarios include 1x and 2..5x, both Luck modes, guaranteed rewards, subq
 
 The maintained force mode changes only the audited conditional Miraculous checks at `0x3822dc` and `0x4d17f4`. Natural mode calls the original helper with original state. Forced mode supplies the cheat-equivalent result while preserving audited LR/register/flag behavior. Do not globally falsify every skill query or assume all reward paths use Luck.
 
-Luck attribution identifies observed additional slots, not an intrinsic quality of each item. Unknown generation routes publish no attribution. Current highlighting sets each verified extra-luck slot's native background frame white through its vertex-colour setter; the earlier ImGui overlay and downsample experiments are retired.
+Luck attribution identifies observed additional slots, not an intrinsic quality of each item. Unknown generation routes publish no attribution. Current highlighting sets each verified extra-luck slot's native background frame white through its vertex-color setter; the earlier ImGui overlay and downsample experiments are retired.

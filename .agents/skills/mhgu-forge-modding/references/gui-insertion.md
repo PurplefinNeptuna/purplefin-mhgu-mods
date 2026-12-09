@@ -77,9 +77,9 @@ Root setup `0xa49b28` allocates `(objects << 4 | 8) + sequences * 12` through ro
 
 The game allocates a row's map in `FUN_01401bc0` and frees it in `0xa38828` (`setAnimationId`) through the same class allocator. World Sharpness Gauge still leaks the old 16-byte block, a shortcut from before that was read.
 
-## Art, colour and paired nodes
+## Art, color and paired nodes
 
-- The game multiplies the vertex colour (`0xa4e0b8`, `0xAABBGGRR`) with the texel, so tintable art must be white or grey. Coloured art (WishFinder tried the yellow flag on `HD_lobby00`) cannot take a source colour.
+- The game multiplies the vertex color (`0xa4e0b8`, `0xAABBGGRR`) with the texel, so tintable art must be white or gray. Colored art (WishFinder tried the yellow flag on `HD_lobby00`) cannot take a source color.
 - Use an atlas the row's resource already loads, and check the cell in every language's atlas: item icon cell 9 (ore) is drawn differently in the German, Italian and Spanish `HD_cmn_icon_GSM_NOMIP` than in English. Modern Weapon Controls replaces that atlas with a double-size copy, so take the size from the texture header (`mhgu-understanding` resources reference).
 - Nodes that only work together (WishFinder's shadow and pin) are created together or not at all, on one rect. Link the one painted first first, and give both a Priority above the row's own (the counter row uses 0..2, WishFinder 3 and 4) so the `0xa4915c` re-sort keeps that order.
 - A row that does not need the decoration gets no children, so the native tree stays the game's own on every other row.
@@ -88,19 +88,19 @@ Worked example: WishFinder's [quest rows](../../../../mods/wishfinder/docs/worke
 
 ## Material, geometry, and title fitting
 
-Decode `INIT_PARAM` kinds 17/18 as immediate boolean/u32 values. Treating them as section offsets concealed the real material state. `Mask=0` is normal colour drawing; Mask 1 enters mask-writing even when Visible and vertex colours are correct.
+Decode `INIT_PARAM` kinds 17/18 as immediate boolean/u32 values. Treating them as section offsets concealed the real material state. `Mask=0` is normal color drawing; Mask 1 enters mask-writing even when Visible and vertex colors are correct.
 
 For clipping, establish both the mask writer and consuming material/draw, their coordinate space and order, cache invalidation and mask reset/restoration before unrelated HUD draws. Parenting a Mask1 object alone proves none of those. Test empty, partial and full fill with unchanged texture proportions, aligned effect layers and preserved outlines as required. A resource fallback must meet the same continuous-fill contract and preserve unrelated entries.
 
 Reuse texture descriptors the row already loaded and native logical atlas coordinates; logical coordinates need not match physical HD image pixels. Validate the live descriptor, dimensions and texture pointer, and ship no extracted texture or replacement ARC.
 
-Place a decoration from the row's own objects and their live visibility (+`0x54` bit 0 after the native update), not from fixed offsets. Key Quest Markers' badge geometry, title widths and colours are its contract: [its page](../../../../mods/key-quest-markers/docs/worked/quest-badges.md).
+Place a decoration from the row's own objects and their live visibility (+`0x54` bit 0 after the native update), not from fixed offsets. Key Quest Markers' badge geometry, title widths and colors are its contract: [its page](../../../../mods/key-quest-markers/docs/worked/quest-badges.md).
 
 Title binding 4/ID 6 is `cGUIObjMessage`, CRC `0x2fb82eae`, size 352. It is not `cGUIObjText` size 384. Derive fixture classes and getDTI from the real resource. Common setter addresses alone do not prove a subclass. Native Size/AutoScale setters need the glyph-cache dirty bit at +`0xf0` bit 16. Restore the original title size/AutoScale before a reusable row can exit early on missing metadata.
 
 Do not apply the title Size `0xa53528` or AutoScale `0xa53348` contract to Texture objects. Saved Texture DTI's Size entry has a getter and no setter. Check callback direction, actual class fields, native body and ABI before choosing a property operation. Getter-only metadata does not rule out a different verified geometry path.
 
-Copy any applied settings (colours and the like) out once per row; do no file I/O or settings locking in the hook.
+Copy any applied settings (colors and the like) out once per row; do no file I/O or settings locking in the hook.
 
 ## Verify the full route
 

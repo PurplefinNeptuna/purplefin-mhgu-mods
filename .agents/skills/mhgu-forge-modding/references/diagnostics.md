@@ -28,7 +28,7 @@ Follow the failing stage: module load/imports, metadata/init, signature checks, 
 | Valid title ID rejected | Resource declared Message 352, fixture assumed Text 384 | Derive subclass/getDTI from the resource |
 | Controls report active but modifiers fail | Local index read from settings singleton | Read session index and correct player lookup; distinguish all input bit views |
 | Fast A repeatedly dry-fires while reload is restricted | Candidate selection used strict current-action check too early | Separate capability selection `(p,1)` from native dispatch restriction `(p,0)`; retain native buffering |
-| Number jumps to unrelated world location | Failed position copy became valid `(0,0,0)` | Explicit unavailable position; centre fallback while keeping captured damage |
+| Number jumps to unrelated world location | Failed position copy became valid `(0,0,0)` | Explicit unavailable position; center fallback while keeping captured damage |
 | Numbers placed correctly docked but displaced in handheld (Switch, Android) | Game presents a smaller crop of the same swapchain; ImGui DisplaySize is the full allocation | Project with sFestaRender applied mDisplaySize +0xb8/+0xbc on Switch and emulators, Forge's display size on MHGURecomp ([Runtimes](runtimes.md#imgui-on-each-host)); user reported fixed on Switch and Android, build not stated |
 | No number for kinsect, poison, blast or mount damage | Those never pass the hit handler, or kinsect tags were unclassified | Dedicated hooks 8–10 and the kinsect tag rule (Damage Numbers r31+; see mhgu-understanding damage reference) |
 | Quest controls fail after DTI extraction | The 2026-10-03 dump completed but affected live game state | Remove extraction plugin and flag, restart, use the saved dump |
@@ -37,7 +37,7 @@ Follow the failing stage: module load/imports, metadata/init, signature checks, 
 | Game freezes on inserting a built node, no insertion line on any path | Texture vtable slot 0x00 called as a constructor (r45) | Standalone constructor main+0xa4f60c on a zeroed block |
 | Copy built with `dim=0x0`, refused at its texture step | `Texture` setter returned early: +0x78 unset, or +0x64 zero | Write both first, run the setter last |
 | New node laid out at `rect=0 0 128 128`, matrix never composed | Bit 17 cleared on a node or a parent | Keep bit 17 on every node you add |
-| Atlas or colour writes land in the log and the sprite never changes | The quad is cached and nothing marked it dirty | Use the setter |
+| Atlas or color writes land in the log and the sprite never changes | The quad is cached and nothing marked it dirty | Use the setter |
 
 ## Read a log and a photo
 

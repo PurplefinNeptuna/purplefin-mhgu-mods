@@ -7,7 +7,7 @@
 - Rows: drawn every frame (slot 0x4c `0x5bb5ac`, then `0x5bb5c4`) from +0x62 + row*6 = {u16 item, s16 count, u8 usable (+0x66 for row 0), u8}; item 0 hides the row's icon and count. Exactly eight row instances. The game's fill `0x5bb938` sets a name only when the row's item changed.
 - Title: the `char*` at +0xb8 (the game's `StartMenuMsg` text when 0). Cursor +0x4c.
 - Cursor: the controller's at +0x220+0xc, 8 rows a page (`0x54edec(c, 8, 1, 0)`, row mode 1: D-pad up/down), length `0x54ee34(c, n, 3)` (page mode 3: D-pad left/right), moves `0x54ee98`; the header's `n / N` is its page. A second cursor at +0x30 belongs to the side menu (state through `0x54ecc0`).
-- Count colour `0x550388`: red at or above the item's carry limit (itemData +0xe) or with its +0x17 flag, else normal; palette index from `0x560e90` (3 red, 0 normal).
+- Count color `0x550388`: red at or above the item's carry limit (itemData +0xe) or with its +0x17 flag, else normal; palette index from `0x560e90` (3 red, 0 normal).
 - Description window +0x9c (`cUIOItemExpWindow`, shared with other screens):
   - Shown through its slot 0x18 and hidden through slot 0x1c; byte +0x18 says shown.
   - Item set with `0x5ba1b4(window, item, 2)`. `0x5ba2e8(window, item, 1)` shows any item's icon, name, rarity and description.

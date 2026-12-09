@@ -52,9 +52,9 @@ HTML, legal notices, receipts, and checksums stay outside the ZIP.
 
 ## Player guides and legal records
 
-Release README order: Requirements, Installation, Usage, Update and removal, then Compatibility and known issues when useful. Put settings/INI subsections under Usage. Tables use `Setting | Default | Effect` or `Action | Input`. Give complete Eden and Ryujinx installation destinations, actual loader requirements, and relevant conflicts. A co-installed plugin or build fixture alone does not establish a dependency. Modern Weapon Controls does not require Better Input merely because both appeared in an accepted run.
+Release README order: Requirements, Installation, Usage, Update and removal, then Compatibility and known issues when useful. Put settings/INI subsections under Usage. Tables use `Setting | Default | Effect` or `Action | Input`. Give an installation destination for every platform Requirements lists, and the actual loader requirements. Conflicts go in `manifest.json`, never in the README. A co-installed plugin or build fixture alone does not establish a dependency. Modern Weapon Controls does not require Better Input merely because both appeared in an accepted run.
 
-Keep research, testing history, backups, approval, and build instructions in developer records. Use plain Green/Red/Grey and the complete Humanizer review. Credits are linked `Component by Author`, one entry ending at the author. Credit Fexty's fork and the original Forge separately. Preserve Skyline Project/Jeffi and other holders' legal text. Project-owned copyright is PurplefinNeptuna.
+Keep research, testing history, backups, approval, and build instructions in developer records. Use plain Green/Red/Gray and the complete Humanizer review. Credits are linked `Component by Author`, one entry ending at the author. Credit Fexty's fork and the original Forge separately. Preserve Skyline Project/Jeffi and other holders' legal text. Project-owned copyright is PurplefinNeptuna.
 
 `THIRD_PARTY.md` records source provenance. `DISTRIBUTION_NOTICES.md` and shipped license files cover linked/shipped code/assets and applicable credits. Programming languages, compiler tools, and host-only fixtures alone do not belong in runtime notices. Never invent license terms, dates, authors, AI provenance, or human-review claims.
 

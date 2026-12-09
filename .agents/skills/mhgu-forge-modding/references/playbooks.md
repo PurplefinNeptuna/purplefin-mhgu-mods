@@ -9,7 +9,7 @@ Every playbook ends with the same rules: commit locally only after the full chec
 | The user asks... | Playbook |
 | --- | --- |
 | "Make a new mod that does X" | [P1 New Switch plugin](#p1-new-switch-plugin) |
-| "Make X also do Y" / "it misses Z" | [P2 Change a mod's behaviour](#p2-change-a-mods-behaviour) |
+| "Make X also do Y" / "it misses Z" | [P2 Change a mod's behavior](#p2-change-a-mods-behavior) |
 | "It crashes / does nothing / shows wrong thing" | [P3 Diagnose a user report](#p3-diagnose-a-user-report) |
 | "Hook function F" (as part of P1 or P2) | [P4 Add a native hook](#p4-add-a-native-hook) |
 | "It works, make it ready to distribute" | [P5 Promote a candidate](playbooks-release.md#p5-promote-a-candidate) |
@@ -19,7 +19,7 @@ Every playbook ends with the same rules: commit locally only after the full chec
 
 ## P1 New Switch plugin
 
-1. **Scaffold.** `python3 scripts/mod_distribution.py init NAME --kind plugin`. It refuses an existing folder and an invalid name (lowercase words joined by `-`). It creates `mods/NAME/` with a C++ `src/plugin.cpp`, `build.sh`, Forge/libnx/cimgui pins (`prepare --fetch` downloads them), `mod.json` (version `r1`), `DISTRIBUTION.json` (DEVELOPMENT), `EXPORT.json`, tests and licence files.
+1. **Scaffold.** `python3 scripts/mod_distribution.py init NAME --kind plugin`. It refuses an existing folder and an invalid name (lowercase words joined by `-`). It creates `mods/NAME/` with a C++ `src/plugin.cpp`, `build.sh`, Forge/libnx/cimgui pins (`prepare --fetch` downloads them), `mod.json` (version `r1`), `DISTRIBUTION.json` (DEVELOPMENT), `EXPORT.json`, tests and license files. Before its first commit, make `mods/NAME` its own repo and add it as a submodule (root `AGENTS.md`, "Getting work done").
 2. **Configure inputs.** From the mod folder: copy `build.local.example.json` to `build.local.json` (ignored by Git) and point it at copied inputs. Never point it at the original dump or an emulator folder.
 3. **Build the empty plugin first.** From the mod folder: `./build.sh doctor`, then `./build.sh build`. Fix toolchain problems now, before adding code.
 4. **Keep the ABI rules from the scaffold.** `PluginInitParam` (70 bytes, name at offset 6) is declared locally with a `static_assert` because Forge defines it only in its private `source/forge/plugin.cpp`. That is the one allowed local declaration.
@@ -27,27 +27,27 @@ Every playbook ends with the same rules: commit locally only after the full chec
    - Rust plugin: copy `mods/key-quest-markers/` (target JSON, `build.rs`, `fetch_vendor.py`, `.gitignore`, `licenses/`), then `./build.sh fetch` (api-and-builds.md); `init` is C++ only. Rust targets must keep `"relocation-model": "pic"` and the GCC pre-link args `-nostartfiles`, `-Wl,-z,text` (see api-and-builds.md).
 5. **Research.** Follow the `mhgu-understanding` skill. Write every offset you rely on, with its source and how you verified it, into `mods/NAME/DEVELOPMENT.md`.
 6. **Implement.** Add hooks with [P4](#p4-add-a-native-hook). Keep game logic in small pure functions so host tests can call them without the game.
-7. **Settings (only if needed).** One closed-by-default tree row in `forge_onImGuiRender`, one primary INI, explicit Save. See rendering-and-settings.md. No settings means an empty `forge_onImGuiRender`.
+7. **Settings (only if needed).** Either a page in the game's Options through Purple-lib (`mods/purple-lib/API.md`), or one closed-by-default tree row in `forge_onImGuiRender`. Either way, one primary INI and explicit Save. See rendering-and-settings.md. No settings means an empty `forge_onImGuiRender`.
 8. **Test.** Add host tests in `tests/`, then from the mod folder: `./build.sh test --host`, `./build.sh test`, `./build.sh verify`.
 9. **Write the README** with the release README standard in `docs/DEVELOPMENT.md` (Requirements, Installation, Usage, Update and removal). Run it through the humanizer skill. Candidate ZIPs ship this README.
 10. **Register the candidate** in `DISTRIBUTION.json`: `version`, `package_name`, `archive` = `NAME-rN-candidate.zip`, `candidate` = `build/NAME/candidates/rN/delivery`, `candidate_builder` = `scripts/build.py`, and a `gamebanana` record (copy the shape from another mod; fill AI disclosure truthfully). Status stays `DEVELOPMENT`.
 11. **Package and check.** `python3 scripts/mod_distribution.py package NAME`, then `python3 scripts/mod_distribution.py check`. Both must pass.
 12. **Commit** (see [Finish](playbooks-release.md#finish-every-playbook)) and report with the [report template](playbooks-release.md#report-template).
 
-## P2 Change a mod's behaviour
+## P2 Change a mod's behavior
 
 1. Read `mods/NAME/AGENTS.md`, `DEVELOPMENT.md` and `DISTRIBUTION.json`. Note the current version and status.
-2. **Choose the version.** If the current version is READY_TO_DISTRIBUTE or was ever handed to the user for testing, any runtime change needs `rNEW`. If it is an unrun DEVELOPMENT candidate nobody has tested, you still create `rNEW` when its bytes were already packaged; the old candidate folder stays as it is.
-3. **Preserve the released bytes.** If you are replacing a READY release, copy its `build/NAME/releases/rOLD/` folder and the mod's `DISTRIBUTION.json`/`EVIDENCE.json` into `backups/accepted/NAME/rOLD-before-<short-change-name>/` before editing. Agents never edit or delete anything in `backups/accepted/`, but the user may clear it, so nothing may depend on it.
-4. **Bump every version string.** Find them with `grep -rn 'rOLD' mods/NAME --exclude-dir=vendor --exclude-dir=__pycache__`.
-   - Typical places: `mod.json`, `DISTRIBUTION.json` (`version`, `archive`, `candidate`, payload `source` paths, `reason`), `scripts/paths.py` (build/work folders), `scripts/build.py` (archive name, manifest version), the plugin name label in `forge_onLoad`, the startup log line, tests that assert the label, `README.md`. Leave dated records in EVIDENCE.json alone.
+2. **Choose the version.** A runtime change needs a new version when the current one is released, was handed to the tester, or was already packaged. Only an unpackaged DEVELOPMENT version takes more changes. The candidate guard refuses the rest.
+   - The user asking for this change is the yes for its version. Ask first only when the version would hold work they did not ask for, such as a diagnostic build.
+3. **Start it.** With the mod repo clean, run `python3 scripts/mod_lifecycle.py start NAME --reason TEXT` and commit that alone. It archives a READY release by move into `backups/accepted/NAME/` and moves `DISTRIBUTION.json`, `mod.json`, `scripts/paths.py` and `manifest.json` to `rNEW`. Never copy, bump or archive these by hand.
+4. **Fix what `start` prints.** It lists the lines still naming `rOLD`: typically the plugin label in `forge_onLoad`, the startup log line, tests that assert the label, and `README.md`. Keep lines about `rOLD` itself, and leave dated records in EVIDENCE.json alone.
    - If this version removes a feature, control or mode, also grep its words in `src/`, `core/src/` and log strings, and fix every comment, name and message that still describes it.
 5. Make the change. If it needs a new hook, use [P4](#p4-add-a-native-hook). Add or update a host test that fails without your change.
-   - **One structural change per candidate.** If you have two fixes, ship the one the last run proved and hold the other. Don't stack a new candidate on one the user hasn't run. Replace that candidate instead, and tell the user which one to run.
+   - **One structural change per candidate.** If you have two fixes, ship the one the last run proved and hold the other. When a packaged candidate has not been run yet, the next version supersedes it instead of building on its result. Tell the user which one to run.
    - **Test the state after your writes.** When the change writes game state (links, flags, cache pointers), build the fixture's tree and run your write on it. Then run two things over the result. One is a port of the native consumer (for GUI trees, the decompiled walker). The other is your own code that runs on later frames (per-frame readers, apply, restore). Assert what they produce: for a walker, every node visited exactly once, every enter entry matched by its exit, and the exact cache length. A fixture that only checks the state before your writes proves nothing about them.
    - **Trace the consumer of each native write.** Name the function that reads the field and any dirty bit or cache in front of it. No host fixture can cover game code, so this is the only check before a run.
 6. From the mod folder: `./build.sh build`, `./build.sh test`, `./build.sh verify`.
-7. Update `DISTRIBUTION.json` `reason` and evidence summary, `DEVELOPMENT.md` (replace the one current-state paragraph at the top, correct the facts in their sections, and add any refuted approach to "Do not". No run logs), and `docs/LOCAL_STATE.md`. That row holds current status, the release path and the payload hash only; dated run results belong in `EVIDENCE.json`. Say `Gameplay NOT RUN`.
+7. Update `DISTRIBUTION.json` `reason` and evidence summary, `DEVELOPMENT.md` (replace the one current-state paragraph at the top, correct the facts in their sections, and add any refuted approach to "Do not". No run logs), and the mod's `docs/LOCAL_STATE.md` row: version, status, run state and path, with no hashes. Hashes are in each build's `SHA256SUMS`, and dated run results in `EVIDENCE.json`. Say `Gameplay NOT RUN`.
 8. **Review the premise before asking for a run.** Re-read what this version assumes against the decompile or bytes, and against the tester's own words. If it fails, withdraw the candidate and say why; this has saved whole runs.
 9. `python3 scripts/mod_distribution.py package NAME`, then `... check`.
 10. Commit and report.
@@ -77,8 +77,8 @@ Do not change code until step 5.
    - **Two candidates in a row with no visible effect?** This counts as two gate failures, even when every logged gate passed. Stop and go back to static research. The next candidate is a forced-value one whose effect the eye cannot miss.
    - **The mechanism works and only a value is unknown?** Give the tester a session-only tuner instead of rebuilding per guess: one closed Plugin UI row, sliders that write a draft, Apply and Reset, and a line saying which state is live. Bake the accepted value into the build and remove the panel with P7. Check that an untouched control leaves the same state as Reset.
    - **One hypothesis per candidate.** Before the user runs a candidate, write in the report what they will see and which logged values will confirm it. A run that matches neither prediction refutes the hypothesis; do not reinterpret it afterwards.
-5. **Reproduce statically.** Write a host or ARM fixture that fails the same way with the old build (`mods/key-quest-markers/tests/native_adapter.py` shows the method). Then fix with [P2](#p2-change-a-mods-behaviour).
-6. If you cannot tell which stage fails, build a diagnostic candidate (its own version, bounded logs outside hooks, at ERROR level because stock Forge filters below ERROR) and ask the user to run it. Say exactly what to do and which log to send back.
+5. **Reproduce statically.** Write a host or ARM fixture that fails the same way with the old build (`mods/key-quest-markers/tests/native_adapter.py` shows the method). Then fix with [P2](#p2-change-a-mods-behavior). After a crash report, explain the cause and propose the fix first; build it once the user says yes.
+6. If you cannot tell which stage fails, ask before starting a diagnostic candidate (its own version, bounded logs outside hooks, at ERROR level because stock Forge filters below ERROR). Then ask the user to run it. Say exactly what to do and which log to send back.
 7. Report what the log proves, what it does not, and the next step.
 
 ## P4 Add a native hook

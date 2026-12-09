@@ -42,7 +42,7 @@ More code, read from the bytes:
 | --- | --- |
 | `0x26893c` | `uPlayerBase::getSharpnessType`, returns `mSharpnessType` |
 | `0xf4724` | Level object slot 0x80, threshold lookup: the u16 at `row + 4 + 2*i` of the row slot 0x20 picks, through the data singleton (`0x13f290`, then `0x12db78`) |
-| `0x62bb0c` | Gauge colour driver (slot 0x3c of widget vtable `0x1776300`, vtable word `0x177633c`): tier through vtable +0x1fc, clamped to 6, indexes sequence table `0x1638ecc`, or `0x1638ee8` while `player+0x2844 & 0x200` (Heavy Polish); stores the sequence at +0x50 and applies it through `0x546c74` -> `0xa3896c` |
+| `0x62bb0c` | Gauge color driver (slot 0x3c of widget vtable `0x1776300`, vtable word `0x177633c`): tier through vtable +0x1fc, clamped to 6, indexes sequence table `0x1638ecc`, or `0x1638ee8` while `player+0x2844 & 0x200` (Heavy Polish); stores the sequence at +0x50 and applies it through `0x546c74` -> `0xa3896c` |
 | `0x61912c` | HUD widget driver; its case 8 reads +0x2784 through vtable +0x1a0, not the tier |
 | `0x2ac990` | `ChallengeSheath`: a random gain on a condition, current points only |
 | `0x27bcd0` | Another gate in the chain, unexercised |
@@ -75,9 +75,9 @@ The runtime tree is the controller with `Txt_sharp`, `Txt_sharpefx` and `Txt_sha
 | `Txt_sharpefx` | 88x32 at (6,-6), alpha 120 | `0,160,88,192`, a solid white block, which is why it reads as a glow |
 | `Txt_sharpEdge` | 88x24, `HD_hud01_BM_NOMIP` | `160,272,248,296` by default |
 
-The blade's length runs along `u`; `v` selects the tier band. The atlas is greyscale, and the tier colour is `VertexColor`. The bands differ in their bottom outline: 280 is straight, 304 has chips at columns 46, 58 and 70, and 328 has more chips and a raised bottom over columns 62 to 73.
+The blade's length runs along `u`; `v` selects the tier band. The atlas is greyscale, and the tier color is `VertexColor`. The bands differ in their bottom outline: 280 is straight, 304 has chips at columns 46, 58 and 70, and 328 has more chips and a raised bottom over columns 62 to 73.
 
-Sequences: `DEFAULT`; looping `sharp_0..6` (IDs 1000017..23, 50 frames), which key `VertexColor` on the bar and glow and hide the edge; static `sharp_0a..6a` (IDs 1000052..58, 0 frames), which fix the colour, hide the glow and show the edge. The looping set is the normal quest display, and the static set shows while the Heavy Polish timer runs.
+Sequences: `DEFAULT`; looping `sharp_0..6` (IDs 1000017..23, 50 frames), which key `VertexColor` on the bar and glow and hide the edge; static `sharp_0a..6a` (IDs 1000052..58, 0 frames), which fix the color, hide the glow and show the edge. The looping set is the normal quest display, and the static set shows while the Heavy Polish timer runs.
 
 The driver is main+`0x62bb0c` (vtable word `0x177633c`): each frame it takes the main player's tier through vtable `+0x1fc`, clamps it to 6, and indexes table `0x1638ecc` (looping) or, when `player+0x2844 & 0x200` is set, table `0x1638ee8` (static). That flag is `+0x277c > 0`, built at `0x29f644` and stored at `0x29f834`.
 

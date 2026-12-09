@@ -1,4 +1,4 @@
-# GUI walker, coordinates, colours and drawing
+# GUI walker, coordinates, colors and drawing
 
 ## Draw walker and row storage
 
@@ -10,25 +10,25 @@ Native count getter `0xa38ffc` counts the tree. Cleanup `0x5456e4` indexes the m
 
 Growing a row means preserving original bindings while expanding tree/map/cache together, with allocation matched to the native destructor. Native texture DTI has three slots; there is no placement constructor at +0x0c.
 
-## Coordinates, colours, and drawing
+## Coordinates, colors, and drawing
 
 Loaded texture 22 is the white lobby emblem at logical rectangle `(136,344,198,406)` in the counter row's atlas; logical resource coordinates can differ from HD image pixels.
 
 Size/AutoScale updates also need title +0xf0 bit 16 to rebuild glyph caches. Parent/root transform and sorting dirty state must be updated after structural changes. Some float setters use hard-VFP s-register arguments.
 
-The resource theme audit traces Gathering Green `#006305` and objective Red `#A30000` to native properties. The objective instance overrides its shared Message template. Slaying category Red `#CC0000` is a separate colour.
+The resource theme audit traces Gathering Green `#006305` and objective Red `#A30000` to native properties. The objective instance overrides its shared Message template. Slaying category Red `#CC0000` is a separate color.
 
 Message text is `cGUIObjMessage`, set through `0x547564`, as `0x56fc28`, `0x56e808` and `0x56ea08` do.
 
 - A `\r\n` breaks the line, as quest GMD text does (`questData_*`).
 - A text runs past its layout `Size` instead of clipping. `counter_down` `Mes_name01`, sized for one line, drew eleven lines (run).
-- `<COL RRGGBBAA>...</COL>` in a plain string colours it. `<COL 4E320BFF>` gave the panel's value brown in a label (run), and DialogMsg 99 uses the same tag.
+- `<COL RRGGBBAA>...</COL>` in a plain string colors it. `<COL 4E320BFF>` gave the panel's value brown in a label (run), and DialogMsg 99 uses the same tag.
 
 A `TexSet` object (type `0x4f7228fc`) draws several boxes from one texture as one object, so one of its bands cannot be hidden alone. Its record's word at +32 is an offset into the float section named by header word 280. There the boxes are (x0, y0, x1, y1) after an 8-byte lead. In `menu_questconfirm`, page 3 has two bands (0, 0, 426, 34) and (0, 80, 426, 114), and page 2's `TexSet_bg2` has (0, 0, 426, 34) alone. The format is read off these records and is inference for others.
 
-Reward screen frames: layout setup `0x623a6c` starts sequence `0xf4242` plus a variant on the group's background root (`0x56e538` -> `0x546c74` -> root `0xa3896c`, which restarts only on a different ID); that colours Base rows red and Wound/Cap rows blue.
+Reward screen frames: layout setup `0x623a6c` starts sequence `0xf4242` plus a variant on the group's background root (`0x56e538` -> `0x546c74` -> root `0xa3896c`, which restarts only on a different ID); that colors Base rows red and Wound/Cap rows blue.
 
-A Base frame's corners hold `0xa02337dc` (R 0xdc, G 0x37, B 0x23, alpha 0xa0) over a light texture, so a white vertex colour shows the texture itself. The cursor's yellow cell comes from a path not yet read.
+A Base frame's corners hold `0xa02337dc` (R 0xdc, G 0x37, B 0x23, alpha 0xa0) over a light texture, so a white vertex color shows the texture itself. The cursor's yellow cell comes from a path not yet read.
 
 Shaders: `root.arc` holds one shader resource of 58,841,740 bytes unpacked (ARC sizes are the low 29 bits of the flags, `flags & 0x1fffffff`); loader `0xce1fbc` checks SPK magic, version 0x26 and shader version `0xb2d34c60`. The exact GUI vertex program and constant-buffer bindings are unresolved.
 
@@ -42,7 +42,7 @@ For screen-space work: texture draw `0xa4fc9c` reaches `0xa4fe50` after it build
 
 The game's NVN present wrapper ends at `0x86a330` (`mov r0,r12; bx r3`); `0x86a28c` records the acquired resource at owner +0x48cc, whose NVN texture is resource +0x3c. Downsample gateways `0xbbfb08`/`0xbbfb44` (GOT main+`0x18418f8`) never ran for reward geometry.
 
-A reward frame's per-vertex setter `0xa4e0b8` stores +0xa4 + 4 * vertex and marks the quad dirty, and nothing rewrites a frame's colour until the next reward screen.
+A reward frame's per-vertex setter `0xa4e0b8` stores +0xa4 + 4 * vertex and marks the quad dirty, and nothing rewrites a frame's color until the next reward screen.
 
 Verify constructor, setters, material dispatch, quad output, traversal, and destruction using original ARM bodies. GPU doubles prove no actual pixels/clipping.
 

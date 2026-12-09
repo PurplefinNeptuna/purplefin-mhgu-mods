@@ -34,11 +34,11 @@ The Village tier rises only in `0x50cbd0`, which runs after each clear. It becom
 
 A rank-up urgent's unlock can also need quests outside the key categories, through talk conditions ([quest-lists.md](quest-lists.md#unlock-script-and-talk-tables)).
 
-An unfinished key is needed only at its actual progression tier. Completed keys, old unfinished keys, and satisfied Village alternatives are Grey. For Village alternative bytes 1..11, another completed record with the same category/alternative satisfies the shared requirement. Other domains do not inherit that rule by analogy.
+An unfinished key is needed only at its actual progression tier. Completed keys, old unfinished keys, and satisfied Village alternatives are Gray. For Village alternative bytes 1..11, another completed record with the same category/alternative satisfies the shared requirement. Other domains do not inherit that rule by analogy.
 
 ## Rank-up urgents
 
-Categories 24..46 require the native urgent flag. Current active urgent status also requires actual availability, native prerequisites, and membership in the counter's offered set. Completion makes the badge Grey. An unavailable/old unfinished urgent also displays Grey; unresolved evidence hides it.
+Categories 24..46 require the native urgent flag. Current active urgent status also requires actual availability, native prerequisites, and membership in the counter's offered set. Completion makes the badge Gray. An unavailable/old unfinished urgent also displays Gray; unresolved evidence hides it.
 
 Parent controller `0x54d030` passes QuestInfoList with at most sixteen offered IDs at +0x1104, count +0x1144, and UI identity from controller+0x54. Native construction `0x781e60` fills/clears those IDs and count together after availability/completion filtering. It corresponds to parent-state +0x1140/count +0x1180 because the info base is parent+0x3c.
 

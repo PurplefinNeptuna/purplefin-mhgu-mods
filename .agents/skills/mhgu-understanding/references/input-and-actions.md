@@ -51,6 +51,19 @@ That object must pass vfunc +0x3f4 == 0, byte +0x1054 == byte +0x49 of the objec
 
 Reticle: `0x61e95c(panel)` keeps a state at panel +0x78 (0, 1, 2). In states 1 and 2 it calls the reticle draw `0x61ecc0` when `0x18e50(sFestaCamera)` == 1 and `0x190d4(sFestaCamera)` == 1. `0x190d4` returns 1 when the current camera (DTI `0x184d8b8`) has byte +0xa7c set, else 0. The compares are at `0x61e9e0` and `0x61ea28`; they are `0x61ecc0`'s only two callers.
 
+### Only large monsters are targets
+
+The target camera takes and follows large monsters only. Small monsters are never counted or returned as its target. The user reports the same in game. Bytes:
+
+- **Target number.** Camera +0xa6c holds the target as a 1-based number; 0 means none (`0x29868` returns it). The target getter `0x29a58(cam)` turns it into a monster.
+- **Candidates come from `sEnemy` only.** With camera byte +0xa8e clear, `0x29a58` walks slots 0..9 of `sEnemy` (cell `0x1851fe0`, GOT word `0x1838bc0`) through `getMonsterInMap` `0x5ceb4`. It returns the n-th slot that is non-null and has byte +0xb5f7 == 0 (`0x29ac0` to `0x29ad4`).
+- **Count.** `0x29870` counts slots with the same test. The getter returns 0 when the count is not above n−1 (`0x29a90`).
+- **+0xb5f7 is the small-monster bit.** Enemy init `0x6fb14(enemy, id, …)` stores the ID word at +0xb5f0, the low byte at +0xb5f4, bits 8..11 at +0xb5f5 and bit 12 at +0xb5f7 (`ubfx r0, r7, #0xc, #0x1` at `0x6fb48`). The factory `0x4ebcc(id, …)` calls it at `0x4eca0`.
+- **Small IDs set bit 12.** Small monster IDs are `0x10NN` ([Quest files](quest-files.md)). The ID table `0x1597ea4` that `0x50b64` searches lists 0x1001..0x106a beside the large IDs, and `0x4ecf8` splits bit 12 off the same way.
+- **Slot writers.** `0x5d410(sEnemy, slot, enemy)` and `0x5d628` (first free slot, spawned through `0x4ebcc`) are the only indexed stores to +0x1c in `sEnemy`'s code (`0x58000..0x62000`). Both write the slot number to the enemy's +0x1428 object at +0x1b5.
+
+Whether small monsters ever enter `sEnemy`'s slots is unread; the +0xb5f7 test excludes them either way. With byte +0xa8e set, `0x29a58` returns a stored entry at camera +0xa70 + 4×(n−1) instead, and that list's writer is unread.
+
 ## Native processing order
 
 `0x2a79cc` copies input, preprocesses modifiers, applies Arts, checks mode/camera gates, then classifies shared/weapon commands. Player logical held/previous/pressed halfwords are +0x13f4/+0x13f6/+0x13f8; full/high-bit fields +0x13fc/+0x1400/+0x1404. Prior presses +0x13fa/+0x1408 are already logical and must not be remapped twice.

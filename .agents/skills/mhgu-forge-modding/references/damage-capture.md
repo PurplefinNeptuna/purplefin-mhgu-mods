@@ -20,7 +20,7 @@ Typical nesting is collision 0, melee 6/tap 5, final damage 1. All five hit hand
 
 ## Interpret outcome and owner
 
-Positive finalized HP contribution is display damage; native type 0x1d healing is excluded. Preserve physical hitzone separately from damage weighting. The shared tint rule is bounce first, otherwise physical HZV>=45 weak colour, lower/unknown ordinary colour. Unknown HZV is represented as-1. Affinity uses a separate critical field: native 1 negative, 2 positive, other none. Critical state does not make an arbitrary hitzone weak.
+Positive finalized HP contribution is display damage; native type 0x1d healing is excluded. Preserve physical hitzone separately from damage weighting. The shared tint rule is bounce first, otherwise physical HZV>=45 weak color, lower/unknown ordinary color. Unknown HZV is represented as-1. Affinity uses a separate critical field: native 1 negative, 2 positive, other none. Critical state does not make an arbitrary hitzone weak.
 
 Separate source (Attack, Monster, Object, Tick) from owner (local hunter/Palico, remote hunter/Palico, unknown). Current admission accepts direct attacks from the local hunter/Palico, admitted monster/object damage independently, and suppresses Tick. Resolve native source tags conservatively; do not count every unexplained hit as local.
 
@@ -32,7 +32,7 @@ Current fixed capacities are 64 capture scopes, 16 producer mailboxes×256 recor
 
 ## Presentation and validation limits
 
-Damage Numbers' styles, colours, placement and test coverage are that mod's contract: `mods/damage-numbers/DEVELOPMENT.md`. Host and ARM fixtures prove neither a live reporter's camera nor GPU output. To reproduce a placement report, compare a stationary hit with a stationary camera at 1.0x and 1.25x, then rotate the camera, with video, a fresh log and matched loader, plugin and asset hashes.
+Damage Numbers' styles, colors, placement and test coverage are that mod's contract: `mods/damage-numbers/DEVELOPMENT.md`. Host and ARM fixtures prove neither a live reporter's camera nor GPU output. To reproduce a placement report, compare a stationary hit with a stationary camera at 1.0x and 1.25x, then rotate the camera, with video, a fresh log and matched loader, plugin and asset hashes.
 
 ## Placing numbers from a camera
 
@@ -48,8 +48,8 @@ On MHGURecomp those words hold the internal render size while ImGui draws over t
 
 The native rectangle must be origin-aligned and positive. When its shape is within 2% of the display's, the display is the view.
 
-Otherwise the projection decides. `[5]/[0]` (the picture's shape) must match the viewport (bars around the picture, as gu-native draws) or the display (a window resized after the 3D picture was made). The view is then the largest centred rectangle of that shape; anything else is rejected. Native width/height can differ from display under resolution scaling.
+Otherwise the projection decides. `[5]/[0]` (the picture's shape) must match the viewport (bars around the picture, as gu-native draws) or the display (a window resized after the 3D picture was made). The view is then the largest centered rectangle of that shape; anything else is rejected. Native width/height can differ from display under resolution scaling.
 
 Requiring equal dimensions incorrectly rejects valid scaling. Conversely, a same-aspect offscreen view can pass this guard, so it does not prove presentation-target ownership.
 
-Represent a failed or non-finite impact capture as an unavailable position while retaining scope/return-chain integrity. A genuine captured `(0,0,0)` remains valid. A missing position or a missing, stale or invalid camera uses the display centre with ordinary animation and overlap. A position a usable camera clips, including behind the camera, is skipped for that frame only and reappears at its world position if the camera turns to it; never move it to the centre. Invalid display dimensions still suppress drawing. Do not replace a failed read with world origin.
+Represent a failed or non-finite impact capture as an unavailable position while retaining scope/return-chain integrity. A genuine captured `(0,0,0)` remains valid. A missing position or a missing, stale or invalid camera uses the display center with ordinary animation and overlap. A position a usable camera clips, including behind the camera, is skipped for that frame only and reappears at its world position if the camera turns to it; never move it to the center. Invalid display dimensions still suppress drawing. Do not replace a failed read with world origin.

@@ -1,6 +1,6 @@
 ---
 name: mhgu-forge-modding
-description: Develop, change, debug, build, package and release native ARM32 Forge plugins (.nro) for Monster Hunter Generations Ultimate 1.4.0 on Switch, Eden, Ryujinx and MHGURecomp (PC). Step-by-step playbooks for new plugins, behaviour changes, user bug reports, adding hooks, consolidation after acceptance, promotion and doc refreshes, plus reference material on Forge/forge-rs APIs, hooks, native GUI insertion, ImGui rendering, input and keybinds, reading game files and textures, differences between Switch, emulators, MHGURecomp and gu-native, settings and release evidence.
+description: Develop, change, debug, build, package and release native ARM32 Forge plugins (.nro) for Monster Hunter Generations Ultimate 1.4.0 on Switch, Eden, Ryujinx and MHGURecomp (PC). Step-by-step playbooks for new plugins, behavior changes, user bug reports, adding hooks, consolidation after acceptance, promotion and doc refreshes, plus reference material on Forge/forge-rs APIs, hooks, native GUI insertion, ImGui rendering, input and keybinds, reading game files and textures, differences between Switch, emulators, MHGURecomp and gu-native, settings and release evidence.
 ---
 
 # MHGU Forge Modding
@@ -42,7 +42,7 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 
 **Always**
 - Give every runtime change a new version `rN`. Old candidates and releases stay byte-for-byte.
-- Verify every offset against the original NSO bytes before using it.
+- Verify every offset against the original NSO bytes before using it. That is research and `verify.py`; at run time the plugin checks only the guards below.
 - Before writing a native field by hand, find what reads it and what gates that read. If a setter exists, use it. A field that reads back your value has only been stored; World Sharpness Gauge wrote fields nothing consumed in three separate rounds.
 - Use Forge headers and APIs first. When you must go lower, write the verified gap next to the code.
 - Keep PIC and `-nostartfiles` / `-Wl,-z,text` in every Rust/GCC NRO target.
@@ -52,9 +52,9 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 - Say exactly what was validated and what was not.
 
 **Never**
-- Install, enable, launch an emulator, change emulator settings, edit saves, publish or push unless the user asked for that exact action now.
-- Edit original dumps, the uninstalled library, `backups/accepted/` or `work/` research inputs.
-- Invent an offset, signature, struct layout, licence, author or AI-provenance claim.
+- Install, enable, launch an emulator, change emulator settings, edit saves, publish or push unless the user asked for that exact action in this task.
+- Edit original dumps, the uninstalled library, `work/` research inputs, or anything in `backups/` by hand.
+- Invent an offset, signature, struct layout, license, author or AI-provenance claim.
 - Use MHXX or PC layouts for Switch, or Ghidra bytes for signatures.
 - Write `msr APSR_g` / `APSR_nzcvqg`, hold game pointers after a callback, do file I/O or locking inside a hook, or log every frame.
 - Create `_backup` config files, or restore the retired loader, Better Input, renderer, mutex or PC patches.
@@ -66,7 +66,7 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 - The task needs installing, launching or a save/settings change.
 - You need a game input that is not in `work/` or `build.local.json` (for example a different game version).
 - Two sources disagree about an offset or layout and you cannot resolve it from the original bytes.
-- The fix would change behaviour the user did not ask about.
+- The fix would change behavior the user did not ask about.
 - A promotion is implied but the user never said "ready to distribute" (or equivalent) for that version.
 
 Otherwise keep going, record unknowns in DEVELOPMENT.md, and finish the parts that do not depend on them.
@@ -95,7 +95,7 @@ Topic-specific mistakes live with their topic: native GUI in [Native GUI extensi
 | Rebuilding once per guess at a visual value | If no native model gives the value, ship a session-only tuner (P3 step 4): one run with a tuner found what four builds of photo measuring did not. |
 | Working from a task's paraphrase of the tester | Copy the tester's words into the plan and `TESTING.md`, and check the build against those. A rewording once had the requirement backwards. |
 | Leaving test controls, probes, "record" helpers and their log lines in after the user accepts | Every experiment is scaffolding. Run P7 after acceptance: delete what nothing live reads, fix stale names and messages. |
-| Storing a value the user dialled in as absolute screen pixels | Store it relative to the rect it was measured on (offset or fraction), with a host test reproducing the accepted output. |
+| Storing a value the user dialed in as absolute screen pixels | Store it relative to the rect it was measured on (offset or fraction), with a host test reproducing the accepted output. |
 | Justifying each line with what run rN printed | A comment states the current contract. The evidence lives in EVIDENCE.json and Git. |
 | Putting tester steps, log-line guides or stage-code tables in README.md | README.md is for mod users. Put tester material in `mods/NAME/TESTING.md` and the report. |
 | Prepending a new "Current state:" paragraph per version, or extending it with "rN is rM with…" | Replace the one paragraph (150 words, enforced by `scripts/doc_rules.py`). Run logs do not go in DEVELOPMENT.md: put the fact in its section and a refuted approach in "Do not". |
@@ -128,7 +128,7 @@ Topic-specific mistakes live with their topic: native GUI in [Native GUI extensi
 | Reparent nodes, masks, cached quads, HUD movers, a row's end | [GUI masks and movers](references/gui-masks-and-movers.md) |
 | Reuse a game screen, add pages to a panel, borrow a window, guide entries | [GUI screen reuse](references/gui-screen-reuse.md) |
 | Native GUI mistakes to check before a build | [GUI mistakes](references/gui-mistakes.md) |
-| ImGui, fonts/textures, INIs, save mounts | [Rendering and settings](references/rendering-and-settings.md) |
+| ImGui render vs free render, fonts/textures, INIs, save mounts | [Rendering and settings](references/rendering-and-settings.md) |
 | What differs on Switch, Eden, Ryubing, MHGURecomp and gu-native | [Runtimes](references/runtimes.md) |
 | Forge input, hotkeys, owning a press, Forge's menu key, MHGURecomp mouse/keybind calls | [Input and keybinds](references/input-and-keybinds.md) |
 | Remapping weapon input, tap windows, replacing a native command | [Gameplay recipes](references/gameplay-recipes.md) |

@@ -71,7 +71,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 | GUI file layout, properties, identifying a row, keyframes | [GUI resources](references/gui-resources.md) |
 | Which screens and rows are mapped (counter, quest detail, Quest Info, smithy, HUD, start menu, pouch, rewards, popup, guide) | [GUI screens](references/gui-screens.md) |
 | Object classes, sizes, setters, runtime fields, flag bits, ownership | [GUI objects](references/gui-objects.md) |
-| Draw walker, draw block, coordinates, colours, message text (line breaks, colour tags, no clipping), reward frames | [GUI drawing](references/gui-drawing.md) |
+| Draw walker, draw block, coordinates, colors, message text (line breaks, color tags, no clipping), reward frames | [GUI drawing](references/gui-drawing.md) |
 | Which thread runs the GUI | [GUI threads](references/gui-threads.md) |
 | How the save is mounted, written and committed; the save mutex; why a commit fails | [Save data](references/save-data.md) |
 
@@ -82,7 +82,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 | Start menu internals and pages, list objects, the page cursor (`0x54edec`/`0x54ee34`), in town or in a quest | [Start menu](references/start-menu.md) |
 | Options window, Help | [Options and Help](references/options-and-help.md) |
 | Item Pouch and Equipment screens, how items enter the pouch | [Pouch and equipment screens](references/pouch-and-equipment-screens.md) |
-| Button guide, centre popup | [Guide and popups](references/guide-and-popups.md) |
+| Button guide, center popup | [Guide and popups](references/guide-and-popups.md) |
 | Making a game window (`cUIObject`) outside its own screen | [GUI objects](references/gui-objects.md#ui-objects-outside-their-screen) |
 | Smithy top menu and list screens | [Smithy window](references/smithy-window.md#smithy-top-menu) |
 
@@ -113,7 +113,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 
 | Question | Read |
 | --- | --- |
-| Input views, button glyphs, local player and weapon, target camera, reload | [Input and actions](references/input-and-actions.md) |
+| Input views, button glyphs, local player and weapon, target camera and which monsters it takes, reload | [Input and actions](references/input-and-actions.md) |
 | How monster HP falls, every damage route, shells and siege weapons | [Damage](references/damage.md) |
 | Camera objects, matrices, projection, applied display size | [Cameras](references/cameras.md) |
 | NVN function table, shader package, unlit shader, color grading, gradient overlays, bloom | [Rendering](references/rendering.md) |

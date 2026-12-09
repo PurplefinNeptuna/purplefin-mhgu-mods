@@ -46,7 +46,7 @@ List number = row byte + 1, with these remaps:
 
 `mode == 1` picks from `0x121312 >> (8 * info+0x1176)` instead.
 
-The catalogue is the selector (its cell is loaded at `0x54bb78`). `0x3bc9f8(mgr, list)` is the count (u16 at `mgr + 0x38 + list*2`). `0x3bc96c(mgr, list)` (list < 24) gives a 396-byte record of 99 u32 quest IDs at `[mgr+0x34] + 396 * idx`. Here idx is an s8 from a 24-byte row chosen by the area type (0..7), and a negative idx gives 0.
+The catalog is the selector (its cell is loaded at `0x54bb78`). `0x3bc9f8(mgr, list)` is the count (u16 at `mgr + 0x38 + list*2`). `0x3bc96c(mgr, list)` (list < 24) gives a 396-byte record of 99 u32 quest IDs at `[mgr+0x34] + 396 * idx`. Here idx is an s8 from a 24-byte row chosen by the area type (0..7), and a negative idx gives 0.
 
 A quest is kept only when available, the `0x54af8c(quest, category, info)` test:
 

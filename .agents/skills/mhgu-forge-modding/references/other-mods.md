@@ -4,7 +4,7 @@ Players run our plugins beside these. Each entry says what the mod changes, wher
 
 ## Rules that hold for all of them
 
-- Never key behaviour off another mod's file name, ini keys, log lines or hook list: they change between builds (KatSmithy's file was renamed once). Detect a plugin by `app:/nativeNX/plugins/NAME.nro` existing, and read its memory only for one pinned build ID ([Plugin bridges](plugin-bridges.md)).
+- Never key behavior off another mod's file name, ini keys, log lines or hook list: they change between builds (KatSmithy's file was renamed once). Detect a plugin by `app:/nativeNX/plugins/NAME.nro` existing, and read its memory only for one pinned build ID ([Plugin bridges](plugin-bridges.md)).
 - A plugin checks only the build ID and its hook sites' 8 bytes. An entry hook that calls its original accepts a foreign Forge hook there ([Minimal guards](hooks-and-lifetimes.md#minimal-guards)).
 - Read a foreign NRO's `movw`/`movt` constants and immediates to find its candidate hook sites before a run; they are candidates, not proven sites.
 - Some mods install late (first update, or after a delay). A rule as weak as "install at the first update" loses a guarded site to nobody and wins it from them. WishFinder waits for the foreign hook and installs on top.
@@ -69,7 +69,7 @@ Source: [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wish
 | Eden cheat engine | Writes 12 times a second (`CHEAT_ENGINE_NS = 1000000000 / 12`), so a cheat that relies on a value running out between writes works on Eden and not on MHGURecomp, which writes every frame | As above |
 | HD Project | Replaces atlases (not `HD_cmn_icon_GSM_NOMIP`) and `common_eng.arc`; Eden takes the alphabetically first of two replacements, so never ship a competing ARC: insert natively instead. Merge order Base -> HD Project -> Z_Balanced -> others | `mods/key-quest-markers/DEVELOPMENT.md`, `mods/modern-weapon-controls/DEVELOPMENT.md`, `mods/hd-project/README.md` |
 | Modern Weapon Controls (ours) | Ships a double-size `HD_cmn_icon_GSM_NOMIP` (1024x2048), so read atlas sizes from the header | `mods/wishfinder/DEVELOPMENT.md` |
-| Faster Field Hunter | Uses the centre popup and popup icons; leads from its code are in [Leads read from other mods](#leads-read-from-other-mods-unverified-in-our-main) | `work/wishfinder/POPUP_PLAN.md` | `mods/key-quest-markers/DEVELOPMENT.md` |
+| Faster Field Hunter | Uses the center popup and popup icons; leads from its code are in [Leads read from other mods](#leads-read-from-other-mods-unverified-in-our-main) | `work/wishfinder/POPUP_PLAN.md` | `mods/key-quest-markers/DEVELOPMENT.md` |
 | MHGURecomp's own Village feature | Runs beside Village Quests in Hub (with its `hpscale.c`); the tester reports our mod fixes some of its problems | `mods/village-quests-in-hub/DEVELOPMENT.md` |
 
 ## What KatSmithy and My Weapon Tree showed about smithy data

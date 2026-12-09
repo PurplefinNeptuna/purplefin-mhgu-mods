@@ -6,9 +6,22 @@ Use the native game tree for decorations that must follow an existing menu's tra
 
 An overlay that must line up with a HUD part breaks wherever the HUD is moved after the game draws it (gu-native, UIScale): use a native node there ([HUD movers](gui-masks-and-movers.md#hud-movers-gu-native-and-uiscale)). An overlay that follows the 3D world must find the game's picture inside Forge's display, which differs per host, and must not write through ImGui buffer pointers ([Runtimes](runtimes.md#imgui-on-each-host)).
 
-`forge_onImGuiRender` runs inside the plugin UI. Give each settings panel a stable plugin-specific ID and a compact unframed tree, closed by default. Pair each successful TreeNode with TreePop. Keep rendering/update work outside the open-row branch. A plugin without settings needs no panel.
+### ImGui render and free render
 
-Free-render callbacks execute outside Forge's main window. Use the intended DrawList or matched Begin/End window calls. On `forge_onImGuiInit`, install the provided current context and allocation/free pair before accessing ImGui. Do not assume an old context's fonts or texture handles remain alive.
+Forge calls both from `Graphics::render` (`source/forge/graphics.cpp`), between `ImGui::NewFrame` and `ImGui::Render`, once a frame, each in plugin load order. MHGURecomp's overlay does the same (`runtime/overlay.cpp`, `forge_imgui_run`).
+
+| | `forge_onImGuiRender` | `forge_onImGuiFreeRender` |
+| --- | --- | --- |
+| When it runs | Only while Forge's window is open (its menu key toggles it), not collapsed, and its "Plugin UI" header is expanded | Every frame, whether the window is open or not |
+| Where it draws | Inside Forge's `forge` window, below the other plugins' rows. `Begin` was already called; never call `Begin` or `End` for it | Outside any window, after Forge's `End`. Widgets with no `Begin` land in ImGui's implicit Debug window |
+| Use it for | A settings panel | Overlays: anything drawn over the game, such as damage numbers or a welcome window |
+| Do not | Draw an overlay here: it vanishes when the player closes the menu | Draw settings rows without your own `Begin`/`End` |
+
+So a free-render overlay uses `GetForegroundDrawList`/`GetBackgroundDrawList`, or its own `Begin`/`End` pair with a plugin-specific window name. Render runs before free render in the same frame.
+
+In render, give each settings panel a stable plugin-specific ID and a compact unframed tree, closed by default. Pair each successful TreeNode with TreePop. Keep rendering and update work outside the open-row branch. A plugin without settings needs no panel. Settings in the game's own Options go through Purple-lib instead (`mods/purple-lib/API.md`).
+
+On `forge_onImGuiInit`, install the provided current context and allocation/free pair before accessing ImGui. Do not assume an old context's fonts or texture handles remain alive.
 
 ## Changing how the game draws a model
 
@@ -35,7 +48,7 @@ Check sizes before allocating, detect short reads, close all successful opens, a
 
 Damage rendering consumes copied model values. It never follows game identities captured by hooks. Use current display dimensions, actual font metrics, stable overlap placement, and peak animation bounds. Reset placement when epoch, viewport, style, or scale changes. The `mhgu-understanding` damage/camera reference owns the matrix and capture findings.
 
-Damage Numbers keeps valid damage when impact/camera/projection is unavailable by placing it at display centre with ordinary animation/spacing. Missing position is explicit, while a genuine world origin remains valid. Behind-camera and clipped points are skipped for that frame, not centred. Invalid display dimensions prevent drawing. The viewport aspect guard cannot prove that a same-aspect offscreen camera belongs to the presented frame.
+Damage Numbers keeps valid damage when impact/camera/projection is unavailable by placing it at display center with ordinary animation/spacing. Missing position is explicit, while a genuine world origin remains valid. Behind-camera and clipped points are skipped for that frame, not centered. Invalid display dimensions prevent drawing. The viewport aspect guard cannot prove that a same-aspect offscreen camera belongs to the presented frame.
 
 Memory: a plugin's `malloc`/`free` resolve to main's exports, so Forge, every plugin, ImGui and the game share one heap.
 
@@ -59,7 +72,7 @@ The stock Rust helpers have relevant limits: ScopedMount panics on failure, Read
 
 **Damage Numbers exception:** its explicitly requested upstream `config::load`, default-file creation, ScopedMount, and Writer behavior is retained. It uses IniSerialize/IniDeserialize, per-field validation/defaults, and an explicit settings Save. Do not replace that accepted policy with the other mods' custom storage design during unrelated work.
 
-Each mod's own settings contract (keys, ranges, Save & apply behaviour) is in its DEVELOPMENT.md; Key Quest Markers and Please do Better are worked examples of the checked-storage pattern above.
+Each mod's own settings contract (keys, ranges, Save & apply behavior) is in its DEVELOPMENT.md; Key Quest Markers and Please do Better are worked examples of the checked-storage pattern above.
 
 ## Logs
 

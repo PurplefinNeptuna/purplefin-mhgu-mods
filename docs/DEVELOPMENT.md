@@ -122,7 +122,7 @@ workspace's own:
   paragraph, then the facts a change needs, a short "Do not" list and open items.
   "Writing project docs" in the root AGENTS.md has the full rules.
 - Diagnostics, forced values, test sliders and probes are scaffolding. Once the
-  user accepts the behaviour they were for, remove them with the consolidation
+  user accepts the behavior they were for, remove them with the consolidation
   playbook (forge-modding P7) before adding the next feature or promoting.
 - Static tests do not establish emulator or gameplay correctness.
 

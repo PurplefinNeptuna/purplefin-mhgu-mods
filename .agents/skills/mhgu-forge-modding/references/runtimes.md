@@ -28,7 +28,7 @@ Its license: upstream is under the "MHGU for Android License", all rights reserv
 
 | Question | Switch, Eden, Ryubing | MHGURecomp | gu-native |
 | --- | --- | --- | --- |
-| What `io.DisplaySize` covers | The swapchain allocation. In handheld the game may present a smaller crop of it | The host surface, scaled over the whole window | The whole window. The game's picture is fitted centred inside it, letterboxed when shapes differ (`device.c` `backend_present`) |
+| What `io.DisplaySize` covers | The swapchain allocation. In handheld the game may present a smaller crop of it | The host surface, scaled over the whole window | The whole window. The game's picture is fitted centered inside it, letterboxed when shapes differ (`device.c` `backend_present`) |
 | Where the game's real picture is | sFestaRender applied size +0xb8/+0xbc (`0x300a6cd8` type ID) | Same words hold the internal render size, which is not the overlay's size | Projection shape `m[5]/m[0]`, fitted in the window |
 | Can a plugin read draw-list buffers | Yes | No. `ImDrawList` is a guest mirror of a host object; `VtxBuffer.Data`, `CmdBuffer.Data` and other `ImVector` data words read 0 while `Size` is real | Same as MHGURecomp |
 | ImGui objects a plugin can hold | Heap only | 8192 mirrors shared by all plugins (`MAXM`, `forge_imgui.c:138`). Full pool: every plugin's drawing stops, with one log line naming nobody | Same pool code |
@@ -37,7 +37,7 @@ Its license: upstream is under the "MHGU for Android License", all rights reserv
 
 What to do:
 
-- **Find your coordinate space once per frame.** Damage Numbers is the worked example ([crop and projection](../../../../mods/damage-numbers/docs/worked/damage-view.md)). It detects Recomp by the zero `CmdBuffer.Data` after NewFrame and uses Forge's display size there; elsewhere it uses the applied crop. When the projection's shape differs from the display by more than 2%, it places the picture as the largest centred rectangle of that shape.
+- **Find your coordinate space once per frame.** Damage Numbers is the worked example ([crop and projection](../../../../mods/damage-numbers/docs/worked/damage-view.md)). It detects Recomp by the zero `CmdBuffer.Data` after NewFrame and uses Forge's display size there; elsewhere it uses the applied crop. When the projection's shape differs from the display by more than 2%, it places the picture as the largest centered rectangle of that shape.
 - **Zero m[8]/m[9] before projecting** a world point with the game's projection. The game leaves them 0, and Recomp's FSR puts jitter there, which makes overlay text shake.
 - **Never write through `ImVector::Data` on Recomp.** Recomp backs the null page with memory, so the write lands at guest addresses near 0 instead of faulting (`forge_guest_fault` in its `runtime/forge.c` only logs it). Pass offsets to ImGui calls instead.
 - **Offset text by whole pixels.** `ImFont::RenderText` truncates the text origin (`IM_TRUNC`, `imgui_draw.cpp`), so a fractional offset flips between 0 and 1 px as the text moves. Damage Numbers keeps its fractional vertex shift on Forge and draws whole-pixel outline copies when `render::host_lists` sees host lists.

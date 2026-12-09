@@ -38,7 +38,7 @@ Bytes: the game's detail-panel getters and table objects, with RomFS cross-check
     - 19 u32 → +0x1c, 23 u32 → +0x20
     - 27 → +0x24
     - 28..43 eight u16 → +0x26..+0x34
-  - Bytes 9..15 are stored as 0 or 1. Memory fields named elsewhere: +0xe carry limit, +0x17 a count-colour flag ([Item Pouch screen](pouch-and-equipment-screens.md#item-pouch-screen)), +0x18 icon, +0x19 colour, +0x1a 2 for Rustshard and Ancient Shard only (their pickup jingle, [Jingles](jingles.md)).
+  - Bytes 9..15 are stored as 0 or 1. Memory fields named elsewhere: +0xe carry limit, +0x17 a count-color flag ([Item Pouch screen](pouch-and-equipment-screens.md#item-pouch-screen)), +0x18 icon, +0x19 color, +0x1a 2 for Rustshard and Ancient Shard only (their pickup jingle, [Jingles](jingles.md)).
 - Skill effects: `0x2864c4(player, id)` is true when bit `id` of the bitset at `[[player + 0x13c4] + 0x188] + 0x3dc` is set (`0xe0da0`). The effect's name is text `2 * id` and its description `2 * id + 1` in `eng\table\skillData_eng` (a different table from `skillTypeData_eng`, the skill trees above). Checked against what the code does with each of these skills. They are 206 Outdoorsman (the BBQ window), 244 Honey Hunter, 245 Charm Chaser, 246 Charm Collector, 263 Soul of Yukumo, 271 Crystalbeard Soul, 289 C.beard Soul X and 320 Pack Rat. Pickup bonuses: [Jingles](jingles.md).
 
 Cross-check fixtures from the RomFS (for tests, not shipped):

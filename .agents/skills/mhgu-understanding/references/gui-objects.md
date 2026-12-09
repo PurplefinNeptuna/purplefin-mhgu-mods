@@ -30,7 +30,7 @@ Allocation and ownership, read from the bytes for the counter row:
 - Map readers besides cleanup `0x5456e4`: `0x546360`, `0x547a14`, `0x548438`. Count getter `0xa38ffc` calls tree traversal `0xa47d2c` and adds the root.
 - The row's draw cache allocator/free (virtual +0x58/+0x5c, `0x540c08`/`0x540c38`) and root destructor `0xa48668` read the same allocator DTI GOT slot `0x183ef98`, so a replacement cache from that allocator is freed correctly.
 - `cGUIObjTexture` DTI vtable main+`0x178ff90`: destructors `0x32c` and `0xa568a8`, factory `0xa4f550`, null +0x0c; placement constructor `0xa4f60c`, Polygon base `0xa4d0d8`.
-- GUI part helpers: identity `0x546f28`, visibility `0x56e530`, colour `0x56e6fc` (four integer arguments; colour writes all four vertices). The row builder sets the request's visibility through `0x56e530`/`0x545630` -> `0xa47950`, so +0x54 bit 0 is the displayed state right after the builder returns.
+- GUI part helpers: identity `0x546f28`, visibility `0x56e530`, color `0x56e6fc` (four integer arguments; color writes all four vertices). The row builder sets the request's visibility through `0x56e530`/`0x545630` -> `0xa47950`, so +0x54 bit 0 is the displayed state right after the builder returns.
 
 Derive fixture class CRC/getDTI from the selected resource. Shared setter addresses do not identify an exact subclass. A test using the same wrong class assumption can pass while the real title guard rejects every row.
 
@@ -47,7 +47,7 @@ Check the callback direction too. Saved object-vtable DTI for `cGUIObjTexture` e
 | +0x68 / +0x6c / +0x70 | First child / next sibling / parent |
 | +0x74 / +0x78 | Borrowed owning cGUI / rGUI resource context |
 | Texture +0x80 / +0x84 | Local X/Y floats |
-| Texture +0xa4..+0xb0 | Four corner colours, `0xAABBGGRR` |
+| Texture +0xa4..+0xb0 | Four corner colors, `0xAABBGGRR` |
 | Texture +0xb4 / +0xb8 | Width/height floats |
 | Texture +0xc0 bits 24..26 | Vertex cache dirty mark |
 | Node +0xe0..+0xec / +0xf0..+0xfc | Rect (a 128x128 box on the sharpness row, not the sprite) / effective rect, four ints |
@@ -96,7 +96,7 @@ Pitfalls read from the bytes and runs:
 
 - Vtable words are already main-relative. `0x85628`, `0x86420`, `0x866a4`, `0x8677c` are the Ghidra base subtracted by mistake.
 - Flag `0x00400000` is byte +0x56 bit 6, and the walker's exit clears bit 18 (`0xfffbffff`). Byte +0x57 bit 1 is drawable bit 25. Word index +0x33 is +0xcc (`Mask`), not a kind word.
-- Magenta is symmetric, so prove colour order with an asymmetric colour. The sharpness bar's yellow `0xff5efaff` shows `0xAABBGGRR`.
+- Magenta is symmetric, so prove color order with an asymmetric color. The sharpness bar's yellow `0xff5efaff` shows `0xAABBGGRR`.
 - A build that wrote a texture quad every frame also faulted in the game's own update: `strb r1,[r4,#0xcb00]` at `0x1014604`, r4 = 0, from `0xf28238`. The mechanism is unread.
 
 ## UI objects outside their screen
@@ -111,6 +111,6 @@ A game window is a `cUIObject` class with its own layout file, and the game can 
 - **Texts.** `0x55bc7c(*0x1899220, file, id)` returns 0 when message file `file` is not loaded; file 14 (shop) is loaded in the village and hub and not in a quest. The text setters `0x56ea08` / `0x56e808` reach `0x547564`, which clears the text for a null `char*`, so a missing text is blank, not a fault.
 - **Example, `cUIOShopCmnWindow`** (the smithy's four-row Req. Materials window: vtable `0x176e640`, DTI `0x189a7d8`, 84 bytes, layout `<lang>\GUI\04_lobby\shop\shop_cmn_win`, file IDs `0xf4cd` + 3 per language).
   - It draws while `+0x50 & 1` and clears it.
-  - It reads four records behind the pointer at `+0x4c`, record i at `+4 + i*0x14`: {u32 colour, u16 icon, u8 present, u16 needed at +8, u16 owned at +0xa, u32 0, `char*` name}. Owned below needed turns the row red.
+  - It reads four records behind the pointer at `+0x4c`, record i at `+4 + i*0x14`: {u32 color, u16 icon, u8 present, u16 needed at +8, u16 owned at +0xa, u32 0, `char*` name}. Owned below needed turns the row red.
   - Titles are file 14 ids 0x1d and 0x99, into instance 1 parts 1 and 2.
-  - The smithy fills the block in `0x6fa3d8` (colour `0x560d3c(palette, itemData +0x19, 1)`, icon itemData `+0x18`). The three-row upgrade variant is `cUIOShopSmithMaterial` (`0x176ef7c`, layout `shop_prcsn`).
+  - The smithy fills the block in `0x6fa3d8` (color `0x560d3c(palette, itemData +0x19, 1)`, icon itemData `+0x18`). The three-row upgrade variant is `cUIOShopSmithMaterial` (`0x176ef7c`, layout `shop_prcsn`).

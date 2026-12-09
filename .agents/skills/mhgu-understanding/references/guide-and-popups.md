@@ -1,4 +1,4 @@
-# Button guide and centre popup
+# Button guide and center popup
 
 ## Button guide
 
@@ -11,7 +11,7 @@ UI object 5 of the manager in cell `0x1899458`, reached as every guide wrapper d
 - **Layout.** Extras draw lowest, extra 0 at the bottom (inference from `0x643ce8`: extras take positions 3 down, buttons 0..3 from `3 - extras`); per-button slots are laid out 3, 2, 0, 1 from the bottom up above them (`0x6442b0`).
 - **Icons.** The icon is a message id in table 18, `buttonName`; IDs and the swap byte are in [Input and actions](input-and-actions.md#button-names-and-icons).
 
-## Centre popup
+## Center popup
 
 UI object 1 of the same manager, `cUIOInfoWindow` (vtable `0x17707d8`, 5848 bytes).
 
@@ -22,7 +22,7 @@ UI object 1 of the same manager, `cUIOInfoWindow` (vtable `0x17707d8`, 5848 byte
   - 71 "Can't receive item: Item Box is full."
   - 29 "Received a new Award!"
   - 115 "New Equipment can be forged at the Smithy!" (no caller found).
-  - 99 is `<COL FF0000FF>%s</COL>` in all seven languages; the game uses it through types 1 and 8 (`0x3aebb0`, `0x3f0f64`). Colour tags are inline `<COL RRGGBBAA>text</COL>`.
+  - 99 is `<COL FF0000FF>%s</COL>` in all seven languages; the game uses it through types 1 and 8 (`0x3aebb0`, `0x3f0f64`). Color tags are inline `<COL RRGGBBAA>text</COL>`.
 - **Wrappers** (each checks manager and object):
   - `0x65dd68(flags, id, arg)`: type 1, plain text, 126 callers.
   - `0x65ddc4(flags, id, arg, x)`: type 2, `snprintf(fmt(id), arg)` with `arg` at +0x28.

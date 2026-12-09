@@ -32,7 +32,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   duplicate clones/worktrees, or restore the retired loader, Better Input, renderer, mutex
   or PC patches, GURecomp or Forge PC ports.
 - **Authorization.** Preparing work never installs, activates, launches an
-  emulator, changes emulator settings, edits saves, publishes or pushes. Commit
+  emulator, changes emulator settings, edits saves, publishes or pushes. Do one of
+  those only when the user asks for that exact action in this task. Commit
   validated, coherent changes locally after checking staged paths, run
   `python3 scripts/mod_distribution.py check` first and keep the custom hooks.
   A mod change is committed in the mod's repo first, then its new pointer in
@@ -41,7 +42,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   in full, then the visibility change as its own later step.
 - **Preserve** unrelated work, original dumps, library inputs, saves and research
   inputs in `work/`. `backups/` is an optional local archive: agents do not delete
-  it, the user may clear it, and nothing may depend on it. Each mod's last
+  it, the user may clear it, and nothing may depend on it. Only the scripts write there:
+  `scripts/mod_lifecycle.py` archives releases and `package --refresh-support` backs up old
+  support files. `rollback` reads an archived release back while it exists, and refuses otherwise. Each mod's last
   gameplay-accepted build stays under `build/NAME/` (see docs/LOCAL_STATE.md).
 - **Scripted edits.** Prefer the edit tool. Append with `open(p, 'a')` or
   `cat >>`. Never write `open(p, 'w').write(open(p).read() + x)`: the `'w'`
@@ -75,9 +78,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 - **Third-party sources.** A third-party checkout this repo reads from or generates from lives in
   `references/NAME/`, with a `references/provenance.json` entry and a row in docs/TOOLS.md. Never
   keep it only in the session scratchpad.
-- **Know a test's cost before running it.** An emulator test should hook only the addresses it
-  handles, never every instruction in Python. Run the one step you need, once. Prove a timing
-  command on a fast step first: this shell is zsh without `bc` or `/usr/bin/time`, so time with
+- **Know a test's cost before running it.** A Unicorn (ARM emulation) test in Python should hook
+  only the addresses it handles, never every instruction. Run the one step you need, once. Prove a timing
+  command on a fast step first: the agent's shell is zsh without `bc` or `/usr/bin/time`, so time with
   Python's `time` around `subprocess.run`.
 - **Humanize user-facing text (hard rule).** Every new or changed README, guide,
   release note, setting label, tooltip, in-game window or message, and log line a
@@ -87,7 +90,10 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   the user in the reply. No exception for short or temporary text. Read the skill
   file directly if the Skill tool does not list it. The pass also covers an API book,
   example code comments and the strings an example shows in game. Text copied from a
-  license, notice or standard is a tell: rewrite it in plain words.
+  license, notice or standard is a tell: rewrite it in plain words. Shipped license and
+  notice files keep their exact text, and so does the README License section in
+  docs/DEVELOPMENT.md. When the humanizer says to add a specific detail, take it from
+  the source, the data or a run; a detail that is only likely is invented.
 - **American English (hard rule).** Every new or changed word in user-facing text, docs, comments
   and commit messages uses American spelling: color, gray, behavior. The hook checks changed lines
   (`scripts/spelling_rules.py`). A test line that feeds British input gets `spelling: allow` above it.
@@ -145,9 +151,11 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   `python3 scripts/mod_distribution.py package NAME --refresh-support`. `DISTRIBUTION.json`
   is authoritative. Wire a new payload in only in the phase that ships it.
   - Start, promote, withdraw and roll back only with `scripts/mod_lifecycle.py`. Run `start` on a
-    clean mod repo before any code change. Ask before starting a version the user did not ask for.
+    clean mod repo before any code change. A requested runtime change is the yes for its version;
+    ask before starting one for work the user did not ask for, such as a diagnostic build.
   - Never build, test, stash or check out older source while `scripts/paths.py` names a released
-    or packaged version. When the candidate guard refuses, start a new version.
+    or packaged version. When the candidate guard refuses, the change needs a new version, under
+    the rule above.
   - Builds and labels are plain `rN`, never `rN-dev` or `rN-probe`. Details: "Version and status
     changes" in docs/DEVELOPMENT.md.
 - **No compatibility with unreleased versions (hard rule).** Keep backward compatibility only with
@@ -168,7 +176,7 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   work through "New plugin: definition of done" in docs/DEVELOPMENT.md.
 - **Ask before a public contract changes.** An API version number, a table layout or an exported
   behavior other mods read changes only after the user says yes in chat. A step inside a plan they
-  approved is not that yes. After a crash report, explain the cause and propose the fix before
+  approved is not that yes: such a step waits for it, and the report names it as the blocker. After a crash report, explain the cause and propose the fix before
   building or committing it.
 - **Check the premise in the data first.** Before planning or implementing a feature about game
   content, compute the set it would affect from RomFS, the main executable or a save, then report
@@ -187,7 +195,7 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   a settled decision is stated once, where the design describes it.
 - Before reporting work done, review it as someone else's change: "Review before you
   report" in forge-modding `references/validation-and-delivery.md`. Passing tests are not that review.
-- When the user accepts a behaviour or closes a phase, run forge-modding P7
+- When the user accepts a behavior or closes a phase, run forge-modding P7
   (consolidate after acceptance) before new features or promotion: remove
   test scaffolding, stale wording and run history from source and README.
 - A failed validation gate is evidence that your model is wrong. Check it

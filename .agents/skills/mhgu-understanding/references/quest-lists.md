@@ -38,7 +38,7 @@ No code constant was found for 0x4618 or 0xf899 (movw search). Offset and slot c
 
 A quest is unlocked by the first case of the unlock script labeled with it, or through a conversation that sets a flag such a case loads, directly or through further conversations. Level-gated ingredient rows depend on no clear. The 92-art base set on flag 847 has no quest condition, but each of its arts still passes check `0x3efb30` first, and many cases there load a quest clear. Only mAction1 writes flags; mAction2 rows look like item and count (`1, 1875, 3`). The script module loads only in some scenes and talk tables per NPC.
 
-| Source | Verified behaviour |
+| Source | Verified behavior |
 | --- | --- |
 | `script\check_quest_unlocked` (rCommonScript, `village/common.arc`) | sCommonScript (0x8e8 bytes) query 0x3d7e90 runs it with the quest in `[WORK0]`, cached per quest at +0x8e0. Records: u32 index, u8 command, two strings; header f32 1.0, count. |
 | VM 0x3d17f8 | Command - 1 indexes the jump table at 0x3d5874. 0x0e labels a case (compare at 0x3d1a0c); a body ends at 0x23 (or 0x24 at a switch boundary). 0xa1 requires A == B, 0xa7 A >= B (failure returns 0 at 0x3d5cac); 0x03 returns 1 (0x3d5cdc). Every body returns, so the first matching case decides. |

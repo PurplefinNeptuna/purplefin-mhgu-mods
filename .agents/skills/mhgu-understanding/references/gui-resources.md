@@ -12,17 +12,17 @@ The parser checks header length/size, count×stride bounds, string termination, 
 | --- | --- |
 | 1 integer, 2 float, 7 texture ID | Offset into the 32-bit section |
 | 3 boolean | Offset into the byte section |
-| 4 float4/size/colour/rectangle | Offset into the 128-bit section |
+| 4 float4/size/color/rectangle | Offset into the 128-bit section |
 | 17 immediate boolean | Low byte of value, zero/nonzero |
 | 18 immediate integer/enum | Value itself |
 
-Other kinds need their own native decoding. Treating 17/18 as offsets made icon parameters appear mostly 1, concealing `Mask=0`. Mask 1 writes masks. The game authors only 0 and 1; modes 1, 2, 4, 5 and modes 3, 6 enter through `0xb375c4` and `0xb38004`. Normal coloured texture rendering requires the actual material path as well as visibility and vertex colours.
+Other kinds need their own native decoding. Treating 17/18 as offsets made icon parameters appear mostly 1, concealing `Mask=0`. Mask 1 writes masks. The game authors only 0 and 1; modes 1, 2, 4, 5 and modes 3, 6 enter through `0xb375c4` and `0xb38004`. Normal colored texture rendering requires the actual material path as well as visibility and vertex colors.
 
 ## Establish GUI identity before proposing reuse
 
 For a target resource, record the copied file hash, source ARC/entry and known base/HD/language variant. Resolve the live instance, its `AnimationId`, the matching animation ID, that record's table row, object range and sequence bindings. Keep object IDs, lookup indices, animation IDs and table rows in separate columns. A string scan can match an unrelated value that happens to equal a string offset. Confirm the actual field semantics before interpreting a match.
 
-Follow ownership from the selected animation's object range and verified hierarchy fields. Do not classify an object as unused or hidden because it exists elsewhere in the file, or interpret numeric name suffixes as percentages. Default Visible values do not establish final visibility after animation/native updates. Sequence length alone does not establish interpolation, triggers or visible effects. Describe unknown runtime behaviour as a research question.
+Follow ownership from the selected animation's object range and verified hierarchy fields. Do not classify an object as unused or hidden because it exists elsewhere in the file, or interpret numeric name suffixes as percentages. Default Visible values do not establish final visibility after animation/native updates. Sequence length alone does not establish interpolation, triggers or visible effects. Describe unknown runtime behavior as a research question.
 
 ### Corrected hud0 sharpness example
 

@@ -70,7 +70,7 @@ Classify GMD format before conversion. npm gmd 0.2.0 dropped 19 metadata fields 
 
 Native fonts pair GFD glyph mapping/metrics with TEX atlas pages. Altering page images without updating Unicode/page/position/advance/size data breaks text. The offline font tutorial describes packed glyph fields and layout adjustments. Validate the real header and entry stride before editing. Larger glyphs can require companion line/window textures. Preserve language and controller prompts while merging font assets.
 
-The item icon atlas `GUI\99_texture\HD_cmn_icon_GSM_NOMIP` is in every language's `<lang>/arc/resident_<lang>.arc` (type `0x241f5deb`): grey RGBA8 art in the `rTexture` and block-linear layouts of [File layouts](file-formats.md#file-layouts). The base game's is 512x1024 (2,097,176 bytes unpacked); a replaced atlas can be 1024x2048 (8 MiB), so never assume the size.
+The item icon atlas `GUI\99_texture\HD_cmn_icon_GSM_NOMIP` is in every language's `<lang>/arc/resident_<lang>.arc` (type `0x241f5deb`): gray RGBA8 art in the `rTexture` and block-linear layouts of [File layouts](file-formats.md#file-layouts). The base game's is 512x1024 (2,097,176 bytes unpacked); a replaced atlas can be 1024x2048 (8 MiB), so never assume the size.
 
 It holds each icon twice: 32-texel cells from the top (`mIconType`, ten to a row), and 48-texel cells from y 416 in the same order. All are scaled with the width. Checked on cells 2, 13, 21 and 36 at both sizes. Some cells are drawn differently per language: cell 9 (ore) in German, Italian and Spanish.
 
