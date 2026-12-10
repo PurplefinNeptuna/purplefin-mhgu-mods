@@ -67,6 +67,10 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - In `0x27bce0`, vtable slot 147 returning 0 sets bits 7 and 8 (the weapon pieces). Slot 147 is `0x27c348`, byte `+0x146f`, for lobby and quest hunters. `uPlayerPreview` overrides it with `0x298ec4`, which also needs byte `+0x2739`, set by the cutscene actor's `ActorWeaponVisibleFlag` (`0x279f14`). Bytes.
 - `+0x2464` is cleared at `0x27a49c` and `0x27ba48`; `0x28867c(hunter, slot)` sets one bit. Bytes.
 - The weapon is drawn while hunter `+0x2749` bit 0 is set (getter `0x2a2444`). Bytes. Another player's town hunter (`uPlayerLobby`) can read 1 there while its weapon is on its back. A MHGU Recomp run, logged per member.
+- `+0x2749` bit 0 is the low bit of a 24-bit flag word (`+0x2749`..`+0x274b`) that the weapon action code reads as one value. Bytes.
+- Each part is a `uModel`: parent model `mpParent` at `+0x30`, parent joint `mParentNo` at `+0x34` (DTI). The weapon (part 7) hangs from hunter joint 2 on the back, 12 between, and 8 in the hand. A MHGU Recomp run, Insect Glaive and Long Sword; other weapons unread.
+- Drawing sets the drawn bit before the weapon leaves joint 2. Sheathing clears it while the weapon stays on joint 8, then 12, for about 0.5 to 1 s. An attack from a run set the bit 33 ms before the weapon reached joint 8. Same run.
+- A moveset mod's attack swung an Insect Glaive with the drawn bit clear throughout (a video). Its joint was not logged.
 
 ## Weapon color
 
