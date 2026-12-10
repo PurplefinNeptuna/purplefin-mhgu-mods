@@ -25,7 +25,8 @@ The understanding skill states what the game does and labels it bytes, run or in
 | file-formats (TEX levels, GFD) | `boss_demo_00_HQ` and `boss_demo` in `eng/arc/ui/questUIDemo_eng.arc`, `font_festa_00_HQ` in `loc/arc/resident.arc`; `research dis` of `main+0xb82858`; `mods/damage-numbers/{scripts/game_font.py,tests/game_font.py}`; `work/damage-numbers/native-hud-research.md`. |
 | save-data | `work/save-guard/notes.md` (static: main's disassembly and MOD0 relocations, the decompressed `sdk` and its symbols); `tools/forge-local/source/forge/fs.cpp`; `references/eden/src/core/hle/service/filesystem/fsp/fs_i_filesystem.cpp`; WishFinder `src/save_lock.rs` and its adapter fakes; the lock taken live on Eden (WishFinder r148, `EVIDENCE.json` runtime_r148_eden_2026_11_25). The loaded slot and the `system` header: main's disassembly and Ghidra export of `0x2c7b8`, `0x3e0d58`, `0x3e11a8`, `0x3e1208`, the requesters and the flow table at `0x3e6458`; four Eden `system` saves read with Python; WishFinder `src/save_slot.rs`; its slot switches logged on Eden and Recomp (r150, `EVIDENCE.json` runtime_r150_recomp_eden_2026_11_27). |
 | save-data, write state | The decompressed `sdk` disassembled at `0x535cc`..`0x53928`; a Skin Loader r149 abort on Android MHGU Recomp (`EVIDENCE.json` runtime_r149_android). |
-| weapon-models, parent joints | Skin Loader r151's weapon watch on MHGU Recomp (`EVIDENCE.json` runtime_r151); the `uModel` DTI for `+0x30` and `+0x34`; main's disassembly of the `+0x2749` readers. |
+| weapon-models, parent joints | Skin Loader r151 and r152's weapon watch on MHGU Recomp (`EVIDENCE.json`); the `uModel` DTI for `+0x30` and `+0x34`; main's disassembly of the `+0x2749` readers. |
+| weapon-models, joint choice | Main's disassembly of `0x307a5c`, `0x3084c4` and `0x31769c`; `0x3094d4` run under Unicorn for the record tables. The MHGU Armor Viewer's `docs/mount-rom.js` led there and gave the joint names. |
 
 ## By topic
 

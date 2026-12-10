@@ -68,8 +68,24 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - `+0x2464` is cleared at `0x27a49c` and `0x27ba48`; `0x28867c(hunter, slot)` sets one bit. Bytes.
 - The weapon is drawn while hunter `+0x2749` bit 0 is set (getter `0x2a2444`). Bytes. Another player's town hunter (`uPlayerLobby`) can read 1 there while its weapon is on its back. A MHGU Recomp run, logged per member.
 - `+0x2749` bit 0 is the low bit of a 24-bit flag word (`+0x2749`..`+0x274b`) that the weapon action code reads as one value. Bytes.
-- Each part is a `uModel`: parent model `mpParent` at `+0x30`, parent joint `mParentNo` at `+0x34` (DTI). The weapon (part 7) hangs from hunter joint 2 on the back, 12 between, and 8 in the hand. A MHGU Recomp run, Insect Glaive and Long Sword; other weapons unread.
-- Drawing sets the drawn bit before the weapon leaves joint 2. Sheathing clears it while the weapon stays on joint 8, then 12, for about 0.5 to 1 s. An attack from a run set the bit 33 ms before the weapon reached joint 8. Same run.
+- Each part is a `uModel`: parent model `mpParent` at `+0x30`, parent joint `mParentNo` at `+0x34` (DTI). Ghidra's imported `uModel` puts `mParentNo` at `0x150`; the DTI offsets are the ones the game uses. Bytes, DTI.
+- `0x307a5c` picks each weapon piece's joint and stores it at piece `+0x13cc`. It then calls the piece's vtable slot 18 (`0x45884` for `uPlWeapon`) with the hunter and that joint, 255 becoming -1. Slot 18 writes both fields with `strd r2, r3, [r0, #48]`. Bytes.
+- The joint comes from `0x3084c4(piece, hunter, part type)`, or `0x31769c` for a Prowler (`0x27b918`). It switches on the piece's hold state at `+0x13d4`. Bytes.
+
+  | State | Joint |
+  | --- | --- |
+  | 0, 6, 8, 10, 19 | 12 |
+  | 1, 3, 5, 7, 9, 11, 14 | 8 |
+  | 4 | 11 |
+  | 20 | 2 |
+  | 2, with `+0x13f8` set | that per-type record's `+0x20`: 1 or 2 |
+  | any other | rest: 1 for part types 1, 11, 16, 17, 21, 22 (mask `0x00630802` at `0x3085f4`); 0 for type 15; else 2 |
+
+- The per-type records are 48 bytes in tables at `0x1887cf0` to `0x1888800`, filled by `0x3094d4`. Run under Unicorn, every record's joint is 1 or 2. So joints 8 and 12 come only from the held states, for every weapon type. Bytes and that run.
+- The Prowler function gives joint 9 for state 0 and 1 for every other state. Bytes.
+- The [MHGU Armor Viewer](https://github.com/ArmoredRaven17/mhgu-armor-viewer) (`docs/mount-rom.js`) names joint 8 the left hand, 12 the right, 11 the forearm, 1 the waist, 0 the pelvis and 2 the chest. It ties state 4 to the shield types. Its addresses sit about `0x8f0` below 1.4.0's. Inference from that source; the names are not in our files.
+- MHGU Recomp runs: an Insect Glaive and a Long Sword sheathe on joint 2 and draw to 8. A second hunter's two-piece weapon rests both pieces on joint 1 and draws to 8 and 12.
+- Drawing sets the drawn bit before the weapon leaves joint 2. Sheathing clears it while the weapon stays on joint 8, then 12, for about 0.5 to 1 s. An attack from a run set the bit 33 ms before the weapon reached joint 8. The r151 run.
 - A moveset mod's attack swung an Insect Glaive with the drawn bit clear throughout (a video). Its joint was not logged.
 
 ## Weapon color
