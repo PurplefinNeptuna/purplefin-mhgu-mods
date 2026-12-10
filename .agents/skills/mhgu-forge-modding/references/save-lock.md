@@ -19,6 +19,10 @@ Hold `sSavedata +0xe80` from the mount to the unmount of every write, the commit
 - Unlock on the same thread that locked. `forge_onUpdate` runs after the game's update returns, so it is never inside an inline save op. The ImGui callbacks run from Forge's present hook, possibly on another thread; TryLock works there too.
 - Both imports are in the game's SDK: `_ZN2nn2os12TryLockMutexEPNS0_9MutexTypeE` and `_ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE`. MHGU Recomp binds plugin imports to the game's own SDK, so they resolve there as well.
 
+## Flush before every close
+
+Write with `WriteOption` Flush (bit 0), or call `FlushFile` before `CloseFile` on every path, failures included. Closing a file after an unflushed write aborts the game with 2002-6454 ([Save data](../../mhgu-understanding/references/save-data.md), "Closing a file written without a flush aborts"). Skin Loader's chunked skin copy (`src/archive_copy.rs`) flushes once at the end, whatever happened. Its probe's fake fails any close after an unflushed write (`tests/saved_probe.py`).
+
 ## Recipe
 
 Port WishFinder's, accepted on Eden in r148 and on MHGU Recomp in r149. Copy the whole path, not the constants alone.

@@ -45,6 +45,21 @@ How the game mounts, writes and commits its save, and how a commit can fail. Mai
 
 So a commit refused because some other code held a write handle shows the player "An unknown error has occurred.", and that save is not committed. Other readers of `+0x24`, not read here: `0x2c7b8`, `0x6a97ac`, `0x6a9cb8`, `0x6aa094`.
 
+## Closing a file written without a flush aborts
+
+The SDK's `FileAccessor` keeps a write state at `+0x10` and the first write error at `+0x14` (sdk disassembly):
+
+| Call | Write state after it |
+| --- | --- |
+| `Write` (`sdk+0x53724`), succeeded | 1 without `WriteOption` bit 0 (Flush), 0 with it |
+| `Write`, failed | 2, and the error goes to `+0x14` |
+| `Flush` (`sdk+0x53850`) | 0 on success; 2 and the error on failure |
+| `SetSize` (`sdk+0x538b4`) | unchanged; 2 and the error on failure |
+
+- The destructor (`sdk+0x535cc`, run by `nn::fs::CloseFile`) aborts through `nn::diag::detail::AbortImpl` when `+0x14` is 0 and the state is 1. The result is `0x326c02` (2002-6454).
+- So a file written without the flush option must be flushed before it closes, even after a later step failed. A failed write or flush leaves state 2, which closes safely.
+- Run: the game aborted on Android MHGU Recomp with `result 00326c02 (2002-6454)`, callers `FileAccessor::~FileAccessor+0xc4` and `CloseFile+0x98`. The SDK sat at guest `0x2400000` there.
+
 ## The loaded slot
 
 - `sFestaSaveData`: cell `0x188c76c` (GOT slot `0x1838ec0`), DTI size 140, parent `cSystem`, object vtable `0x1754b20`. Constructors `0x3df014` (allocates 0x8c) and `0x3df3c4` (in place) clear +0x40. Bytes.
