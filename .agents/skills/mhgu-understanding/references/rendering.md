@@ -33,6 +33,9 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
   section does (12605 distinct, none shared by two codes). Bytes.
 - On a skin draw `cb4[3]` is 1, 1, 1, 1, and material-file constants (`fDiffuseColor`, `fConstantColor`, `fEmissionColor`, `fAlbedoColor`) do not change it. Run and tester.
 - `cb3[0]` is `CBHDRFactor`: compress encode 0.5, decode 2.0. The scene buffer stores color times 0.5. Run.
+- The game shades sRGB-encoded colors. Its render targets are RGBA8, and MHGU Recomp decodes the graded frame as sRGB
+  to make HDR (`references/MHGURecomp/docs/HDR.md`). Source: Recomp's docs; the skin textures' formats are not
+  checked. Inference. A color tuned in linear light, multiplied into the game's colors, needs encoding to sRGB first.
 
 ## Post-processing
 
@@ -128,6 +131,8 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - main+0x93c240 returns a joint's world matrix, at joint +16, or the model's own matrix at +176 when the number has
   no joint. The 64-byte matrix keeps its translation in its last row, so a joint's world position is joint +64..+75.
   Run on MHGU Recomp: a female hunter's 73 joints read at sensible heights, standing in a quest.
+- The model's own matrix's z row is the hunter's forward, the same as the head joint's z on a skin whose head rest
+  rotation is the model's. With the camera behind the hunter, both read 0 0 -1 in view space. Run on MHGU Recomp.
 - That hunter, standing: index 9 (98.8 above the hunter's `mPos`) is the neck, and index 10 (104.4) the head.
   Indices 28 and 40 sit on index 10 and start two 11-joint chains that hang to about 52. Feet are near 5 to 10.
   Index 0 reads 103.1. Run.
