@@ -33,6 +33,9 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
   section does (12605 distinct, none shared by two codes). Bytes.
 - On a skin draw `cb4[3]` is 1, 1, 1, 1, and material-file constants (`fDiffuseColor`, `fConstantColor`, `fEmissionColor`, `fAlbedoColor`) do not change it. Run and tester.
 - `cb3[0]` is `CBHDRFactor`: compress encode 0.5, decode 2.0. The scene buffer stores color times 0.5. Run.
+- Base Color multiplies by `cb4[3]` and then `cb3[0][0]` before its EXIT. Code added there sees the texture color
+  times both. A step that is not a plain multiply, such as a screen blend or a brightness test, must divide them out
+  first. Translated shader.
 - The game shades sRGB-encoded colors. Its render targets are RGBA8, and MHGU Recomp decodes the graded frame as sRGB
   to make HDR (`references/MHGURecomp/docs/HDR.md`). Source: Recomp's docs; the skin textures' formats are not
   checked. Inference. A color tuned in linear light, multiplied into the game's colors, needs encoding to sRGB first.
