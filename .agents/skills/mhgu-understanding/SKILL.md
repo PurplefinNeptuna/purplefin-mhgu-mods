@@ -11,8 +11,8 @@ This skill is **only what the game does**: code, fields, formats, IDs. It names 
 
 ## Start here
 
-1. For any "where/how does the game do X" question, follow the [Research playbook](references/research-playbook.md) step by step.
-2. Check the topic reference below first; the answer may already be verified.
+1. Check the topic references below first; the answer may already be verified.
+2. If they don't answer a "where/how does the game do X" question, use the [Research playbook](references/research-playbook.md).
 3. Record each finding with its source, offset kind, type/units, verification and remaining uncertainty.
 
 ## Game data

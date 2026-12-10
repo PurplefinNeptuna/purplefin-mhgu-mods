@@ -51,10 +51,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   empties the file before the read runs. `work/` is gitignored, so nothing can
   undo a lost note there. Run `wc -l` before and after any scripted rewrite,
   and stop if the count dropped when it should have grown.
-- **No ripgrep (hard rule).** Never run `rg` or ripgrep in any form: it breaks Code OSS and the session.
+- **No ripgrep.** Never run `rg` or ripgrep in any form: it breaks Code OSS and the session.
   Search with `grep -rn` and list files with `find`.
-- **Tool names.** Call only the tools you were given, by their exact names:
-  files are read with `read` (`file_path`, `offset`, `limit`), not `read_file`.
 - **Evidence.** Keep source, build, package, installation, activation, user
   acceptance and runtime evidence separate. Never present one as another.
   Quote log values verbatim; a number that is not in the log is invented. Quote
@@ -82,9 +80,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   only the addresses it handles, never every instruction. Run the one step you need, once. Prove a timing
   command on a fast step first: the agent's shell is zsh without `bc` or `/usr/bin/time`, so time with
   Python's `time` around `subprocess.run`.
-- **Humanize user-facing text (hard rule).** Every new or changed README, guide,
+- **Humanize user-facing text.** Every new or changed README, guide,
   release note, setting label, tooltip, in-game window or message, and log line a
-  player reads MUST go through the full process in
+  player reads goes through the full process in
   `.agents/skills/humanizer/SKILL.md` (read the whole file; mark the tells, draft,
   check, final) before it is built, packaged or committed. Show the final text to
   the user in the reply. No exception for short or temporary text. Read the skill
@@ -94,7 +92,7 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   notice files keep their exact text, and so does the README License section in
   docs/DEVELOPMENT.md. When the humanizer says to add a specific detail, take it from
   the source, the data or a run; a detail that is only likely is invented.
-- **American English (hard rule).** Every new or changed word in user-facing text, docs, comments
+- **American English.** Every new or changed word in user-facing text, docs, comments
   and commit messages uses American spelling: color, gray, behavior. The hook checks changed lines
   (`scripts/spelling_rules.py`). A test line that feeds British input gets `spelling: allow` above it.
 - **Every language.** A change to a mod's user-facing text goes into every language
@@ -158,7 +156,7 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
     the rule above.
   - Builds and labels are plain `rN`, never `rN-dev` or `rN-probe`. Details: "Version and status
     changes" in docs/DEVELOPMENT.md.
-- **No compatibility with unreleased versions (hard rule).** Keep backward compatibility only with
+- **No compatibility with unreleased versions.** Keep backward compatibility only with
   what a READY_TO_DISTRIBUTE or PUBLISHED release wrote or read (its `DISTRIBUTION.json` status).
   An INI key, value, file format, API shape or setting that only DEVELOPMENT candidates ever had
   gets no fallback, migration or alias: rename or drop it freely, and remove any such code you find.
