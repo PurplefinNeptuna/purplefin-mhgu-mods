@@ -23,8 +23,8 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r160 | READY_TO_DISTRIBUTE, release | Accepted on MHGU Recomp (full) |
-| Village Quests in Hub | r8 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r7 on Eden beside MHGU Definitive Edition 3.1.0 |
-| WishFinder (was Wishlist) | r161 | DEVELOPMENT candidate (reads Definitive Edition 4.0.2's 4000-record equipment box) | Not run; r160 accepted on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
+| Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
+| WishFinder (was Wishlist) | r162 | DEVELOPMENT candidate (Definitive Edition 5.0.0's Apex Deviants row; 4000-record box) | Not run; r160 accepted on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r12 | DEVELOPMENT candidate (4000-slot box; manifest.json) | Not run; r11 on Eden with My Weapon Tree 0.67 and WishFinder r83 |
 | World Sharpness Gauge | r71 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
@@ -50,7 +50,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Purple-lib Tester | `candidates/r11/` | none |
 | Shared Urgent Quests | `candidates/r2/` | none |
 | Skin Loader | `releases/r160/` | `r142-before-r143/` |
-| Village Quests in Hub | `releases/r8/` | `r7-before-r8/` |
+| Village Quests in Hub | `candidates/r8/` | `r8-before-r9/` |
 | WishFinder | `candidates/r160/` | `r160-before-r161/` |
 | WishFinder bridge for My Weapon Tree | `candidates/r11/` | `r11-before-r12/` |
 | World Sharpness Gauge | `releases/r71/` | `r70-before-r71/` |

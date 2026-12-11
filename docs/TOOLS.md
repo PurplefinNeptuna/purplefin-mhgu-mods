@@ -55,7 +55,7 @@ with its revision in `references/provenance.json`.
 | hactool | `tools/hactool-source/` (https://github.com/SciresM/hactool.git) |
 | Eden | `references/eden/` (https://git.eden-emu.dev/eden-emu/eden.git) |
 | Ryujinx-Nextendo | `references/ryujinx-nextendo/` (https://github.com/NextendoNetwork/Ryujinx-Nextendo.git) |
-| MHGU Definitive Edition 3.1.0 | `references/MHGU-Definitive-Edition/` (shallow clone of https://github.com/Scrimas/MHGU-Definitive-Edition at tag `v3.1.0`, commit `bd3785d`; WishFinder's `core/src/definitive_edition.rs` comes from its `allocations.toml`). Installed mod files: `/mnt/storage2/Programs/MHGU-DE/mod/` |
+| MHGU Definitive Edition 5.0.0 | `references/MHGU-Definitive-Edition/` (clone of https://github.com/Scrimas/MHGU-Definitive-Edition with its tags, checked out at `v5.0.0`, commit `5c5f062`; WishFinder's `core/src/definitive_edition.rs` comes from `v3.1.1`'s `allocations.toml`). Installed mod files: `/mnt/storage2/Programs/MHGU-DE/mod/` |
 | MHGU Charge Blade to 4G docs | `references/MHGU-Charge-Blade-To-4G/` (`docs/` and `README.md` of https://github.com/Lawrence-al/MHGU-Charge-Blade-To-4G at commit `c1e5693`, in Chinese; later commits turn the docs into stubs pointing at the author's private notes). Charge Blade Forge plugins in Rust: moveset, SAED, hitdata, presentation |
 | MHGU Charge Blade to 4G source | `references/MHGU-Charge-Blade-To-4G-source/`, a git clone of the same repository at `87b5ec9`. Its `shared/native_options.rs`, the start menu and Options vtable patches, was never committed, so the tree does not build |
 | Ryubing | same checkout, remote `ryubing` (https://git.ryujinx.app/projects/Ryubing.git), tag `ryubing-1.3.3` = upstream `1.3.3`, commit `e2143d43b` |

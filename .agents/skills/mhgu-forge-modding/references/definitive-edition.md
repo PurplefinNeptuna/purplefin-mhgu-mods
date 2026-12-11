@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current version: **4.0.0** (tag `v4.0.0`, commit `e987c26`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
+Current version: **5.0.0** (tag `v5.0.0`, commit `5c5f062`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -44,6 +44,21 @@ The crystal groups sit at the end of `frenzy_species` (41 records of 160 bytes) 
 Each is three ranks of five {u8 chance, u8 count, u16 item} entries, closed by chance 255.
 These counts and sizes are from the 4.0.0 `subsdk1`, checked against its source by WishFinder's `tests/de_scan.py`.
 WishFinder reads the table from the loaded `subsdk1` without a version ([its tables](../../../../mods/wishfinder/docs/worked/wishfinder-tables.md)).
+
+5.0.0 (tag `v5.0.0`, commit `5c5f062`) has 1037 IPS records; 4.1.1 has 1001 (both read from the installed IPS files).
+It writes `e28ff791` at `0x3ba900`, the second word of the category rebuild `0x3ba8fc` (`apex_free_pass`, `module/build.py`).
+That word is in Village Quests in Hub r8's hook site, so r8 refuses to start; r9 hooks the rebuild's board pass and a tap after its loop.
+It replaces `0x142a38` and `0x142938` (sEquipBox empty-entry scans) and `0x199048` (item box total) with versions that read the size once (`module/equipbox.c`, `itembox.c`).
+WishFinder only calls those three, so its start-up check is unaffected.
+Its frenzy rows, guest adds and upgrades equal 4.0.2's; WishFinder's `tests/de_scan.py` passes on the installed 5.0.0 against `v5.0.0`.
+
+5.0.0 adds the Apex Deviants package (`shared/apex_deviants`, `notes/apex-deviants.md`): GU's 18 Deviants in the frenzy engine's Apex state.
+Its 54 quests are 2040112 to 2041816, each 2,000,000 plus the Special Permit quest it comes from; their files are `loc/arc/quest/q20NNNNN.arc`.
+An Apex quest opens once its permit quest is cleared, through the mod's `0x3b2174` answer, and drops no frenzy crystal (`frenzy.c`).
+At the Hub counter, `module/apex_tab.c` adds a rank row before Special Permit when GU's builder has a Special Permit slot.
+It keeps its own row-to-slot table and raises the category cursor's row count (cursor `+0xe`, counter `+0x135a`) to one past GU's.
+GU's five slot arrays at `+0x11a8` and `+0x11ad` stay as GU built them. A reader that maps the rows to those slots in order is one row off from the new row down.
+Apex mode points the selector's Special Permit lists `+0x1b4` at the mod's own table from that row's confirm until the category menu's next draw `0x616164`.
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 

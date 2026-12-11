@@ -21,6 +21,10 @@ The confirm `0x7838c0` maps a label to star code `info+0x59`. Low is 0 in a vill
 
 The rebuild `0x783074` decides which rank rows light. At the hub it checks codes 3 (High) and 4 (G, when `0x5078e4` allows); elsewhere it checks the village's code 2. Each goes through the star-slot test `0x784964`, and then come the Special Permit groups and list 23. So a row the game lights has at least one available quest.
 
+It fills five slots, enabled bytes at `counter+0x11a8` and kinds at `+0x11ad` (6 = empty), and the rows on screen are those slots in order.
+It then sets the category cursor `counter+0x134c` to its row count at `0x78381c` through `0x54edec(cursor, rows, 1, 0)`.
+That setter stores the count as a halfword at cursor `+0x14` and a byte at cursor `+0xe`, which is `counter+0x135a` (read from the dump).
+
 **Star codes.** `0x78484c(counter, code, u8 rows[8])` writes the star page's normal rows and returns the count; it is pure apart from `rows`. It reads the s8 {min, max} pair at `0x162cdc5 + 4 * code` and stops at the first slot `0x784964` refuses. The max is capped per code: 0 -> 5, 1 -> 3, 2 -> 10, 3 -> 7, 4 -> 14. `0x784964` needs the slot's unlock bit and one quest of list `0x1650a2f[s]` (= s + 1) passing `0x54af8c(q, 0xff, 0)`.
 
 | Code | Slots | Stars | Unlock bit in the save block +0x500 |
