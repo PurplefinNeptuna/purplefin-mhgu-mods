@@ -33,7 +33,11 @@ Slot 0x60 is a pause gate. The lobby's `0x66f040` returns 1 only when `0x55fd30(
 
 Top list input: at level 0 the update calls `0x66f868`, its only caller being `0x66f578`.
 It moves the top cursor (`0x54ee98` with the menu view's pressed and repeat words). On A (bit 0x2000) it stores +0x4c = page × rows per page + row (`0x66f8f8`) and asks slot 0xb0 itself (`0x66f964`).
-With no submenu the update stores level 3 (`0x66f5dc`) in the same call. That the game moves the top cursor nowhere else is inference: other writers of +0xe5 and +0xe8 are unread. Its first 8 bytes are `push {r4-r7, r11, lr}; mov r4, r0`.
+With no submenu the update stores level 3 (`0x66f5dc`) in the same call. Its first 8 bytes are `push {r4-r7, r11, lr}; mov r4, r0`.
+A page change keeps the row, clamped only on the last page (`0x54f1e0`).
+The top cursor is also written by each menu's slot 0x48 list setup: lobby `0x78f784` (8 rows a page, 16 rows) and quest `0x677d0c` (7 a page, 13 rows).
+Both call `0x67006c(menu, rows per page, row mode, rows, page mode)`, which sets row 0 and page 0 through `0x54edec` and `0x54ee34`.
+In state 2 the base update writes no cursor before slot 0x64: it reads UI-manager entry 3 (`0x55d2b4`, a getter) and calls the slot (`0x66ee64`).
 
 Opening: on A (`0x66fc30`) slot 0x98 runs, then +0x50 = row, +0x58 = 0, and slot 0x68 runs the page until it returns nonzero. Lobby slot 0x68 jumps by +0x4c. Index 5 goes to the shared `0x676528`, whose open step `0x67655c` clamps the row (`if (+0x50 >= 6) +0x50 = 0`). So a seventh row opens Control Type unless the runner is replaced for it. Rows 0..4 then show page object slot `19 + row` (`0x65cbe8`); row 5 is the Manual. A forced close is +0x38 = 3 in update `0x66ed24`; the base update hides objects 0 and 1 through `0x56dfac` on entering level 3 (that this is "hide" is inference).
 
