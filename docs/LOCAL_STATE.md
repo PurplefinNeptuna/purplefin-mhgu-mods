@@ -19,7 +19,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
 | Multiplayer Roaming (`online-roaming`) | r17 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
-| Purple-lib | r35 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK; r34 on Eden |
+| Purple-lib | r36 | DEVELOPMENT candidate (starts when another plugin patched the Options window's update slot) | Not run; r35 accepted on MHGU Recomp beside the MHGU SDK |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r160 | READY_TO_DISTRIBUTE, release | Accepted on MHGU Recomp (full) |
@@ -46,7 +46,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Modern Weapon Controls | `candidates/r14/` | `r13-before-chaining/` |
 | Multiplayer Roaming | `releases/r17/` | `r16-before-r17/` |
 | Please do Better | `releases/r37/` | `r31-before-api-2/` |
-| Purple-lib | `releases/r35/` | `r34-before-r35/` |
+| Purple-lib | `candidates/r35/` | `r35-before-r36/` |
 | Purple-lib Tester | `candidates/r11/` | none |
 | Shared Urgent Quests | `candidates/r2/` | none |
 | Skin Loader | `releases/r160/` | `r142-before-r143/` |
