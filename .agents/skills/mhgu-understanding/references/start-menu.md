@@ -13,7 +13,7 @@ Three classes share the base `uUIStartMenu` (1,712 bytes, vtable `0x177adac`): v
 | +0x50 | Submenu row chosen on A; +0x58 page step (0 open, 1 running), +0x5c page shown |
 | +0xa8 / +0xb0 / +0xb8 | Row arrays {u8 enabled, 3 pad, u32 text pointer}, counts +0xac / +0xb4 / +0xbc. The base constructor `0x66de60` sizes the submenu array to 7 (`mov r0,#7; str r0,[r4,#0xb4]`) |
 | +0xc0 / +0xc8 / +0xd0 | Help arrays, 12-byte entries {vtable, u8 flag +4, u16 file +6, u16 message +8, u16 0xffff +10}; the +0xc8 count is +0xcc, its allocation unread |
-| +0xd8, +0xfc, +0x120 ... | Cursors, 0x24 bytes each; +0xfc is the submenu's (row count u16 at cursor +0x14). For it +0x109 row, +0x10a page, +0x10c rows per page |
+| +0xd8, +0xfc, +0x120 ... | Cursors, 0x24 bytes each: row on the page u8 at cursor +0xd, rows per page u8 +0xe, page u16 +0x10, row count u16 +0x14. +0xd8 is the top list's (+0xe5, +0xe6, +0xe8), +0xfc the submenu's (+0x109, +0x10a, +0x10c). `0x66f644` divides by +0x10a and stores the page in +0x10c |
 
 | Slot | Lobby / quest | Role |
 | --- | --- | --- |
@@ -23,6 +23,8 @@ Three classes share the base `uUIStartMenu` (1,712 bytes, vtable `0x177adac`): v
 | 0x8c | `0x66fd7c` (the lobby's slot branches to it) | Submenu help line, run from `0x66f834` at level 1. It indexes the help array by cursor row with no bound, and a flag of 255 means "no help line" (`cmp r1,#255; bxeq lr`), leaving the previous line up |
 | 0x78 | `0x79119c` / `0x6783bc` | Close the open page; run at level 3 by close-all `0x66ffb4` (+). Hunter's Notes' case is `0x678598`, the pouch page's `0x671a04` |
 | 0x68 | `0x790414` / `0x677ee0` | Run the open page each frame: returns 0 to stay, 2 to go back to the submenu (B path: `0x54f260(0, 2)`, return 2), after which the base update calls slots 0xb0 and 0x9c again |
+
+Top list input: update `0x66f0a8` (slot 0x64) calls `0x66f868` at level 0, its only caller being `0x66f578`. It moves the top cursor (`0x54ee98` with the menu view's pressed and repeat words). On A (bit 0x2000) it stores +0x4c = page × rows per page + row (`0x66f8f8`) and asks slot 0xb0 itself (`0x66f964`). With no submenu the update stores level 3 (`0x66f5dc`) in the same call. That the game moves the top cursor nowhere else is inference: other writers of +0xe5 and +0xe8 are unread. Its first 8 bytes are `push {r4-r7, r11, lr}; mov r4, r0`.
 
 Opening: on A (`0x66fc30`) slot 0x98 runs, then +0x50 = row, +0x58 = 0, and slot 0x68 runs the page until it returns nonzero. Lobby slot 0x68 jumps by +0x4c. Index 5 goes to the shared `0x676528`, whose open step `0x67655c` clamps the row (`if (+0x50 >= 6) +0x50 = 0`). So a seventh row opens Control Type unless the runner is replaced for it. Rows 0..4 then show page object slot `19 + row` (`0x65cbe8`); row 5 is the Manual. A forced close is +0x38 = 3 in update `0x66ed24`; the base update hides objects 0 and 1 through `0x56dfac` on entering level 3 (that this is "hide" is inference).
 
