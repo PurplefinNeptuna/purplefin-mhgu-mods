@@ -24,7 +24,14 @@ Three classes share the base `uUIStartMenu` (1,712 bytes, vtable `0x177adac`): v
 | 0x78 | `0x79119c` / `0x6783bc` | Close the open page; run at level 3 by close-all `0x66ffb4` (+). Hunter's Notes' case is `0x678598`, the pouch page's `0x671a04` |
 | 0x68 | `0x790414` / `0x677ee0` | Run the open page each frame: returns 0 to stay, 2 to go back to the submenu (B path: `0x54f260(0, 2)`, return 2), after which the base update calls slots 0xb0 and 0x9c again |
 
-Top list input: update `0x66f0a8` (slot 0x64) calls `0x66f868` at level 0, its only caller being `0x66f578`. On ordinary updates it gets there only when slot 0x60 returns 1 (`0x66f18c`; lobby `0x66f040`, quest `0x6782ec`, which test two global states through `0x55fd30` and `0x3f8a20`).
+Base update `0x66ed24` (slot 0x24 of the quest menu; the lobby's `0x78f38c` calls it) dispatches on state +0x38 through the table at `0x66edec`. States 0 and 1 (closed) ask slot 0x50 and, on 1, run slot 0x6c (open: level 0, state 2) and then slot 0x64(menu, 1). State 2 (open) always calls slot 0x64(menu, 0) at `0x66ee64`. State 3 is the forced close (`0x66ed38`).
+
+Slot 0x64 of both menus is the start menu update `0x66f0a8` (menu, opening). Its first 8 bytes are `push {r4-r8, lr}; vpush {d8}`.
+With opening 0 it first asks slot 0x60 (`0x66f18c`) and skips the frame unless that returns 1.
+Slot 0x60 is a pause gate. The lobby's `0x66f040` returns 1 only when `0x55fd30(UI manager)` and `0x3f8a20(session)` are 0 and UI manager byte +0x19b is 0. The quest's `0x6782ec` also needs UI manager byte +0x1a3 to be 0. The UI manager is `*0x1899458`, the session `*0x188ca48`.
+`0x55fd30` is nonzero when `0x3f865c` or `0x14eaac` of two more globals is nonzero, or UI manager byte +0x2b9 is set. `0x3f8a20` is nonzero when session byte +0x7b or +0x7c is set. What sets those bytes is unread.
+
+Top list input: at level 0 the update calls `0x66f868`, its only caller being `0x66f578`.
 It moves the top cursor (`0x54ee98` with the menu view's pressed and repeat words). On A (bit 0x2000) it stores +0x4c = page × rows per page + row (`0x66f8f8`) and asks slot 0xb0 itself (`0x66f964`).
 With no submenu the update stores level 3 (`0x66f5dc`) in the same call. That the game moves the top cursor nowhere else is inference: other writers of +0xe5 and +0xe8 are unread. Its first 8 bytes are `push {r4-r7, r11, lr}; mov r4, r0`.
 

@@ -19,7 +19,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
 | Multiplayer Roaming (`online-roaming`) | r17 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
-| Purple-lib | r38 | DEVELOPMENT candidate (works beside the Charge Blade to 4G plugins) | Not run; r35 accepted on MHGU Recomp beside the MHGU SDK |
+| Purple-lib | r39 | DEVELOPMENT candidate (works beside the Charge Blade to 4G plugins) | Not run; r35 accepted on MHGU Recomp beside the MHGU SDK |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r160 | READY_TO_DISTRIBUTE, release | Accepted on MHGU Recomp (full) |
