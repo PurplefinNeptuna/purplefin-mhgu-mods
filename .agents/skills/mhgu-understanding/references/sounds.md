@@ -83,7 +83,7 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
 - `sSoundControl` holds two slot arrays:
   - 64 request slots of 36 bytes at +0xec: +0 used, +1 started, +2 kind, +3 mode, +4..+0xc a position, +0x10 id, +0x14 word, +0x1c owner, +0x20 bank pointer. `0x4eeb78` and `0x4eef00` write them with a bank of +0xc0..+0xe4 and no owner. The queues for an owner's sounds take the bank from the owner's table (below) and store the owner at +0x14 and +0x1c: kind 7 `0x4ef6e4` (any entry), kind 8 `0x4efb98`, `0x4efc70` and `0x4efd74` (entry 0).
   - 64 realtime slots of 16 bytes at +0x9ec: +0 used, +4 a resource, +8 a word, +0xc reset to -2. They are cleared at `0x4eb5fc` and walked at `0x4eb874`. Kind 2 is a jingle (`0x4eef00`, `0x4eede8` and the update's own write store 2), kind 3 the realtime jingle's request. A run showed a gather's `bank +0xd0 word 1` realtime slot two updates after its add.
-- `0x4eb540(sound)` is `sSoundControl`'s update, which takes the queued requests; its one caller is `0x4dd90c` (bytes). For each used slot not yet started it calls `0x4ed63c(sound, slot)`, which returns the final request id, then `0x4ed798(?, slot)`. A 0 from that drops the request (decompile).
+- `0x4eb540(sound)` is `sSoundControl`'s update, which takes the queued requests; its one caller is `0x4dd90c` (bytes). For each used slot not yet started it calls `0x4ed63c(sound, slot)`, which returns the final request id, then `0x4ed798(?, slot)`. A 0 from that drops the request (decompile). Once a slot has started, +0x1c holds the playing sound's handle in place of the owner. The update frees the slot (+0 cleared, bank released) when that handle's state (`handle+0xc & 7`) is no longer 1 or 2, so a slot stays in use while its sound plays (decompile).
 - `0x4ee980` submits an effect-tied sound (r0-r3 and three stack words), called from `main+0x40e70` and `main+0x40f28` (bytes). The executor's own call of `0x4f0be8` is at `0x4d8000` (bytes).
 
 ## Hunter sound banks
@@ -93,5 +93,6 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
   - Entry 0: file `0xe321`, `sound\se\com\snd_com_lb`, or `0xe234`.
   - Entry 1: the voice. File `0x9c9 + n` is `snd_pl_vo_mNN`, `0x9e2 + n` is `snd_pl_vo_fNN`, with n the voice at hunter +0x24a0 (1 to 20; above 20 takes another path).
   - Entries 9 to 13 (`0x4ea678`): armor sounds, file `0x995 + n`, `snd_pl_arm_NN`.
+- Gestures speak through the same voice bank: kick back (`pl_cmn` motion 2:213) plays opcode 0x65 request 9 at frame 34, `f09_09` for voice f09 (run). Its other sounds there come from entry 0, `snd_com_lb`. The 720 hunter voice clips last up to 2.02 s (`f11_05rev`).
 - `0x4edefc` adds 400 to a request value when the slot's bank is the owner's entry 1 (and some others). A request is the hunter's voice when its slot's bank equals the owner's entry 1.
 - The Palico's filler `0x4eaac0` fills its own table the same way: entry 6 `snd_neko_arm` (`0x76a9`), entry 7 `snd_neko_fs` (`0x76aa`).
