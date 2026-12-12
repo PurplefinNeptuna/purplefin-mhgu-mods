@@ -90,6 +90,23 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - Those 40 files hold 7491 slots and 2169 animations that are not empty. In every one of those, only bone 0 has a usage 1 track, exactly one per animation. Every other bone has usage 0 tracks only, over bones 0 to 21. Bone 255, which is not a joint, carries usage 4 in 2169 tracks and usage 3 in 55.
 - Usage 0 means rotation and usage 1 means position, from the bytes: all 39913 usage 0 reference frames are unit quaternions, and the usage 1 references are joint positions, y from -65.0 to 171.6. What usage 3 and 4 mean is inference from MT Framework tooling.
 - So the game overwrites the hip joint's position each frame, and every other joint's offset comes from the model's own bone table. A skin whose hip joint sits below the hunter's floats by that distance. A skin that keeps the hip joint and starts shorter legs 20 units below it stands on the floor. Run, Eden.
+- A key's packed value decodes as `(code - 8) / (2^bits - 16) * extent + offset`. The track's bounds hold the four extents, then the four offsets. Bytes, the decoder at `main+0xafee00` to `0xb00220`. Decoded this way, every rotation key in the player files is unit length within 0.0016.
+
+| Buffer type | Key bytes | Fields, lowest bit first |
+| --- | --- | --- |
+| 1, 2 | 12 | Three floats. Type 2 is a rotation, with w from the unit length |
+| 4 | 8 | x, y, z of 16 bits, scale 65520; 16-bit frames |
+| 5 | 4 | x, y, z of 8 bits; 8-bit frames |
+| 6 | 8 | w, z, y, x of 14 signed bits over 4095, no bounds; 8-bit frames |
+| 7 | 4 | w, z, y, x of 7 bits; 4-bit frames |
+| 11, 12, 13 | 4 | x, y or z of 14 bits, then w of 14; the other two are the offsets; 4-bit frames |
+| 14 | 6 | 11 bits each in x, y, z, w order over three u16; 4-bit frames |
+| 15 | 5 | 9 bits each in x, y, z, w order over bytes; 4-bit frames |
+
+- In types 14 and 15 a field that crosses a word or byte keeps its high bits in the earlier one. Type 14's y is bits 11 to 15 times 64, plus bits 16 to 21. Bytes.
+- A key's frames count to the next key. A track with no buffer holds its reference frame throughout. The animation's `+0xc` is the loop frame, and -1 plays once. Bytes, all player files; the meaning of -1 is inference.
+- The hip's position counts from the floor, not from the hip: idle holds it near 101.8. Bone 255's usage 4 is the root's travel: the run `co_0[4]` ends 377 units forward. Bytes for the values, inference for the meaning.
+- `w15` files animate the Prowler and have no leg tracks: 260 of the 2169 animations. Bytes.
 - Model units are centimeters. Rathian's body model (em001_00) is 1660.1 long against its 1654.3 cm base size, and Rathalos's (em002_00) 1714.8 against 1711.3 (Kiranico). Bytes for the lengths.
 - A female hunter stands 173.1 cm: the leg model's sole at -105.0 to the top of the default hair f_hair000 at 68.1 (face f_face000 tops at 67.4). The male hunter's default hair m_hair000 tops at 70.3, so 175.3 cm. The female hairstyles top at 67.5 to 86.8. Bytes: the MOD header box, which matches the decoded vertices of every model that decodes.
 - The female and male body models of sets 001 and 041 carry the same 19 joints of 0 to 19 (no joint 13), at the same rest positions. Bytes. So one skin's joints fit either gender's skeleton; how a skin looks on the other gender is open.
