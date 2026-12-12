@@ -78,6 +78,8 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - In a piece other than the body, the game links every joint numbered 0 to 19 to the body's joint of the same number, whatever the stock piece carries. `0x288b08` and `0x2885a4` do it for slots 1 to 6, writing the link (`part + 0x136c`) at joint `+4`. On a Prowler only 0 to 14 are linked. Bytes.
 - The link, `0x307120`, copies the body joint's world matrix each frame. It copies nothing when the body has no joint of that number. Bytes.
 - Joints numbered 20 and up get no link, and `0x306e4c` sets bit 27 of `+0x4a8`, which makes the matrix pass `0x94e2a4` skip the joint's own rotation and offset. So in such a piece only physics moves them. Bytes.
+- Without strands there, joints 20 and up stay where they were last: hair in a helm piece drew as a stripe to one far point. Run, MHGU Recomp.
+- With only bit 24 in `+0x4a8`, the pass builds every joint from its resting offset and parent with `0x94e7b4`, then runs the links. The stored word is at `0x306e58`. Emulated with the game's code.
 - That is why a bone in no strand stays behind there. Skirt vertices with up to 0.12 of their weight on two thigh helper bones drew as long stripes. Folding that weight onto the thigh joint fixed them. Run, MHGU Recomp.
 - A waist model carrying every joint once drew whatever hung from joint 2 stretched to one far point. The link covers joint 2, so the cause is open; helper bones under it are the likely one. Run for the look; the cause is inference.
 - In the body, the pass builds each joint from its rotation (+96), scale (+112) and offset (+128) times its parent (`0x94e7b4`). The hunters' own step is `0x27c354`: physics, motion blend, a class function at vtable `+0x268`, then the pass. Bytes.
