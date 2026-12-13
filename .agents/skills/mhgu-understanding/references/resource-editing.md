@@ -112,6 +112,8 @@ Checked with version 1.4.28 in Blender 4.5.14, on one third-party helm of 56 bon
 - Add bones to `MT_Armature` in Edit Mode, each with a parent. Then press 登记自定义物理骨 ("register custom physics bones"). It is the only way the add-on takes new bones.
 - Every registered bone becomes a strand in the CTC. A bone alone in its chain also gets a tip bone, so it costs two places.
 - The new joints keep the old ones' numbers and order, and are added after them. They have no rest rotation.
-- A model holds 255 bones at most. Many third-party skins have 254, so nothing can be added to them. 超限对半融并 ("merge when over the limit") joins strands to make room; untested here.
+- Each armor part's model holds 255 bones at most, so the limit is per part, not per skin.
+- Many third-party skins carry one skeleton of 254 bones in every part. Of the 21 installed helms at 254, 18 need 243 or fewer: joints 0 to 19, weighted bones, the bones above those, and strand tips. The rest can go, but removing them with the add-on is untested.
+- 超限对半融并 ("merge when over the limit") joins strands to make room; untested here.
 - The export puts every bone numbered 20 and up in a strand. It rebuilds the CTC when one is missing, even with the skin's original `.arc` chosen as the container. So the add-on can't make a joint without a strand.
 - Third-party skins have no joints made for a face. In the installed non-Atelier skins that could be read, every weighted joint below the head is in a strand.
