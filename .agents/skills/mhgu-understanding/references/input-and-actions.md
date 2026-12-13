@@ -48,7 +48,8 @@ Hunter +0x2506 is the action's category (u16) and +0x250a its number (u16). The 
 | 64 | 0x32c `0x2b99d4` | Damage reactions, about 110 actions |
 | 128 | 0x334 `0x2c64fc` | Pinned or held by a monster (inference: it looks for a monster nearby) |
 | 256 | 0x330 `0x2c312c` | Fainted |
-| 2, 4, 32, 512, 2048, 4096, 16384 | 0x31c, 0x33c, 0x328, 0x338, 0x344, 0x340, 0x348 | Not named |
+| 512 | 0x338 `0x2c249c` | The cat cart (numbers 0 and 1); 2 to 10 not named |
+| 2, 4, 32, 2048, 4096, 16384 | 0x31c, 0x33c, 0x328, 0x344, 0x340, 0x348 | Not named |
 
 Standing still, all in category 1:
 
@@ -79,6 +80,15 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 | 30, 31, 32, 113, 114 | Paralyzed | `0x2bd938` doubles its time at +0x28b4 with the Double Paralysis skill |
 
 - **Fainting.** When a knockdown ends with health below 1, the game calls vtable slot 0x518, `0x2c22f0`. It zeroes the health (+0x13d6 current, +0x13da red), clears the conditions and requests category 256.
+- **Cat cart.** The area arrival (`0x2ad6fc`, vtable slot 0x370) starts 512:0 at `0x2ada58`. The order is bytes, what each motion shows is from its drawn poses, and the tester confirmed that it is the cart.
+
+| Action | Motion | Shows |
+| --- | --- | --- |
+| 512:0 (`0x2c25a0`) | 1021, looping | Carried in the cart, limp and face down. The hunter moves forward for a timer of 180, then 512:1 starts |
+| 512:1 (`0x2c26b0`) | 1022 | Tumbles out onto the ground |
+| | 1009 | Rolls on and ends flat on the back |
+| | 1016 | Sits up, then stands |
+
 - **Conditions.** `mPlCondition` is the u64 at +0x2840 and `mDmCondition` the u32 at +0x2850. The second holds the five blights, two bits each from bit 0. Stun, sleep and paralysis aren't in it.
 
 ## Stamina
