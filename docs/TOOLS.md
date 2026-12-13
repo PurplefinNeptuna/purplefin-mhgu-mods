@@ -17,6 +17,7 @@ FFmpeg, Wine, Node, compiler/Qt are reused; no system packages installed.
 | [Kuriimu2](https://github.com/FanTranslatorsInternational/Kuriimu2/releases/tag/1.2.1) 1.2.1 | ARC/texture editing; GUI and interactive CLI | `./scripts/tool.sh kuriimu` |
 | [ImHex](https://github.com/WerWolv/ImHex/releases/tag/v1.38.1) 1.38.1 | Native binary editor | `./scripts/tool.sh imhex` |
 | [Blender](https://download.blender.org/release/Blender4.5/) 4.5.14 LTS | Model inspection/editing | `./scripts/tool.sh blender` |
+| [Blender](https://download.blender.org/release/Blender3.0/) 3.0.1 | MT Framework Tools as skin makers run it | `tools/blender/blender-3.0.1-linux-x64/blender` |
 | [Revil Toolset](https://github.com/PredatorCZ/RevilLib/releases/tag/nightly) 2.10.201 | MOD-to-GLTF and TEX-to-DDS, other MT Framework converters | `./scripts/tool.sh revil MODULE INPUT` |
 | GIMP 3.2.6 | Image/texture editing; existing system installation | `./scripts/tool.sh gimp` |
 | [Audacity](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.1) 4.0.1 | Waveform editing and loop-point selection | `./scripts/tool.sh audacity` |

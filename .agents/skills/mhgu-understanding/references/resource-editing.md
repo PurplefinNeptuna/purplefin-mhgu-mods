@@ -107,13 +107,13 @@ Private runtimes avoid changing host packages: Kuriimu2's matching .NET 3.1.32 s
 
 ## Adding bones with MT Framework Tools
 
-Checked with version 1.4.28 in Blender 4.5.14, on one third-party helm of 56 bones. The add-on's labels are Chinese only.
+Checked with version 1.4.28 in Blender 3.0.1 and 4.5.14, on one third-party helm of 56 bones. Both wrote the same positions, weights and poses once 4.5.14 was given the missing setting below. The add-on's labels are Chinese only.
 
 - Add bones to `MT_Armature` in Edit Mode, each with a parent. Then press 登记自定义物理骨 ("register custom physics bones"). It is the only way the add-on takes new bones.
 - Registering renames the new bones to `b_57`, `b_58` and so on. Weights already painted on them stay.
 - The button 导出 MOD ("export MOD") writes a `.arc` directly when the model came from 导入 ARC ("import ARC") and the file name ends in `.arc`. On that helm the vertex positions stayed within one step of the file's rounding. The old bones, UVs and hair strands were equal but for rounding. Bytes.
 - It also warned that the model sits too low. The positions were unchanged, so the warning was wrong there. Bytes.
-- Blender 4.1 and later lose the model's normals on import: the add-on sets `use_auto_smooth` first, which Blender dropped. The add-on's author tested Blender 3.0.1 only.
+- Blender 4.1 and later lose the model's normals on import: the add-on sets `use_auto_smooth` first, which Blender dropped. Blender 3.0.1 keeps them, and is the only version the add-on's author tested.
 - Some models, that helm among them, share no vertex between triangles. "Select Linked" then picks one triangle. Selecting by area in the UV editor works, as each material has its own place in the texture.
 - Every registered bone becomes a strand in the CTC. A bone alone in its chain also gets a tip bone, so it costs two places.
 - The new joints keep the old ones' numbers and order, and are added after them. They have no rest rotation.
