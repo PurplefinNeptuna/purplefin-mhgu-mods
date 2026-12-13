@@ -62,6 +62,17 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 - **Fainting.** When a knockdown ends with health below 1, the game calls vtable slot 0x518, `0x2c22f0`. It zeroes the health (+0x13d6 current, +0x13da red), clears the conditions and requests category 256.
 - **Conditions.** `mPlCondition` is the u64 at +0x2840 and `mDmCondition` the u32 at +0x2850. The second holds the five blights, two bits each from bit 0. Stun, sleep and paralysis aren't in it.
 
+## Stamina
+
+Current stamina is the f32 at hunter +0x13e0 and its cap the f32 at +0x13e4. 900 is a gauge of 150, so 6 is one point (bytes, and the community cheat codes).
+
+- **Hungry.** The idle picks motion 2003 when the cap is 150 or lower, which is 25 points (`0x2de618`, `0x2de988`; threshold at `0x2ded60`).
+- **Dash.** Common actions 308 and 350 dash with motion 53 or 59 and drain through `0x2a60ec`. Motion 53 plays voice request 7 at frames 4 and 30, and 59 at frame 4.
+- **Empty.** At 0 a dash moves to action 293 (from 308) or 294 (from 350), unless the hunter has Endurance Runner. Those play the run, motion 52. They end when the button is released, or return to the dash.
+- **Online.** `netPlAction` carries the cap (`mMaxDashVital`), not the current stamina.
+
+The code that starts the out of breath idle is not found.
+
 ## Target camera tap
 
 The local hunter is also reachable as `sFestaUnit` (cell `0x2126f48`) +0x58. Tap logic `0x27e970(hunter)`, 568 bytes, has one caller, `0x2a7b74` in the hunter update `0x2a79cc` (nothing branches to `0x27e974`; `0x2a7b78` reloads r0, so its result is unused).
