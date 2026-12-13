@@ -50,6 +50,15 @@ Hunter +0x2506 is the action's category (u16) and +0x250a its number (u16). The 
 | 256 | 0x330 `0x2c312c` | Fainted |
 | 2, 4, 32, 512, 2048, 4096, 16384 | 0x31c, 0x33c, 0x328, 0x338, 0x344, 0x340, 0x348 | Not named |
 
+Standing still, all in category 1:
+
+| Hunter | Number | Source |
+| --- | --- | --- |
+| In a quest, weapon drawn or sheathed | 0 | `0x2cd7a4`. It asks vtable slot 0x178, which is bit 0 of +0x2749 (`0x2a2444`): the weapon is drawn |
+| `uPlayerLobby` and `uPlayerPreview` | 1000 | `0x2954a8`. Walking is 1001, requested at `0x28d910` |
+
+The lobby's hunters are 0x2740 bytes long, so +0x2749 and later fields aren't theirs.
+
 Named actions of category 64 (decompiles; each name comes from the skill the code checks):
 
 | Number | State | Source |
