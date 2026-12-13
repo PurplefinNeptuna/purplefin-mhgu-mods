@@ -111,15 +111,18 @@ Checked with version 1.4.28 in Blender 3.0.1 and 4.5.14, on one third-party helm
 
 - Add bones to `MT_Armature` in Edit Mode, each with a parent. Then press 登记自定义物理骨 ("register custom physics bones"). It is the only way the add-on takes new bones.
 - Registering renames the new bones to `b_57`, `b_58` and so on. Weights already painted on them stay.
-- The button 导出 MOD ("export MOD") writes a `.arc` directly when the model came from 导入 ARC ("import ARC") and the file name ends in `.arc`. On that helm the vertex positions stayed within one step of the file's rounding. The old bones, UVs and hair strands were equal but for rounding. Bytes.
+- The button 导出模型 ("export model") writes a `.arc` directly when 导入模型 ("import model") opened one and the file name ends in `.arc`. On that helm the vertex positions stayed within one step of the file's rounding. The old bones, UVs and hair strands were equal but for rounding. Bytes.
 - It also warned that the model sits too low. The positions were unchanged, so the warning was wrong there. Bytes.
 - Blender 4.1 and later lose the model's normals on import: the add-on sets `use_auto_smooth` first, which Blender dropped. Blender 3.0.1 keeps them, and is the only version the add-on's author tested.
 - Some models, that helm among them, share no vertex between triangles. "Select Linked" then picks one triangle. Selecting by area in the UV editor works, as each material has its own place in the texture.
 - Every registered bone becomes a strand in the CTC. A bone alone in its chain also gets a tip bone, so it costs two places.
 - The new joints keep the old ones' numbers and order, and are added after them. They have no rest rotation.
 - Each armor part's model holds 255 bones at most, so the limit is per part, not per skin.
-- Many third-party skins carry one skeleton of 254 bones in every part. Of the 21 installed helms at 254, 18 need 243 or fewer: joints 0 to 19, weighted bones, the bones above those, and strand tips. The rest can go, but removing them with the add-on is untested.
+- Many third-party skins carry one skeleton of 254 bones in every part. Of the 21 installed helms at 254, 18 need 243 or fewer: joints 0 to 19, weighted bones, the bones above those, and strand tips. The rest can go.
+- To remove bones, delete them in Edit Mode, export, then import the new file before adding any. On three helms of 254 bones this left 29, 55 and 77. Positions, weights and the remaining strands stayed equal but for rounding, and five face bones then fit. Bytes.
+- Do not delete and add bones in one session. Registering still counts the deleted ones. After 重建物理模板 ("rebuild physics template") it registers, but the export writes old bone places and refuses with 骨骼索引 越界 ("bone index out of range").
 - 超限对半融并 ("merge when over the limit") joins strands to make room; untested here.
 - The export puts every bone numbered 20 and up in a strand. It rebuilds the CTC when one is missing, even with the skin's original `.arc` chosen as the container. So the add-on can't make a joint without a strand.
-- A face made of five added bones worked on that helm: one per eye, the mouth and the brows. Squashing an eye bone's height to 0.12 shuts the eye. Checked in the game's own update outside the game, not in a run.
+- A face made of five added bones worked on that helm: one per eye, the mouth and the brows. Squashing an eye bone's height to 0.12 shuts the eye. Emulated in the game's own update, and run on MHGU Recomp.
 - Third-party skins have no joints made for a face. In the installed non-Atelier skins that could be read, every weighted joint below the head is in a strand.
+- Blender 3.0's glTF exporter writes the pose showing at export as the nodes' resting place. An action pushed down to the NLA stays active, so one with only its posed key gives a file posed at rest. A resting key on frame 1 and the pose on frame 10 give the right file. Unnamed NLA tracks take their action's name.
