@@ -229,6 +229,17 @@ def collapsible_html(blob, compact):
     return '\n'.join(output)
 
 
+def gamebanana_guide_html(blob, profile):
+    """A guide for its own place on GameBanana, spaced like the README and without its disclosures."""
+    compact = profile.get('compact_html')
+    if profile.get('collapsible'):
+        html = collapsible_html(blob, compact)
+    else:
+        html = readme_html(blob).decode('utf-8').strip()
+        html = compact_html(html) if compact else html
+    return (html + '\n').replace('&#x27;', "'").encode('utf-8')
+
+
 def gamebanana_readme_html(blob, profile):
     """Platform description with policy-specific disclosures and current credits."""
     validate_gamebanana(profile)
@@ -251,11 +262,7 @@ def gamebanana_readme_html(blob, profile):
             output += ['<li>' + link(record) + ' by ' + escape(record['author']) + '</li>'
                        for record in asset[group]]
             output.append('</ul>')
-    if profile.get('collapsible'):
-        output.append(collapsible_html(blob, compact))
-    else:
-        guide = readme_html(blob).decode('utf-8').strip()
-        output.append(compact_html(guide) if compact else guide)
+    output.append(gamebanana_guide_html(blob, profile).decode('utf-8').rstrip('\n'))
     if profile['credits']:
         output += ['<h2>Credits</h2>', '<ul>']
         output += ['<li>' + link(credit) + ' by ' + escape(credit['author']) + '</li>'

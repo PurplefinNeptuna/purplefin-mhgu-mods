@@ -17,7 +17,7 @@ import zipfile
 
 import mod_manifest as mod_manifest_rules
 from purple_lib_clients import purple_lib_clients
-from release_html import gamebanana_readme_html, notices_html, readme_html, validate_gamebanana
+from release_html import gamebanana_guide_html, gamebanana_readme_html, notices_html, readme_html, validate_gamebanana
 
 ROOT = Path(__file__).resolve().parents[1]
 STATES = {'DEVELOPMENT', 'LOCAL_ONLY', 'RETIRED', 'READY_TO_DISTRIBUTE', 'PUBLISHED'}
@@ -30,6 +30,11 @@ GAMEBANANA_POLICY = 'https://gamebanana.com/wikis/2175'
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def archived_support(spec):
+    """Files beside the runtime folder in the mod's ZIP: the README, and the support files in `archived`."""
+    return (*ARCHIVED_SUPPORT, *spec.get('archived', []))
 
 
 def digest(blob):
@@ -135,6 +140,9 @@ def spec_for(mod, root=ROOT):
                 and not name.endswith('.zip'), f'Invalid support filename: {name}')
         relative(name)
         read(root, source)
+    # archived: support guides that also ship in the mod's ZIP, each with a GameBanana HTML version.
+    for name in spec.get('archived', []):
+        require(name in spec.get('support', {}) and name.endswith('.md'), f'Archived guide is not support: {name}')
     # archives: extra ZIPs beside the mod's archive ({"kit.zip": {"path/in/zip": "source"}}), from tracked
     # files or, like payloads, from build/ (the release check pins those), such as Purple-lib's API kit.
     for name, entries in spec.get('archives', {}).items():
@@ -207,8 +215,10 @@ def expected_files(spec, root=ROOT):
                'NOTICES.txt': b'\n\n'.join(blob.strip() for _, blob in notices) + b'\n',
                'NOTICES.html': notices_html(notices)}
     folders = spec.get('folders', [])
-    zipped = make_zip(payloads, spec['package_name'], {p: support[p] for p in ARCHIVED_SUPPORT}, folders)
     support.update({name: read(root, source) for name, source in spec.get('support', {}).items()})
+    support.update({f'GAMEBANANA_{Path(name).stem}.html': gamebanana_guide_html(support[name], spec['gamebanana'])
+                    for name in spec.get('archived', [])})
+    zipped = make_zip(payloads, spec['package_name'], {p: support[p] for p in archived_support(spec)}, folders)
     support.update({name: zip_bytes({inner: read(root, source) for inner, source in entries.items()}, folders)
                     for name, entries in spec.get('archives', {}).items()})
     evidence = {p: digest(read(root, p)) for p in
@@ -260,7 +270,7 @@ def verify_release(spec, root=ROOT):
     with zipfile.ZipFile(io.BytesIO(actual[spec['archive']])) as archive:
         require(archive.testzip() is None, 'ZIP CRC failed')
         members = {p: b for p, b in expected.items() if p.startswith(spec['package_name'] + '/')}
-        members.update({name: expected[name] for name in ARCHIVED_SUPPORT})
+        members.update({name: expected[name] for name in archived_support(spec)})
         folders = [f + '/' for f in sorted(spec.get('folders', []))]
         require(archive.namelist() == folders + sorted(members), 'ZIP inventory mismatch')
         for entry in archive.infolist():
@@ -301,10 +311,11 @@ def verify_candidate(spec, root=ROOT):
     require(runtime == payloads and payloads, 'Candidate runtime inventory differs')
     with zipfile.ZipFile(io.BytesIO(files[spec['archive']])) as archive:
         names = archive.namelist()
-        expected = {'README.md', *(spec['package_name'] + '/' + name for name in payloads)}
+        guides = archived_support(spec)
+        expected = {*guides, *(spec['package_name'] + '/' + name for name in payloads)}
         require(len(names) == len(set(names)) and set(names) == expected and archive.testzip() is None,
                 'Candidate ZIP inventory/content failed')
-        require(archive.read('README.md') == files['README.md'], 'Candidate archived guide differs')
+        require(all(archive.read(name) == files[name] for name in guides), 'Candidate archived guide differs')
         for name, expected in payloads.items():
             relative(name)
             require(digest(archive.read(spec['package_name'] + '/' + name)) == expected, 'Candidate ZIP payload differs')
@@ -348,13 +359,15 @@ def package(mod, root=ROOT, refresh_support=False):
         # A refresh may add the spec's empty folders to a ZIP made before them.
         require(actual.get(spec['archive']) in [
                     make_zip(payloads, spec['package_name'], support, folders)
-                    for support in ({p: actual[p] for p in ARCHIVED_SUPPORT if p in actual}, {})
+                    for support in (*({p: actual[p] for p in names if p in actual}
+                                      for names in (archived_support(spec), ARCHIVED_SUPPORT)), {})
                     for folders in ((), spec.get('folders', []))],
                 'Existing ZIP differs from its runtime/documentation; preserve/migrate it explicitly')
         require(refresh_support, 'Support files changed; use --refresh-support to back up and refresh them')
         require(actual.keys() <= files.keys() and files.keys() - actual.keys() <=
                 {'README.html', 'GAMEBANANA_README.html', 'NOTICES.html', *spec.get('support', {}),
-                 *spec.get('archives', {})},
+                 *spec.get('archives', {}),
+                 *(f'GAMEBANANA_{Path(name).stem}.html' for name in spec.get('archived', []))},
                 'Missing/unexpected files in release; preserve/migrate them explicitly')
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
         backup = local(root, f'backups/{mod}/distribution-support/{stamp}/{spec["version"]}')

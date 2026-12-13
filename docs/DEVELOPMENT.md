@@ -166,8 +166,9 @@ the packager refuses DEVELOPMENT mods. Status stays DEVELOPMENT.
 
 A release lives at `build/NAME/releases/VERSION/`, with versioned ZIP, named
 runtime folder, README.md, README.html, GAMEBANANA_README.html, NOTICES.txt,
-NOTICES.html, release manifest and SHA256SUMS. The ZIP contains only README.md
-beside the named runtime folder. The README is identical inside/outside the ZIP;
+NOTICES.html, release manifest and SHA256SUMS. The ZIP contains README.md
+beside the named runtime folder, and the guides the spec lists in `archived`. Each of those is also
+in `support`, and its release gets a `GAMEBANANA_GUIDE.html` version to paste. The README is identical inside/outside the ZIP;
 runtime folders contain no guides/notices/release manifests. Every new candidate or
 release ships `manifest.json` beside `romfs/` for mod managers, with exactly these keys in order:
 
