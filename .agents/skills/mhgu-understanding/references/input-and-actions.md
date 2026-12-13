@@ -48,8 +48,9 @@ Hunter +0x2506 is the action's category (u16) and +0x250a its number (u16). The 
 | 64 | 0x32c `0x2b99d4` | Damage reactions, about 110 actions |
 | 128 | 0x334 `0x2c64fc` | Pinned or held by a monster (inference: it looks for a monster nearby) |
 | 256 | 0x330 `0x2c312c` | Fainted |
-| 512 | 0x338 `0x2c249c` | The cat cart (numbers 0 and 1); 2 to 10 not named |
-| 2, 4, 32, 2048, 4096, 16384 | 0x31c, 0x33c, 0x328, 0x344, 0x340, 0x348 | Not named |
+| 512 | 0x338 `0x2c249c` | The cat cart (0 and 1), then [quest results](motions.md#quest-results-and-category-512) |
+| 2048 | 0x344 `0x2934d8` in towns, `0x2b8c98` in quests | [Gestures](motions.md#gestures) |
+| 2, 4, 32, 4096, 16384 | 0x31c, 0x33c, 0x328, 0x340, 0x348 | Not named |
 
 Standing still, all in category 1:
 
@@ -60,7 +61,7 @@ Standing still, all in category 1:
 
 The lobby's hunters are 0x2740 bytes long, so +0x2749 and later fields aren't theirs.
 
-The motion a hunter plays is the u16 at +0x4b4: the list in bits 8 to 11, the slot in the low byte (`0x53a058`, vtable slot 0xc0 `0x27c6d4`). Motion requests and compares use list × 1000 + slot, so 5001 is slot 1 of list 5. List 0 is `lco_0` in towns and `co_0` in quests (inference: the only lists with these slots).
+The motion a hunter plays is the u16 at +0x4b4: the list in bits 8 to 11, the slot in the low byte (`0x53a058`, vtable slot 0xc0 `0x27c6d4`). Motion requests and compares use list × 1000 + slot, so 5001 is slot 1 of list 5. List 0 is `lco_0` in towns and `co_0` in quests (inference: the only lists with these slots). [Motions](motions.md) lists what the other motions show and what plays them.
 
 Standing with the weapon sheathed goes through these motions of list 0, the same in towns (`0x2954a8`) and quests (`0x2de988`):
 
@@ -106,7 +107,7 @@ After the stamina runs out the hunter gasps for air, in common action 26 (`0x2d3
 2. Motion 5, looped on the timer at +0x2528: 300 for action 26, and a value per weapon type for 377, mostly 276 to 316.
 3. Motion 6, 39 frames. When it ends, stamina is set to its cap.
 
-Both add 2 stamina a frame throughout, so the gauge passes 25 points long before the gasp ends. Motions 21 and 5 also play in other actions: drowsy (64:27, 28) and some idles. So the action names the gasp, not the motion.
+Both add 2 stamina a frame throughout, so the gauge passes 25 points long before the gasp ends. Motions 21 and 5 also play elsewhere, such as the hot idle ([Motions](motions.md#out-of-breath)). So the action says why a hunter pants, not the motion.
 
 ## Target camera tap
 

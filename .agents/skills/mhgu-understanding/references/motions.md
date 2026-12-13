@@ -1,0 +1,100 @@
+# Hunter motions and what plays them
+
+Offsets are for Switch 1.4.0. The action fields and how a motion is read are in [Input and actions](input-and-actions.md#action-state).
+
+A motion is numbered list × 1000 + slot. Lists 0, 1 and 2 are the hunter's own: `co_0` to `co_2` in quests, `lco_0` to `lco_2` in towns. A town list holds fewer slots, and those this page names move the same in both (poses compared). Weapons use other list numbers. Unless marked, what starts a motion is from decompiles, and what it shows is from its drawn poses.
+
+One motion can serve many actions. To know what a hunter looks like, read the motion. To know why, read the action.
+
+## Idles with the weapon sheathed
+
+The quest idle `0x2de988` picks a state from the area and the hunter.
+
+| Motion | Idle | Source |
+| --- | --- | --- |
+| 1, then 63 to 67 | Plain, then the relaxed stance | [Action state](input-and-actions.md#action-state) |
+| 21, then 5 | Hot area: bent over, panting. The same motions as the gasp after the stamina runs out | Vtable slot 0x1a8, states 1 and 2, `0x2a6b4c` |
+| 2031 | Cold area: hugging the arms and shivering | Vtable slot 0x1ac, states 3 and 4, `0x2a6c68` |
+| 2003 | Hungry: stamina cap at 150 or lower | [Stamina](input-and-actions.md#stamina) |
+
+## Out of breath
+
+| Motion | Shows | Played by |
+| --- | --- | --- |
+| 21 | Bends over | Hot idle, gasp 1:377, abandoned quest 512:5, drowsy 64:27 and 28 |
+| 5 | Pants, hands on the knees, looping | The same, and gasp 1:26 |
+| 6 | Straightens up | The gasps |
+
+## Items
+
+`0x2fafc4` applies a used item. Its helper `0x2fd3dc` plays the flex and `0x2fd48c` the stomach ache.
+
+| Motion | Shows | Items, by ID |
+| --- | --- | --- |
+| 2007, or 2174 on a monster | The flex | 9 (Potion) to 33, 38, 39, 54, 256, 272, 273, 282, 283, 297, 303 to 305, 359 to 361, 363, 385 |
+| 2008, or 2175 on a monster | Stomach ache | 295, 371, 372. 273, 297, 360 and 385 play this or the flex |
+| 2002 | The end of a meal | 45 (Raw Meat), 49 (Rare Steak), 50 (Well-done Steak), 52, 53. 51 (Burnt Meat) plays this or 2008 |
+
+The flex also plays in damage actions 64:41, 55, 104 and 123 (`0x2bf600`, `0x2c0344`), so not all of category 64 is a hit. In town it is action 1:1015 (`0x296980`), after a drink.
+
+## Fishing
+
+`0x2d828c` waits for a bite (1:92) and `0x2d8588` runs 1:93, 94 and 165.
+
+| Motion | Shows |
+| --- | --- |
+| 2040 | Hooks the fish |
+| 2041 | The catch. The item is given through `0x2e04d4` |
+| 2042 | Reels in nothing (1:95, 96) |
+| 2043 | The line snaps and the hunter falls (1:94, where the bait is lost, and 1:255) |
+| 2044 | Not named (1:253, 254) |
+
+## BBQ spit
+
+Hunter +0x32d8 holds the state of the meat.
+
+| Action | Motion | Shows |
+| --- | --- | --- |
+| 1:70 | 2033 | Turns the spit |
+| 1:71 | 2036 | Not named |
+| 1:72 | 2034 | A Well-done Steak, held up |
+| 1:73 | 2035 | Rare, burnt or raw: the head hangs |
+
+## Beds
+
+| Action | Motion | Shows |
+| --- | --- | --- |
+| 1:100, town 1:1006 | 2026 | Stretches and lies down |
+| 1:101, town 1:1088 | 2027, 2028 | Asleep |
+| 1:102 | 2029 | Wakes |
+
+## Quest results and category 512
+
+`0x2c249c` picks the handler. The cat cart, numbers 0 and 1, is in [Action state](input-and-actions.md#action-state).
+
+| Number | Motion | When |
+| --- | --- | --- |
+| 2, 3, 9, 10 (`0x2c28c0`) | 2007 or 2174, the flex | Quest finished (inference) |
+| 4 (`0x2c2af4`) | 2203, down on all fours | Quest failed (inference) |
+| 5 (`0x2c2bb8`) | 21, then 5 | Quest abandoned (the tester) |
+| 6 (`0x2c2dcc`) | 1010 | Not named |
+| 8 (`0x2c2f08`) | Unread | Not named |
+
+## Gestures
+
+Category 2048 plays the gestures of the start menu. The town handler is vtable slot 0x344 `0x2934d8`; in quests it is `0x2b8c98` with `0x2b8ebc`. The table at `0x16285ee` gives each of the 16 menu rows its number (u16, index 0 unused). The table at `0x16285b2` gives the motion. The names are from `StartMenuMsg_eng.gmd`.
+
+| Gesture | Number | Motion | Gesture | Number | Motion |
+| --- | --- | --- | --- | --- | --- |
+| Wave | 1000 | 2200 | Shrug | 1008 | 2209 |
+| Fist Pump | 1001 | 2202 | Point | 1009 | 2211 |
+| Clap | 1002 | 2206 | Greet | 1010 | 2212 |
+| Nod | 1003 | 2210 | Kick Back | 1011 | 2213, ends in 2214 |
+| Bow | 1004 | 2201 | Flaunt | 1014 | 2216 |
+| Lament | 1005 | 2203, ends in 2204 | Prance | 1015 | 2217 |
+| Rant | 1006 | 2205 | Dance | 1019 | 2208 |
+| Shadowbox | 1007 | 2207 | Oh Yeah | 1020 | 2219 |
+
+- Numbers 1012 and 1013 play the ends of Lament and Kick Back.
+- 2212 also plays in action 1:20.
+- Town actions 1:1003 and 1:1028 to 1037 play motions 3114 to 3124. What they are is unread; a seat is likely (inference).

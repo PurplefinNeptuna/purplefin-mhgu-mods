@@ -114,6 +114,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 | Question | Read |
 | --- | --- |
 | Input views, button glyphs, local player and weapon, target camera and which monsters it takes, reload | [Input and actions](references/input-and-actions.md) |
+| What a hunter's motion shows and what plays it: idles, items, fishing, spit, bed, quest results, gestures | [Motions](references/motions.md) |
 | How monster HP falls, every damage route, shells and siege weapons | [Damage](references/damage.md) |
 | Camera objects, matrices, projection, applied display size | [Cameras](references/cameras.md) |
 | NVN function table, shader package, unlit shader, color grading, gradient overlays, bloom | [Rendering](references/rendering.md) |
