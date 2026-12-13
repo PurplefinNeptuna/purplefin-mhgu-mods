@@ -59,6 +59,16 @@ Standing still, all in category 1:
 
 The lobby's hunters are 0x2740 bytes long, so +0x2749 and later fields aren't theirs.
 
+The motion a hunter plays is the u16 at +0x4b4: the list in bits 8 to 11, the slot in the low byte (`0x53a058`, vtable slot 0xc0 `0x27c6d4`). Motion requests and compares use list × 1000 + slot, so 5001 is slot 1 of list 5. List 0 is `lco_0` in towns and `co_0` in quests (inference: the only lists with these slots).
+
+Standing with the weapon sheathed goes through these motions of list 0, the same in towns (`0x2954a8`) and quests (`0x2de988`):
+
+| Motion | Is | Goes on to |
+| --- | --- | --- |
+| 1 | The plain idle, 199 frames | 63 (104 frames) or 66 (149) from its frame 24 on (`0x280e4c`). Byte +0x4d8 of `*(hunter + 0x13c4)` picks 63 when it isn't 0 |
+| 63, 66 | The way into the relaxed stance, played once | 65 from 63, 67 from 66 |
+| 65, 67 | The relaxed stance, feet apart, looping | Nothing. It lasts until another action, or a quest's hungry idle |
+
 Named actions of category 64 (decompiles; each name comes from the skill the code checks):
 
 | Number | State | Source |
