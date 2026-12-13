@@ -35,6 +35,33 @@ The quest classes `uPlayerQuest00..15` follow the same numbers (no 05), so `uPla
 
 The combat gate reproduces `0x3a5ed0(selector5, thirdArg1)` using byte at `*main[0x188ad90]+0x50`. States 4, 5, 6, 7, 9 block combat; 8 does not. Imported mState+0x4c is another field. Treat entry/exit transitions as state changes, including hold quarantine until release.
 
+## Action state
+
+Hunter +0x2506 is the action's category (u16) and +0x250a its number (u16). The previous pair is at +0x2508 and +0x250c. The code at `0x1ff094` and `0x2008ac` copies them into `mActStatus` and `mActNo` of `netPlAction` and `netPlActionLobby`, so other hunters carry them too (bytes). `0x2831e0(hunter, category, number, flags)` requests an action.
+
+`0x282da8` runs the action through a vtable slot chosen by category, for `uPlayerQuest00`:
+
+| Category | Slot, handler | Holds |
+| --- | --- | --- |
+| 1 | 0x318 `0x2cbfcc` | Common actions |
+| 16 | 0x320 `0x2b8178` | Weapon actions |
+| 64 | 0x32c `0x2b99d4` | Damage reactions, about 110 actions |
+| 128 | 0x334 `0x2c64fc` | Pinned or held by a monster (inference: it looks for a monster nearby) |
+| 256 | 0x330 `0x2c312c` | Fainted |
+| 2, 4, 32, 512, 2048, 4096, 16384 | 0x31c, 0x33c, 0x328, 0x338, 0x344, 0x340, 0x348 | Not named |
+
+Named actions of category 64 (decompiles; each name comes from the skill the code checks):
+
+| Number | State | Source |
+| --- | --- | --- |
+| 26 | Stunned | `0x2bcfd0` doubles its count with the Double Stun skill |
+| 27, 28 | Drowsy | Sleep buildup at +0x28a4 starts 27; both end in 29 when the timer at +0x28a8 runs out |
+| 29 | Asleep | `0x2bd294` and `0x2bd488` (27 and 28) request it. The Prowler class also requests a 29 of its own |
+| 30, 31, 32, 113, 114 | Paralyzed | `0x2bd938` doubles its time at +0x28b4 with the Double Paralysis skill |
+
+- **Fainting.** When a knockdown ends with health below 1, the game calls vtable slot 0x518, `0x2c22f0`. It zeroes the health (+0x13d6 current, +0x13da red), clears the conditions and requests category 256.
+- **Conditions.** `mPlCondition` is the u64 at +0x2840 and `mDmCondition` the u32 at +0x2850. The second holds the five blights, two bits each from bit 0. Stun, sleep and paralysis aren't in it.
+
 ## Target camera tap
 
 The local hunter is also reachable as `sFestaUnit` (cell `0x2126f48`) +0x58. Tap logic `0x27e970(hunter)`, 568 bytes, has one caller, `0x2a7b74` in the hunter update `0x2a79cc` (nothing branches to `0x27e974`; `0x2a7b78` reloads r0, so its result is unused).
