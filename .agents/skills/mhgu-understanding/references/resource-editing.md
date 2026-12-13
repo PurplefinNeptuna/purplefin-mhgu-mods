@@ -104,3 +104,14 @@ An encoded tone/header check establishes encoding, not music-loop/STQR correctne
 `START_TOOLS.sh` and `scripts/tool.sh` own launcher commands. Pax browses ARC/textures, ImHex edits bytes, Revil converts supported formats, GIMP edits imagery, Blender inspects models, and Audacity edits audio. 010Editor `.bt` files are format references for ImHex, not executable ImHex templates.
 
 Private runtimes avoid changing host packages: Kuriimu2's matching .NET 3.1.32 starts its GUI, while a .NET 9 substitution crashed it; ImHex requires its private 0700 runtime path; Pax uses private LLVM 19 libraries. In another environment re-establish prerequisites rather than copying absolute paths.
+
+## Adding bones with MT Framework Tools
+
+Checked with version 1.4.28 in Blender 4.5.14, on one third-party helm of 56 bones. The add-on's labels are Chinese only.
+
+- Add bones to `MT_Armature` in Edit Mode, each with a parent. Then press 登记自定义物理骨 ("register custom physics bones"). It is the only way the add-on takes new bones.
+- Every registered bone becomes a strand in the CTC. A bone alone in its chain also gets a tip bone, so it costs two places.
+- The new joints keep the old ones' numbers and order, and are added after them. They have no rest rotation.
+- A model holds 255 bones at most. Many third-party skins have 254, so nothing can be added to them. 超限对半融并 ("merge when over the limit") joins strands to make room; untested here.
+- The export puts every bone numbered 20 and up in a strand. It rebuilds the CTC when one is missing, even with the skin's original `.arc` chosen as the container. So the add-on can't make a joint without a strand.
+- Third-party skins have no joints made for a face. In the installed non-Atelier skins that could be read, every weighted joint below the head is in a strand.
