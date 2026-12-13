@@ -90,7 +90,13 @@ Current stamina is the f32 at hunter +0x13e0 and its cap the f32 at +0x13e4. 900
 - **Empty.** At 0 a dash moves to action 293 (from 308) or 294 (from 350), unless the hunter has Endurance Runner. Those play the run, motion 52. They end when the button is released, or return to the dash.
 - **Online.** `netPlAction` carries the cap (`mMaxDashVital`), not the current stamina.
 
-The code that starts the out of breath idle is not found.
+After the stamina runs out the hunter gasps for air, in common action 26 (`0x2d34a8`) or 377 (`0x2de31c`). What picks one over the other is unread (bytes for the rest):
+
+1. Motion 21, 121 frames. Only 377 plays it.
+2. Motion 5, looped on the timer at +0x2528: 300 for action 26, and a value per weapon type for 377, mostly 276 to 316.
+3. Motion 6, 39 frames. When it ends, stamina is set to its cap.
+
+Both add 2 stamina a frame throughout, so the gauge passes 25 points long before the gasp ends. Motions 21 and 5 also play in other actions: drowsy (64:27, 28) and some idles. So the action names the gasp, not the motion.
 
 ## Target camera tap
 
