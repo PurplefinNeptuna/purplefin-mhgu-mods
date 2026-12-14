@@ -29,6 +29,10 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
     - Groups of 12 bytes from 0x14: a u32 holding the u16 group id and the wave count in bits 17..26, then a u32 first wave.
     - Then each wave as a null-terminated path and 80 bytes of parameters. In memory they are 84-byte records: +0 the wave resource, +4 the parameters.
   - A wave answers a key when parameter bytes 0x4c <= key <= 0x4d (memory +0x50, +0x51; the picker `0x876ab0` compares them), within the request's group. When several waves of the group answer, the picker chooses by weight, parameter byte 8 (memory +0xc): request 38 of `snd_com_qst` plays `pl_haraheri` 3 times in 7 and the silent `blank` otherwise.
+  - **Random clips for one request** (the picker's code run in Unicorn, and all 273 weighted groups of 125 stock banks).
+    - Parameter byte 8 is the wave's weight. The u16 pair at 0x3e is its share of the roll, counted over the whole group in file order: first 0..w-1, the next from w.
+    - The low 24 bits of the group's third word hold the sum of the weights. A wave of weight 0 always plays for its key, so every variant needs a weight.
+    - With bit 27 of the group's first word set, the wave played last is left out of the next roll. Hunter voice banks set it.
   - Key 255 marks a placeholder record (request 0 of every table); a request whose group or key has no wave (`snd_com_qst` 400, 900, 950..953) plays nothing.
 - `snd_sys_com` requests: the table below.
 - `snd_sys_lb` (`loc/arc/village/common.arc` and `title.arc`; kind 1) requests run from 101 `lb_sys_arm_change` to 300 `sys_quest_papu_rabbit_lb`; `srqr_map.py` lists them. The lobby jingle bank `<lang>\sound\se\jingle\lobby\snd_jingle_lb` (`village/common_<lang>.arc`; ids 1..6, 21, 22) has two groups and no waves in its SBKR (52 bytes) in every language, so those requests play nothing; no other archive holds `jingle\lobby` waves.
