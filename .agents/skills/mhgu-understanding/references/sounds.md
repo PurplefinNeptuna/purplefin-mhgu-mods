@@ -146,4 +146,6 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 - An event plays when the motion's frame passes it (`0x4d5e90`). A motion started past an event's frame skips it, so a faint from the ground has no voice ([Action state](input-and-actions.md#action-state)).
 - Requests 14 to 19 have no wave. An event names 18 for a silent turn.
 - Requests 100 to 232 repeat clips 03 to 13 and 00 to 02 in three variants each. Only 180 is played, by motion 5183 of `pl_wp04` and `pl_wp06`.
-- A wave's volume is bank parameter byte 9. 17 of the 48 voices share one table, `f04` among them.
+- A wave's volume is bank parameter byte 9, a gain of byte / 127 (`0xbe59e4`), so 254 doubles it. Stock banks go past 127. 17 of the 48 voices share one table, `f04` among them.
+- Hunter voices are mixed low. The figure is the loudest 50 ms of the wave, plus the bank's gain, plus the request's f32 at +0x24 read as dB (inference). The median is -16 dB for attack shouts, -20 for the other voice clips, -17 for weapon sounds and -12 for monsters.
+- The Options have a music and an SFX volume, and none for voices (`StartMenuMsg_eng`).
