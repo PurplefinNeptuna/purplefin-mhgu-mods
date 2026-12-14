@@ -22,7 +22,7 @@ others are still private, so their folders stay empty in a clone.
 | Shared Urgent Quests | Lets you clear a Hub urgent quest by joining someone else's session. |
 | Skin Loader | Puts installed skins on the armor your hunter wears and the weapon you carry. Only the look changes. |
 | Village Quests in Hub | Lets you post Village quests from the Hub or the Hunters' Pub, so other hunters can join. |
-| WishFinder | Keeps a wishlist from the smithy, adds up the materials, and pins the quests that give what you're short of. |
+| [WishFinder](https://github.com/PurplefinNeptuna/mhgu-wishfinder) | Keeps a wishlist from the smithy, adds up the materials, and pins the quests that give what you're short of. |
 | WishFinder bridge for My Weapon Tree | Copies My Weapon Tree's wish list into WishFinder. |
 | [World Sharpness Gauge](https://github.com/PurplefinNeptuna/mhgu-world-sharpness-gauge) | Turns the sharpness bar into a gauge like the one in Monster Hunter: World. |
 

@@ -50,7 +50,6 @@
 [submodule "mods/wishfinder"]
 	path = mods/wishfinder
 	url = https://github.com/PurplefinNeptuna/mhgu-wishfinder.git
-	update = none
 [submodule "mods/wishfinder-mwt-bridge"]
 	path = mods/wishfinder-mwt-bridge
 	url = https://github.com/PurplefinNeptuna/mhgu-wishfinder-mwt-bridge.git
