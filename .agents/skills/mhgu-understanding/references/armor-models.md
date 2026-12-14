@@ -147,5 +147,5 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 ## Which hunter is which
 
 - Hunter `+0x13c8` is the creator's type: 0 the quest hunter, 1 the village hunter, 2 and 3 the shared preview (`0x2761e0`, `0x2762a0`; the save screen and the smithy use type 2), 4 and 5 others (screens not traced). Vtable `+0x164` is female. Bytes, run for types 0, 1, 2.
-- The creator `0x275a68` sets `+0x13cc` bit 0 only on the local unit, before its armor loads; bit 3 marks a Prowler. It writes the member index at `+0x1051` and stores the unit at `sPlayer + 0x1c + member * 4`. So a type 0 or 1 hunter without bits 0 and 3 is another player's. Bytes.
+- The creator `0x275a68` sets `+0x13cc` bit 0 only on the local unit, before its armor loads; bit 3 marks a Prowler ([Palico gear](palico-models.md)). It writes the member index at `+0x1051` and stores the unit at `sPlayer + 0x1c + member * 4`. So a type 0 or 1 hunter without bits 0 and 3 is another player's. Bytes.
 - A type 2 or 3 preview is the save screen while no local live hunter exists, and the smithy's otherwise. Bytes, run.

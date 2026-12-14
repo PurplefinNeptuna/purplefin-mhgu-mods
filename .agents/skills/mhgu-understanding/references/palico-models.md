@@ -1,0 +1,49 @@
+# Palico and Prowler gear: files, units and loading
+
+How the game puts gear on a Palico or a Prowler. Offsets are main-relative, 1.4.0. "Bytes" was read from the executable or real files, "inference" is unchecked. The shared machinery is in [Hunter armor](armor-models.md).
+
+## Archives
+
+- Gear is `nativeNX/arc/otomo/mod/NNN/{b,h,w}.arc`: 189 bodies, 187 heads and 175 weapons. Number 000 is the bare body and head, with no weapon. Bytes.
+- Looks are `otomo/mod/skin` (7 files, the fur texture), `ear` (5), `eye` (6) and `tail` (5). Bytes.
+- Entries are `otomo\mod\otNNN\o_bodyNNN`, `o_helmNNN` and `o_weNNN`: model and material share the name. Shared textures sit in `otomo\mod\common\`. Types match hunter armor. Bytes.
+- Body and head both carry an `rPlayerPartsDisp` file (`0x66c89ed2`). On hunters only the helm does. Bytes.
+- There is one set of files for all Palicoes, with no gender. Bytes.
+
+## Paths
+
+`0x15339c` kind 47 picks a format by its part argument (r6, table at `0x153bb4`). r8 is the number. Bytes.
+
+| Part | Path | Part | Path |
+| --- | --- | --- | --- |
+| 3 | `otomo\vo\%02d` | 8 | `otomo\mod\eye\%03d` |
+| 4 | `otomo\mod\skin\%03d` | 9 | `otomo\mod\tail\%03d` |
+| 5 | `otomo\mod\%03d\w` | 10 | `otomo\mod\ear\%03d` |
+| 6 | `otomo\wp_se\%03d` | 11 | `otomo\mod\%03d\h` |
+| 7 | `otomo\mod\%03d\b` | | |
+
+- Parts 3 to 11 share the two words at `0x1543d8` (`add r0, sp, #12; mov r2, r8`) with about 15 other kinds. Nothing branches to `0x1543dc`. Bytes.
+
+## Part slots
+
+- A Palico unit has the hunter's part array (`+0x2384`), archive array (`+0x2644`, gear slot + 16) and state machine (`0x288954`). Bytes.
+- Slots: 0 body, 1 eyes, 2 tail, 3 ears, 4 head, 7 weapon. Bytes.
+- `0x2899fc` changes a part. For a Palico or Prowler it calls `0x2837fc(unit, slot, number)` in place of `0x2875c0`. That requests kind 47 with part slot + 7, or part 5 for the weapon. Bytes.
+- `0x28a30c` also calls `0x2837fc` for the head, to match a full-body suit. Bytes.
+- Attach `0x288d10` is shared. File IDs come from `0x283388` (model), `0x2833b4` (strands) and `0x283480` (display). The weapon's model ID is `0x71c1` + number. Bytes.
+- Only slots 0, 2 and 4 take strands (`0x283570`), and no slot takes a collision file (`0x283588`). Bytes.
+- The head's display file goes to unit `+0x23a8` and the body's to `+0x23ac`. `0x283590` reads both to show or hide the eyes, tail and ears. Bytes.
+
+## Which unit is which
+
+- Byte `+0x13cc` bit 3 marks both Palicoes and Prowlers (`0x27b918`). Bit 1 comes with it on a Palico, bit 2 on a Prowler. Bytes: `0x259af8` (`orr #10`) and `0x275be0` (`orr #12`).
+- The Palico creator is `0x259894(sOtomo, member, data, type)`. Type 0 makes the quest class and type 1 the village one. Both get the bits. Bytes.
+- The player creator `0x275a68` sets them when the weapon type `+0x4d4` is 15, for quest, village and preview units alike. Bytes.
+- `sOtomo` is at `*(main+0x1885468)`, with four unit pointers from `+0x1c`. Bytes.
+- The unit's data is `*(unit + 0x13c4)`. Its word `+0x300` has bit 0 for the first Palico and bit 1 for the second (`0x26fe44`). Bytes.
+- Offline, the first Palico is unit 0 and the second unit 1, and `+0x1051` holds that index. Online (byte `+0x63e` of `*(main+0x18843f0)`) the index is the member, and only first Palicoes are created. Bytes.
+
+## Color
+
+- `0x283bb8(unit, slot)` colors materials by their kind (bits 22 to 29 of material `+0x18`) through `0x53ae0c`. The colors are at data `+0x4e0` to `+0x4f4`. Bytes.
+- `0x283b74` puts the fur texture (`+0x23e8`) on the first material of kind 2 in slots 0, 2, 3 and 4. Bytes.

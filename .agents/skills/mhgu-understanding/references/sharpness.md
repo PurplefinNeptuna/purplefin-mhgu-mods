@@ -25,7 +25,7 @@ A tier is a per-weapon band of points, not a percentage. In runs, 250 points cro
 `uPlayerBase::calculateSharpnessType` (main+`0x29cdfc`, `(player, s32 points) -> tier`, 196 bytes) is the game's own points-to-tier rule. A caller needs no weapon id, level row or table to use it:
 
 - Gate main+`0x27c7ec` with argument 1 answers nonzero for the sharpness states.
-- The fixed-tier flag main+`0x27b918` picks vtable `+0x144`. It is bit 3 of the byte at `player + 0x13cc`, set only on the lobby classes `uOtomoLobby` and `uPlayerPreview`, so a quest player does not carry it.
+- The fixed-tier flag main+`0x27b918` picks vtable `+0x144`. It is bit 3 of the byte at `player + 0x13cc`, set on Palicoes and Prowlers of every class, so a hunter does not carry it ([Which unit is which](palico-models.md#which-unit-is-which)).
 - Otherwise the equip record's `+0x4` field `(& 0x3ff) >> 5` goes through vtable `+0x84`. That counts the thresholds as the RomFS section below describes.
 
 All 11 melee level classes share slots 0x7c/0x80/0x84 (23 vtable words equal the rule main+`0xf4794`). All melee base classes share slot 0xd8 `0x127070`, the equip record. Its `(cell, index) -> cell + index * 44 + 20` address helper is main+`0xdf814`.
@@ -47,7 +47,7 @@ More code, read from the bytes:
 | `0x2ac990` | `ChallengeSheath`: a random gain on a condition, current points only |
 | `0x27bcd0` | Another gate in the chain, unexercised |
 | `0x27c7ec` detail | Case 1 loads `*(player+0x13c4)` and reads byte +0x4d4, answering 1 for the values `(v-4) & 7` that bit mask 0x47 selects (`0x27c844..0x27c86c`) |
-| `0x27b918` setters | Only `0x259aec` (`uOtomoLobby`) and `0x275bd4` (`uPlayerPreview`, when param byte +0x4d4 is 15) set it; both are 10064-byte lobby classes (`movw #0x13cc` and `add #0x1300` scans of `.text`; constructor vtable words at `0x2651c0` and `0x298b7c` against the DTI). Writes through a computed pointer are not excluded |
+| `0x27b918` setters | Only `0x259aec` (Palicoes) and `0x275bd4` (players whose param byte +0x4d4 is 15) set it (`movw #0x13cc` and `add #0x1300` scans of `.text`). Quest and lobby units both reach them: `0x259a78` and `0x275b70`. Writes through a computed pointer are not excluded |
 | `0x29b7d4` detail | Player init writes `mMaxSharpness` (+0x2778 = 10104) and `mSharpness` (+0x2774 = 10100), then `calculateSharpnessType` into +0x13f0 (5104); bytes at `0x29b870..0x29b8bc` |
 | `0xe1eec` | Also reached from the player update path `0x27b9c8`; rerunning it does not move `mMaxSharpness`, so take the maximum from `mMaxSharpness` only |
 

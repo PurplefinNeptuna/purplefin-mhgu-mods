@@ -56,7 +56,7 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - `0x2893a8` stores the group at part `+0x13a4` and attaches motion lists 0 and 1 by `0x286c2c` (groups 0 and the weapon's), and 2 and 3 by `0x286e28`, with `0x3072b8`. Bytes.
 - `0x2892e8` then stores the display type at part `+0x13a8` and the carry type at `+0x13ac`, and sets one more per-type file by `0x287024(hunter, type)` and `0x3072f8`. All of these use the real model at part `+0x137c`. Bytes.
 - Install (`0x289670`, at `0x289758`) hands the weapon unit the piece, group, display type, carry type, the MOD resource (`+0x1384`, which the setter `0x3071f8` stores) and the four lists (`+0x1390` to `+0x139c`). The model number stays at `+0x137c` and `+0x1380`. What display and carry type change on screen is not traced. Bytes.
-- `0x27b918` is hunter `+0x13cc` bit 3 (Prowler); that path goes through `0x2837fc` and `0x28353c` instead. Bytes.
+- `0x27b918` is hunter `+0x13cc` bit 3 (Prowler or Palico); that path goes through `0x2837fc` and `0x28353c` instead. Bytes.
 
 ## Hiding parts
 
