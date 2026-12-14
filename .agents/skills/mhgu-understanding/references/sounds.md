@@ -134,11 +134,12 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 | 01 | 5 | Medium hits: knocked onto the seat (1002), a snapped fishing line |
 | 02 | 6 | Big hits: thrown through the air (1006, 1009, 1013) |
 | 07, 08 | 7, 8 | Breath: running (4), each 1 time in 8 a run cycle, and shivering in the cold (2031) |
-| 09 | 9 | Out of breath (5, 21), collapsing (1010), ruined meat, Lament, Kick Back |
+| 09 | 9 | Out of breath (5, 21), fainting on the feet (1010), ruined meat, Lament, Kick Back |
 | 10, 11 | 10, 11 | Stomach ache (2008, 2175) |
 | 12, 13 | 12, 13 | Nothing. Both are 0.01 s of silence in all 48 voices |
 | 05rev | 20 | No player found: no sequence in the RomFS asks for it, and no call with a constant request does |
 
+- An event plays when the motion's frame passes it (`0x4d5e90`). A motion started past an event's frame skips it, so a faint from the ground has no voice ([Action state](input-and-actions.md#action-state)).
 - Requests 14 to 19 have no wave. An event names 18 for a silent turn.
 - Requests 100 to 232 repeat clips 03 to 13 and 00 to 02 in three variants each. Only 180 is played, by motion 5183 of `pl_wp04` and `pl_wp06`.
 - A wave's volume is bank parameter byte 9. 17 of the 48 voices share one table, `f04` among them.

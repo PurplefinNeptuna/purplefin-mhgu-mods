@@ -81,6 +81,17 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 | 30, 31, 32, 113, 114 | Paralyzed | `0x2bd938` doubles its time at +0x28b4 with the Double Paralysis skill |
 
 - **Fainting.** When a knockdown ends with health below 1, the game calls vtable slot 0x518, `0x2c22f0`. It zeroes the health (+0x13d6 current, +0x13da red), clears the conditions and requests category 256.
+- **Faint motions.** Category 256 (`0x2c312c`) picks one by its number. Numbers 0, 1, 2 and 10 go through `0x2c3220`, 3 and 4 through `0x2c36b8` (decompiles; the poses are drawn).
+
+  | Number | Motion, from frame | Shows | Voice |
+  | --- | --- | --- | --- |
+  | 0 | 1010, 0 | Staggers, then falls on the face | Clip 09, always, at frame 4 |
+  | 1 | 1010, 170 | Already lies face down | None |
+  | 2 | 1009, 120 | Already lies on the back | None |
+  | 10 | 1015, 0 | Lands and ends on the back | Clip 00 or 01, 2 times in 8 each |
+  | 3 | 1020, then 1015 | Falls through the air, then lands | As 10 |
+  | 4 | 1020, then number 10 | The same | As 10 |
+
 - **Cat cart.** The area arrival (`0x2ad6fc`, vtable slot 0x370) starts 512:0 at `0x2ada58`. The order is bytes, what each motion shows is from its drawn poses, and the tester confirmed that it is the cart.
 
 | Action | Motion | Shows |
