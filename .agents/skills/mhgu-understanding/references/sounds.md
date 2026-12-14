@@ -146,6 +146,7 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 - An event plays when the motion's frame passes it (`0x4d5e90`). A motion started past an event's frame skips it, so a faint from the ground has no voice ([Action state](input-and-actions.md#action-state)).
 - Requests 14 to 19 have no wave. An event names 18 for a silent turn.
 - Requests 100 to 232 repeat clips 03 to 13 and 00 to 02 in three variants each. Only 180 is played, by motion 5183 of `pl_wp04` and `pl_wp06`.
-- A wave's volume is bank parameter byte 9, a gain of byte / 127 (`0xbe59e4`), so 254 doubles it. Stock banks go past 127. 17 of the 48 voices share one table, `f04` among them.
+- A wave's volume is bank parameter byte 9, a gain of byte / 127 (`0xbe59e4`), so 254 doubles it. With bit 1 of parameter byte 5 set, a random gain between bytes 0xa and 0xb, also over 127, multiplies it: 0.88 to 1 for voices. Stock banks go past 127. 17 of the 48 voices share one table, `f04` among them.
+- `0xbe598c(sound, group, wave, velocity, key)` sets that volume once, as the sound starts. The sound holds its bank at +0xa58, the base volume at +0xac8 and the volume now at +0xa30, both f32. Each update sets the volume now to the base times the fade at +0xa64 (`0xbe647c`). The bank's path tells whose sound it is. The last step cuts each speaker's gain off at 2 (`0xbe5474`).
 - Hunter voices are mixed low. The figure is the loudest 50 ms of the wave, plus the bank's gain, plus the request's f32 at +0x24 read as dB (inference). The median is -16 dB for attack shouts, -20 for the other voice clips, -17 for weapon sounds and -12 for monsters.
 - The Options have a music and an SFX volume, and none for voices (`StartMenuMsg_eng`).
