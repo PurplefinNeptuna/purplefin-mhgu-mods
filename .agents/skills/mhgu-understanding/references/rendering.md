@@ -144,5 +144,6 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - Joint +147 is the same byte for the same joint in both skeletons: 3 at the neck and 4 at the head. The whole word
   at +144 can differ in its low bytes, as 0x04000400 and 0x04000800 for a head. Run. Inference: +147 is the joint
   number that the +0x498 table maps.
+- Palicoes and Prowlers use other numbers: their head is joint 3 ([Palico gear](palico-models.md), "Skeleton").
 - The DTI type list gives `uModel::Joint` 192 bytes, a 64-bit layout; the 160-byte stride above is the target's.
 - An attached model's parent is `mpParent` (+48), and `mParentNo` (+52) is a joint number of it. DTI.

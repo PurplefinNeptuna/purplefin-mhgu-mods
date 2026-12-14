@@ -35,6 +35,16 @@ How the game puts gear on a Palico or a Prowler. Offsets are main-relative, 1.4.
 - Only slots 0, 2 and 4 take strands (`0x283570`), and no slot takes a collision file (`0x283588`). Bytes.
 - The head's display file goes to unit `+0x23a8` and the body's to `+0x23ac`. `0x283590` reads both to show or hide the eyes, tail and ears. Bytes.
 
+## Skeleton
+
+- Every body model has joints 0 to 13 (189 of 189). 41 also carry some of 14 to 17. Bytes.
+- Joint parents: 1, 2, 10 and 12 hang on 0. Joints 3, 4 and 7 hang on 1. The chains are 4-5-6, 7-8-9, 10-11 and 12-13. Bytes.
+- Joint 3 is the head, at the base of the head. There is no neck joint. Joint 4 is the top of an arm, where a hunter's joint 4 is the head. 186 of 187 head models carry joints 1 and 3. Bytes.
+- Joints 4 to 6 are the arm on +x, 7 to 9 the arm on -x, 10 and 11 the leg on +x, 12 and 13 the leg on -x, from their rest positions. Joint 2 is behind and below the hip: inference, the tail's root.
+- The head joint rests 19.0 to 31.8 above the hip joint, depending on the armor. Its rest rotation is the model's own in 188 of 189 bodies, so its z row faces forward. Body 204's tilts 27 degrees down. Bytes.
+- The unit is its own body part, as a hunter is. `0x288b08` and `0x2885a4` link joints 0 to 14 of the other parts to it (0 to 19 on a hunter). Bytes.
+- `uOtomo` derives from `uPlayerQuest` and `uOtomoLobby` from `uPlayerLobby`, so `uModel`'s joint fields sit at the same offsets. DTI.
+
 ## Which unit is which
 
 - Byte `+0x13cc` bit 3 marks both Palicoes and Prowlers (`0x27b918`). Bit 1 comes with it on a Palico, bit 2 on a Prowler. Bytes: `0x259af8` (`orr #10`) and `0x275be0` (`orr #12`).
