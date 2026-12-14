@@ -18,7 +18,7 @@ others are still private, so their folders stay empty in a clone.
 | Modern Weapon Controls | Moves weapon actions from R to ZR and keeps R for sprinting while sheathed. |
 | Multiplayer Roaming | Lets you visit the villages, the bedrooms, the Palico ranch and the Soaratorium during an online session without leaving it. |
 | [Please do Better](https://github.com/PurplefinNeptuna/mhgu-please-do-better) | Gives reward slots granted by Luck a white frame. It can also force Miraculous Luck and multiply item quantities. |
-| Purple-lib | Lets other mods put their settings in the game's Options window and add topics to its help screens. It changes nothing by itself. |
+| [Purple-lib](https://github.com/PurplefinNeptuna/mhgu-purple-lib) | Lets other mods put their settings in the game's Options window and add topics to its help screens. It changes nothing by itself. |
 | Shared Urgent Quests | Lets you clear a Hub urgent quest by joining someone else's session. |
 | Skin Loader | Puts installed skins on the armor your hunter wears and the weapon you carry. Only the look changes. |
 | Village Quests in Hub | Lets you post Village quests from the Hub or the Hunters' Pub, so other hunters can join. |
