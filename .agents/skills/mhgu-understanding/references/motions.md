@@ -15,8 +15,8 @@ Both genders use the same motion lists. The code asks for the gender with vtable
 | 66, then 67 | 63, then 65 | The relaxed stance | `0x2956d0` in towns, `0x2deba0` in quests |
 | 53 | 59 | The dash | `0x2bf888`, `0x2c3f4c`, `0x2dc778`, `0x2dd988`, `0x2dd9f4` |
 | 3217 | 3218 | Frame counts of the dash, 44 and 30, so likely the town dash (inference) | `0x294254` |
-| 3002 | 3003 | Not named | `0x2976e0` |
-| 3140 | 3141 | Not named | `0x297334` |
+| 3002 | 3003 | The walk in towns (drawn). A drunk hunter gets 3110 instead | `0x2976e0` |
+| 3140 | 3141 | Sitting still (drawn), town action 1:1086. Where is open | `0x297334` |
 
 Code that reads the byte without the call, such as the character creator's, was not checked.
 
@@ -91,7 +91,7 @@ Hunter +0x32d8 holds the state of the meat.
 | 2, 3, 9, 10 (`0x2c28c0`) | 2007 or 2174, the flex | Quest finished (inference) |
 | 4 (`0x2c2af4`) | 2203, down on all fours | Quest failed (inference) |
 | 5 (`0x2c2bb8`) | 21, then 5 | Quest abandoned (the tester) |
-| 6 (`0x2c2dcc`) | 1010 | Not named |
+| 6 (`0x2c2dcc`) | 1010 | Falls on the face. When is open |
 | 8 (`0x2c2f08`) | Unread | Not named |
 
 ## Gestures
@@ -111,4 +111,30 @@ Category 2048 plays the gestures of the start menu. The town handler is vtable s
 
 - Numbers 1012 and 1013 play the ends of Lament and Kick Back.
 - 2212 also plays in action 1:20.
-- Town actions 1:1003 and 1:1028 to 1037 play motions 3114 to 3124. What they are is unread; a seat is likely (inference).
+
+## Meals, drinks and the table in the gathering hall
+
+The handler of town category 1 is `0x2947dc`. Its jump table at `0x29480c` starts at number 1000. The motions are in `lco_3` and have no copy or mirror in another hunter list (poses compared). The tester named 3110, 3116, 3120, 3124 and 3225; the other names are from the drawn poses.
+
+| Action | Motion | Shows |
+| --- | --- | --- |
+| 1:1003, 1004 | 3111, then 3112 | Sits down, then sits |
+| 1:1005 | 3113 | Stands up |
+| 1:1009 to 1011 | 3225 | Eats |
+| 1:1012 (`0x2967f4`) | 3104, then 1010 | Drinks, falls off the seat, then lies there for 120 to 151 ticks. Sets the hunter drunk |
+| 1:1013 | 1007 | Gets up from that |
+| 1:1014, 1015, 1036, 1072 (`0x296980`) | 3113, then 3105 or 2007 | Stands up after the meal, then wipes the mouth, or flexes for 1015 and 1072. 1036 and 1072 set the hunter drunk |
+| 1:1026 | 3114 | Seated, a hand to the mouth |
+| 1:1027 | 3115 | Seated, an arm raised |
+| 1:1028, then 1029 | 3120, then 3121 | Falls asleep on the floor, then gets back on the seat |
+| 1:1030, then 1031 | 3116, then 3117 | Sleeps with the head on the table, then sits up |
+| 1:1032, then 1033 | 3118, then 3119 | Seated, a hand moving at the head, then back |
+| 1:1034, then 1035 | 3122, then 3123 | Stands with a foot up, then sits |
+| 1:1037, then 1038 | 3124, then 3125 and 1016 | Falls over drunk and sleeps, then gets up |
+
+**Drunk.** The u32 at hunter +0x26e4 is 2 for a drunk hunter (`0x28d5b4`). It changes these in towns:
+
+- Standing plays motion 5, the panting one. When its timer ends, 1:1037 starts (`0x2956fc`).
+- The walk is 3110 (`0x2976a4`) and the run is 39 (`0x297814`). Motion 39 also plays in quests (`0x2bd4f8`, `0x2c691c`, `0x2e7308`).
+
+Motions 3101 and 3102 show seated eating. No instruction in the hunter code loads them.
