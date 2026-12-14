@@ -89,6 +89,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   - Never say what Off does when it is the plain opposite of On. Never list every case, or repeat the row's name.
   - Leave out how it works, edge cases and search orders, unless the player must act on them.
   - When a feature grows, rewrite its text at the same length. Never append a clause.
+- **Never hide an option (hard rule).** A setting, row or button that can't be used now stays in its place, grayed out,
+  and its help says why in a few words. Examples: nothing installed for it, another setting is off, its hook failed.
+  Leave a row out only when that build does not have the feature at all.
 - **Humanize user-facing text.** Every new or changed README, guide,
   release note, setting label, tooltip, in-game window or message, and log line a
   player reads goes through the full process in
