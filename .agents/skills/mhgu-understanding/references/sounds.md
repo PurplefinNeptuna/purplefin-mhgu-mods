@@ -99,6 +99,8 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
     | 1 to 20 | `0x9c9 + n` | `0x9e2 + n` |
     | 51 to 54 | `0x9ab + n` | `0x9c4 + n` |
 
+  - A player picks voices 1 to 20. The character creator's voice list opens with 20 rows (`0x687e3c`), for either gender.
+  - Only head armor can change the voice (`0xcfa88`, by the row's `mModel`; the other four parts return 0 at `0xcdd88`). Model 79 gives 51 (Gargwa Mask, S, X), 639 gives 52 (False Felyne, S) and 641 gives 53 (Larinoth Mask, S, X). No armor gives 54.
   - Entries 9 to 13 (`0x4ea678`): armor sounds, file `0x995 + n`, `snd_pl_arm_NN`.
 - Gestures speak through the same voice bank: kick back (`pl_cmn` motion 2:213) plays opcode 0x65 request 9 at frame 34, `f09_09` for voice f09 (run). Its other sounds there come from entry 0, `snd_com_lb`. The 720 hunter voice clips last up to 2.02 s (`f11_05rev`).
 - `0x4edefc` adds 400 to a request value when the slot's bank is the owner's entry 1 (and some others). A request is the hunter's voice when its slot's bank equals the owner's entry 1.
