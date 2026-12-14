@@ -33,7 +33,8 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
 - `snd_sys_com` requests: the table below.
 - `snd_sys_lb` (`loc/arc/village/common.arc` and `title.arc`; kind 1) requests run from 101 `lb_sys_arm_change` to 300 `sys_quest_papu_rabbit_lb`; `srqr_map.py` lists them. The lobby jingle bank `<lang>\sound\se\jingle\lobby\snd_jingle_lb` (`village/common_<lang>.arc`; ids 1..6, 21, 22) has two groups and no waves in its SBKR (52 bytes) in every language, so those requests play nothing; no other archive holds `jingle\lobby` waves.
 - Quest common sounds are `sound\se\com\wav` in `loc/arc/quest.arc` (148 waves).
-- Waves are DSP-ADPCM, mono or stereo (byte 4 = channels; stereo interleaved in 0x100-byte blocks): +0x10 a build date, +0x18 16 LE s16 coefficients, +0x60 nibble count, +0x64 sample rate, data from +0x78 in 8-byte frames.
+- Waves are DSP-ADPCM, mono or stereo (byte 4 = channels; stereo interleaved in 0x100-byte blocks): +0x10 a build date, +0x18 16 LE s16 coefficients, +0x60 sample count, +0x64 sample rate, data from +0x78 in 8-byte frames of 14 samples.
+  - A mono clip also has +0 u32 2, +8 the data bytes, +0xc the seconds as f32 and +0x70 the last sample. Zeros pad the data to 256 bytes (all 720 hunter voice clips).
 
 `snd_sys_com` requests:
 
@@ -113,3 +114,29 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
 - Hunter +0x13d0 is the load state. State 2 waits for all 35 archives, fills the banks through vtable +0x150 (`0x27b928`, then `0x4e9c14(sound, hunter + 0x111c)`), then goes to 3. Setting it back to 2 pauses the hunter and reloads weapon and armor sounds.
 - The table's +0x164 points back at its hunter. `0x4d5e30` takes a reference to the new resource (`0x887648`) and drops the old one (`0x887660`). A playing sound holds its own bank reference, so an entry can be swapped in play (bytes; no run yet).
 - The Palico's filler `0x4eaac0` fills its own table the same way: entry 6 `snd_neko_arm` (`0x76a9`), entry 7 `snd_neko_fs` (`0x76aa`).
+
+## Hunter voice clips and what plays them
+
+Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`) and their opcode 0x65 events. What a motion shows is from its drawn poses.
+
+- Clip numbers differ from request numbers. The table gives both.
+- An opcode 0x65 event holds a u16 request, a u8 random flag, a u8 chance, a u16 second request and a u8 second chance. With the flag at 1, `rand & 7` below the first chance plays the first request. Below the sum of both, it plays the second. Otherwise the hunter is silent.
+
+| Clip | Request | Played by |
+| --- | --- | --- |
+| 03 | 0 | Light attacks of every weapon, the dodge roll (28), a kick (2001) |
+| 04 | 1 | Medium attacks, some rolls |
+| 05 | 2 | Heavy attacks, Fist Pump, Oh Yeah, a Well-done Steak |
+| 06 | 3 | Effort: landing (43), getting up (48), climbing (72, 78, 81), hooking a fish, Rant, some weapon moves |
+| 00 | 4 | Small hits: a flinch (1001) |
+| 01 | 5 | Medium hits: knocked onto the seat (1002), a snapped fishing line |
+| 02 | 6 | Big hits: thrown through the air (1006, 1009, 1013) |
+| 07, 08 | 7, 8 | Breath: running (4), each 1 time in 8 a run cycle, and shivering in the cold (2031) |
+| 09 | 9 | Out of breath (5, 21), collapsing (1010), ruined meat, Lament, Kick Back |
+| 10, 11 | 10, 11 | Stomach ache (2008, 2175) |
+| 12, 13 | 12, 13 | Nothing. Both are 0.01 s of silence in all 48 voices |
+| 05rev | 20 | No player found: no sequence in the RomFS asks for it, and no call with a constant request does |
+
+- Requests 14 to 19 have no wave. An event names 18 for a silent turn.
+- Requests 100 to 232 repeat clips 03 to 13 and 00 to 02 in three variants each. Only 180 is played, by motion 5183 of `pl_wp04` and `pl_wp06`.
+- A wave's volume is bank parameter byte 9. 17 of the 48 voices share one table, `f04` among them.
