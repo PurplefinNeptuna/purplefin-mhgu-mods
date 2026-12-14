@@ -47,3 +47,11 @@ How the game puts gear on a Palico or a Prowler. Offsets are main-relative, 1.4.
 
 - `0x283bb8(unit, slot)` colors materials by their kind (bits 22 to 29 of material `+0x18`) through `0x53ae0c`. The colors are at data `+0x4e0` to `+0x4f4`. Bytes.
 - `0x283b74` puts the fur texture (`+0x23e8`) on the first material of kind 2 in slots 0, 2, 3 and 4. Bytes.
+
+## Armor names and numbers
+
+- `table/otArmorData.oar` is 8 bytes of header (row count at `+4`), then 527 rows of 33 bytes. Bytes.
+- Row byte `+6` is the model number. Row *i* is text `4i` (head) and `4i + 1` (body) in `otArmorData_eng.gmd`. Checked on the three rows below.
+- 001 is F Acorn, 002 F Mafumofu and 003 F Marauder. Their S and X versions use the same number. Bytes.
+- The 526 real rows use 192 numbers. 163 of them belong to one armor name, apart from rank suffixes. Bytes.
+- Numbers 48, 103, 167 and 215 have rows but no folder. Bytes.
