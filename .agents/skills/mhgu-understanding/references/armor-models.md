@@ -37,6 +37,7 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 ## Loading and sharing
 
 - `rArchive::load` `0xb39f58` reads the table (`count * 0x50` bytes) and passes each row's own internal name down; the archive's own path is not part of the key. `sResource::precreate` `0xbca058` and `create` `0xbca65c` drop one leading `\`, collapse doubled `\`, take `MtCRC::getCRC(path, -1)` (no case folding) and key the resource by `{crc, dti id}`. A live match whose `mState & 0x50` is 0 gets `mRefCount + 1` and is returned, and the new archive's bytes are not used; `decodeProc` `0xbc790c` never decodes over a loaded resource. Bytes.
+- An archive may list extra entries of known types. An entry of a type the game has no class for stops the rest of a blocking load. The async load leaves that slot empty and goes on (`0xb39f58`, decompiled).
 - So two archives whose entries share a name share one loaded file, and whichever loaded first is shown. Anything that must show beside the original needs its own internal names. Bytes, inference for what the player sees.
 - The path filter at `sResource +0x13040` can redirect any load, including to `savedata:` ([How the resource manager loads and shares files](file-formats.md#how-the-resource-manager-loads-and-shares-files)).
 
