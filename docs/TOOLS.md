@@ -20,6 +20,8 @@ FFmpeg, Wine, Node, compiler/Qt are reused; no system packages installed.
 | [Blender](https://download.blender.org/release/Blender3.0/) 3.0.1 | MT Framework Tools as skin makers run it | `tools/blender/blender-3.0.1-linux-x64/blender` |
 | [Revil Toolset](https://github.com/PredatorCZ/RevilLib/releases/tag/nightly) 2.10.201 | MOD-to-GLTF and TEX-to-DDS, other MT Framework converters | `./scripts/tool.sh revil MODULE INPUT` |
 | GIMP 3.2.6 | Image/texture editing; existing system installation | `./scripts/tool.sh gimp` |
+| Atelier viewer | Our viewer for Atelier outfits and exported skins, with MHGU motions and sounds; see `tools/atelier/README.md` | `./scripts/tool.sh atelier-viewer` |
+| Atelier voices | Our builder of a skin's `voice.arc` from Atelier clips; shares the viewer's data | `./scripts/tool.sh atelier-voices` |
 | [Audacity](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.1) 4.0.1 | Waveform editing and loop-point selection | `./scripts/tool.sh audacity` |
 | [IFRIT](https://github.com/RTHKKona/HBMK-IFRIT) | Opus and DSP/Capcom ADPCM encoding | `nxaenc`, `adpcm-encoder`, `adpcm` launch commands below |
 | IFRIT STQR editor | Browser editor for audio metadata | `./scripts/tool.sh stqr` |

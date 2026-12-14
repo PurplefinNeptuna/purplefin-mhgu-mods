@@ -31,6 +31,8 @@ def launch(name, args):
         "imhex": [str(TOOLS / "imhex/squashfs-root/AppRun")],
         "blender": [str(TOOLS / "blender/blender-4.5.14-linux-x64/blender")],
         "audacity": [str(TOOLS / "audacity/squashfs-root/AppRun")],
+        "atelier-viewer": [str(TOOLS / "atelier/viewer.sh")],
+        "atelier-voices": [str(TOOLS / "atelier/voices.sh")],
         "gimp": ["gimp", "--new-instance"],
         "titanbreak": [PYTHON, str(TOOLS / "titanbreak/launcher.py")],
         "quest": [str(TOOLS / "quest-build/MHGUQuestEditor/MHGUQuestEditor")],
@@ -122,7 +124,8 @@ def launch(name, args):
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print("Usage: scripts/tool.sh TOOL [arguments]")
-        print("GUI: salad, pax, kuriimu, imhex, blender, audacity, gimp, titanbreak, quest, ghidra")
+        print("GUI: salad, pax, kuriimu, imhex, blender, audacity, gimp, titanbreak, quest, ghidra,"
+              " atelier-viewer, atelier-voices")
         print("CLI: salad, kuriimu-cli, gmd, revil, nxaenc, adpcm-encoder, adpcm, ffmpeg, ghidra-headless, research, dti-dumper, forge-rs")
         print("Resources: stqr, templates, model-plugins, dti-resources, forge-rs-resources")
         sys.exit(0)

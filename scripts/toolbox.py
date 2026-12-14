@@ -18,6 +18,8 @@ CHOICES = {
     "Blender — models": "blender",
     "GIMP — textures": "gimp",
     "Audacity — audio": "audacity",
+    "Atelier viewer — characters, motions and sounds": "atelier-viewer",
+    "Atelier voices — make a skin's hunter voice": "atelier-voices",
     "Titanbreak — monster data": "titanbreak",
     "MHGUQuestEditor — quest data": "quest",
     "Ghidra — MHGU 1.4.0 code research": "ghidra",
