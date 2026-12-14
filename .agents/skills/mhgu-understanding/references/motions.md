@@ -114,7 +114,7 @@ Category 2048 plays the gestures of the start menu. The town handler is vtable s
 
 ## Meals, drinks and the table in the gathering hall
 
-The handler of town category 1 is `0x2947dc`. Its jump table at `0x29480c` starts at number 1000. The motions are in `lco_3` and have no copy or mirror in another hunter list (poses compared). The tester named 3110, 3116, 3120, 3124 and 3225; the other names are from the drawn poses.
+The handler of town category 1 is `0x2947dc`. Its jump table at `0x29480c` starts at number 1000. The motions are in `lco_3` and have no copy or mirror in another hunter list (poses compared). The tester named 3110, 3115, 3116, 3118, 3120, 3122, 3124 and 3225; the other names are from the drawn poses.
 
 | Action | Motion | Shows |
 | --- | --- | --- |
@@ -125,11 +125,11 @@ The handler of town category 1 is `0x2947dc`. Its jump table at `0x29480c` start
 | 1:1013 | 1007 | Gets up from that |
 | 1:1014, 1015, 1036, 1072 (`0x296980`) | 3113, then 3105 or 2007 | Stands up after the meal, then wipes the mouth, or flexes for 1015 and 1072. 1036 and 1072 set the hunter drunk |
 | 1:1026 | 3114 | Seated, a hand to the mouth |
-| 1:1027 | 3115 | Seated, an arm raised |
+| 1:1027 | 3115 | A toast, seated |
 | 1:1028, then 1029 | 3120, then 3121 | Falls asleep on the floor, then gets back on the seat |
 | 1:1030, then 1031 | 3116, then 3117 | Sleeps with the head on the table, then sits up |
-| 1:1032, then 1033 | 3118, then 3119 | Seated, a hand moving at the head, then back |
-| 1:1034, then 1035 | 3122, then 3123 | Stands with a foot up, then sits |
+| 1:1032, then 1033 | 3118, then 3119 | A toast, seated, then back |
+| 1:1034, then 1035 | 3122, then 3123 | A toast, standing with a foot up, then sits |
 | 1:1037, then 1038 | 3124, then 3125 and 1016 | Falls over drunk and sleeps, then gets up |
 
 **Drunk.** The u32 at hunter +0x26e4 is 2 for a drunk hunter (`0x28d5b4`). It changes these in towns:
