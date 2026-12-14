@@ -80,6 +80,15 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   only the addresses it handles, never every instruction. Run the one step you need, once. Prove a timing
   command on a fast step first: the agent's shell is zsh without `bc` or `/usr/bin/time`, so time with
   Python's `time` around `subprocess.run`.
+- **Never verbose (hard rule).** All text a user reads says the one thing they need, then stops. This covers
+  in-game help, messages, READMEs, GameBanana pages, changelogs and chat replies. It comes before the humanizer's
+  "keep every claim". Count the words before building:
+  - In-game help or tooltip: one sentence, 12 words at most.
+  - In-game message: two short sentences at most.
+  - README: three short sentences at most for a new feature, and one short phrase for a settings row.
+  - Never say what Off does when it is the plain opposite of On. Never list every case, or repeat the row's name.
+  - Leave out how it works, edge cases and search orders, unless the player must act on them.
+  - When a feature grows, rewrite its text at the same length. Never append a clause.
 - **Humanize user-facing text.** Every new or changed README, guide,
   release note, setting label, tooltip, in-game window or message, and log line a
   player reads goes through the full process in

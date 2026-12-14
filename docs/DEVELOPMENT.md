@@ -295,6 +295,7 @@ sections. Keep code examples, config values and technical claims accurate.
 
 These rules are the user's, from corrections to the Skin Loader README. They hold for every README:
 
+- Keep to the limits in AGENTS.md "Never verbose": three short sentences at most for a new feature.
 - One topic per paragraph. Parallel options, keys or variants go in a short list.
 - A mod with variants (a full and a fast build) describes the full one first. Each variant's
   differences get a paragraph of their own at the end of their section, never woven into the full
