@@ -91,8 +91,25 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
 - A hunter's bank table sits at hunter +0x111c: 14 entries from +0x170, so entry N is at hunter +0x128c + 4N. `0x4d5e14(table, N)` reads one, `0x4d5e30(table, resource, N)` sets one (bytes).
 - The hunter's filler (around `0x4e9e5c`) loads each by file ID through `0x152960` (bytes; names by `~crc32` in the file table `0x15a0ce0`):
   - Entry 0: file `0xe321`, `sound\se\com\snd_com_lb`, or `0xe234`.
-  - Entry 1: the voice. File `0x9c9 + n` is `snd_pl_vo_mNN`, `0x9e2 + n` is `snd_pl_vo_fNN`, with n the voice at hunter +0x24a0 (1 to 20; above 20 takes another path).
+  - Entry 1: the voice, by the number n at hunter +0x24a0. The file is `snd_pl_vo_mNN` or `snd_pl_vo_fNN`. Any other number clears the entry (the real filler run in Unicorn, all 48 names checked).
+
+    | n | Male file | Female file |
+    | --- | --- | --- |
+    | 1 to 20 | `0x9c9 + n` | `0x9e2 + n` |
+    | 51 to 54 | `0x9ab + n` | `0x9c4 + n` |
+
   - Entries 9 to 13 (`0x4ea678`): armor sounds, file `0x995 + n`, `snd_pl_arm_NN`.
 - Gestures speak through the same voice bank: kick back (`pl_cmn` motion 2:213) plays opcode 0x65 request 9 at frame 34, `f09_09` for voice f09 (run). Its other sounds there come from entry 0, `snd_com_lb`. The 720 hunter voice clips last up to 2.02 s (`f11_05rev`).
 - `0x4edefc` adds 400 to a request value when the slot's bank is the owner's entry 1 (and some others). A request is the hunter's voice when its slot's bank equals the owner's entry 1.
+- A voice is one archive, `arc\player\com\{f|m}\vo\NN.arc`. It holds a request table (`rSoundRequest`, type `0x1bcc4966`), a bank (`rSoundBank`, `0x15d782fb`) and the waves, all under `sound\se\pl\vo\{f|m}NN\`.
+- The request table names its bank by full path, and the bank names its waves the same way. Loaded files are shared by path, so two different voices can't be loaded under one name.
+- Stock `f/vo/53.arc` also holds one wave of voice 54.
+- `0x27b410(hunter)` (vtable +0x14c) asks for the voice and sound archives. It returns at once for hunter types 2 and 3, and a Prowler takes another branch. It works in this order:
+  1. `0x4ea4c0(sound, hunter)` returns the voice of the first of six equipment pieces that brings one (armor data vtable +0x154), else 0.
+  2. On 0 it takes the chosen voice, hunter vtable +0x16c.
+  3. It stores the number at hunter +0x24a0 and requests kind 43 (male) or 45 (female), part 0, into archive slot 27 (hunter +0x26b0).
+  4. It requests the other sound archives, kind 46.
+- `0x27b34c(hunter, slot, kind, part, model)` lets go of the slot's archive and requests another. An archive is still loading while `byte(archive + 0x50) & 0x11` is 0 (`0x153078`).
+- Hunter +0x13d0 is the load state. State 2 waits for all 35 archives, fills the banks through vtable +0x150 (`0x27b928`, then `0x4e9c14(sound, hunter + 0x111c)`), then goes to 3. Setting it back to 2 pauses the hunter and reloads weapon and armor sounds.
+- The table's +0x164 points back at its hunter. `0x4d5e30` takes a reference to the new resource (`0x887648`) and drops the old one (`0x887660`). A playing sound holds its own bank reference, so an entry can be swapped in play (bytes; no run yet).
 - The Palico's filler `0x4eaac0` fills its own table the same way: entry 6 `snd_neko_arm` (`0x76a9`), entry 7 `snd_neko_fs` (`0x76aa`).

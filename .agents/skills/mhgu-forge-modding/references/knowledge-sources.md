@@ -50,4 +50,6 @@ The understanding skill states what the game does and labels it bytes, run or in
 
 Current instructions and source establish present implementation. Dated evidence retains original hashes/claims. Mod development documents include older investigations, so check the current release/source before copying a color, loader assumption, fixed key count, hook recipe, or unresolved-state workaround. Superseded materials live in Git or accepted backups.
 
+Hunter voice numbers, archives and load states: the checked main's bytes, and its request and filler code run in Unicorn by `mods/skin-loader/tests/voice_probe.py`.
+
 Sound samples, `sbkr.py`, `srqr_map.py ARC KEY` (every request, group, key and wave) and `dsp2wav.py ARC PREFIX OUTDIR` are in `work/wishfinder/sound-samples/`; the MSS decoder is `work/wishfinder/mss.py`. Addresses in MHGURecomp's source are the game's plus `0x200000`.
