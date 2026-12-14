@@ -45,7 +45,7 @@ These keep the exact 8 bytes, with no foreign pair:
 - A detour that skips the original on some path, since it would cut out the other plugin's hook.
 - An entry whose first words are replayed by a fixed gateway (Please do Better's `0x381FEC`).
 
-All hooks of one feature still install together, so a strict hook in the set refuses for the whole feature. Read the whole function and the detour before classing a hook (P4 step 3).
+All hooks of one feature still install together, so a strict hook in the set refuses for the whole feature. It never stops another feature: start each one alone, log the refusal and gray its rows. Skin Loader's `src/features.rs` does this. Its `tests/conflict_probe.py` runs the compiled start-up with each site taken in turn. Read the whole function and the detour before classing a hook (P4 step 3).
 
 Check stacking with a real foreign hook on the entry at install, not with any log that merely loads. On MHGURecomp, the MHGU SDK (Frontier Style weapons) hooks some of our hook sites and functions right after others. It loads first when its folder sorts first.
 
