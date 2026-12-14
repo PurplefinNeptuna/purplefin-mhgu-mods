@@ -67,7 +67,7 @@ Standing with the weapon sheathed goes through these motions of list 0, the same
 
 | Motion | Is | Goes on to |
 | --- | --- | --- |
-| 1 | The plain idle, 199 frames | 63 (104 frames) or 66 (149) from its frame 24 on (`0x280e4c`). Byte +0x4d8 of `*(hunter + 0x13c4)` picks 63 when it isn't 0 |
+| 1 | The plain idle, 199 frames | 63 (104 frames) or 66 (149) from its frame 24 on (`0x280e4c`). A female hunter gets 63, a male one 66 ([by gender](motions.md#motions-that-differ-by-gender)) |
 | 63, 66 | The way into the relaxed stance, played once | 65 from 63, 67 from 66 |
 | 65, 67 | The relaxed stance, feet apart, looping | Nothing. It lasts until another action, or a quest's hungry idle |
 
@@ -108,7 +108,7 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 Current stamina is the f32 at hunter +0x13e0 and its cap the f32 at +0x13e4. 900 is a gauge of 150, so 6 is one point (bytes, and the community cheat codes).
 
 - **Hungry.** The idle picks motion 2003 when the cap is 150 or lower, which is 25 points (`0x2de618`, `0x2de988`; threshold at `0x2ded60`).
-- **Dash.** Common actions 308 and 350 dash with motion 53 or 59 and drain through `0x2a60ec`. Motion 53 plays voice request 7 at frames 4 and 30, and 59 at frame 4.
+- **Dash.** Common actions 308 and 350 dash with motion 53 (male) or 59 (female) and drain through `0x2a60ec`. Motion 53 plays voice request 7 at frames 4 and 30, and 59 at frame 4.
 - **Empty.** At 0 a dash moves to action 293 (from 308) or 294 (from 350), unless the hunter has Endurance Runner. Those play the run, motion 52. They end when the button is released, or return to the dash.
 - **Online.** `netPlAction` carries the cap (`mMaxDashVital`), not the current stamina.
 

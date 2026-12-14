@@ -6,13 +6,27 @@ A motion is numbered list × 1000 + slot. Lists 0, 1 and 2 are the hunter's own:
 
 One motion can serve many actions. To know what a hunter looks like, read the motion. To know why, read the action.
 
+## Motions that differ by gender
+
+Both genders use the same motion lists. The code asks for the gender with vtable slot 0x164 (`0x268808`): byte +0x4d8 of `*(hunter + 0x13c4)`, 0 for male. A scan of the hunter code (`0x266000` to `0x300000`) for that call found these pairs. The weapon code at `0x1160000` has no such call.
+
+| Male | Female | Is | Chosen at |
+| --- | --- | --- | --- |
+| 66, then 67 | 63, then 65 | The relaxed stance | `0x2956d0` in towns, `0x2deba0` in quests |
+| 53 | 59 | The dash | `0x2bf888`, `0x2c3f4c`, `0x2dc778`, `0x2dd988`, `0x2dd9f4` |
+| 3217 | 3218 | Frame counts of the dash, 44 and 30, so likely the town dash (inference) | `0x294254` |
+| 3002 | 3003 | Not named | `0x2976e0` |
+| 3140 | 3141 | Not named | `0x297334` |
+
+Code that reads the byte without the call, such as the character creator's, was not checked.
+
 ## Idles with the weapon sheathed
 
 The quest idle `0x2de988` picks a state from the area and the hunter.
 
 | Motion | Idle | Source |
 | --- | --- | --- |
-| 1, then 63 to 67 | Plain, then the relaxed stance | [Action state](input-and-actions.md#action-state) |
+| 1, then 63 to 67 | Plain, then the relaxed stance, by gender | [Action state](input-and-actions.md#action-state) |
 | 21, then 5 | Hot area: bent over, panting. The same motions as the gasp after the stamina runs out | Vtable slot 0x1a8, states 1 and 2, `0x2a6b4c` |
 | 2031 | Cold area: hugging the arms and shivering | Vtable slot 0x1ac, states 3 and 4, `0x2a6c68` |
 | 2003 | Hungry: stamina cap at 150 or lower | [Stamina](input-and-actions.md#stamina) |
