@@ -9,6 +9,7 @@ How the game puts gear on a Palico or a Prowler. Offsets are main-relative, 1.4.
 - Entries are `otomo\mod\otNNN\o_bodyNNN`, `o_helmNNN` and `o_weNNN`: model and material share the name. Shared textures sit in `otomo\mod\common\`. Types match hunter armor. Bytes.
 - Body and head both carry an `rPlayerPartsDisp` file (`0x66c89ed2`). On hunters only the helm does. Bytes.
 - There is one set of files for all Palicoes, with no gender. Bytes.
+- Each of the 551 gear archives holds exactly one model. Bytes.
 
 ## Paths
 
@@ -40,12 +41,15 @@ How the game puts gear on a Palico or a Prowler. Offsets are main-relative, 1.4.
 - The Palico creator is `0x259894(sOtomo, member, data, type)`. Type 0 makes the quest class and type 1 the village one. Both get the bits. Bytes.
 - The player creator `0x275a68` sets them when the weapon type `+0x4d4` is 15, for quest, village and preview units alike. Bytes.
 - `sOtomo` is at `*(main+0x1885468)`, with four unit pointers from `+0x1c`. Bytes.
+- Both creators set the flags, the member byte and the data pointer before they load gear. The player creator does it at `0x275be0` to `0x275c50`, ahead of `0x288248` at `0x275d84`. Bytes.
 - The unit's data is `*(unit + 0x13c4)`. Its word `+0x300` has bit 0 for the first Palico and bit 1 for the second (`0x26fe44`). Bytes.
 - Offline, the first Palico is unit 0 and the second unit 1, and `+0x1051` holds that index. Online (byte `+0x63e` of `*(main+0x18843f0)`) the index is the member, and only first Palicoes are created. Bytes.
 
 ## Color
 
 - `0x283bb8(unit, slot)` colors materials by their kind (bits 22 to 29 of material `+0x18`) through `0x53ae0c`. The colors are at data `+0x4e0` to `+0x4f4`. Bytes.
+- In the file the kind is bits 21 to 28 of the material row's `+0x18`. The loader shifts it up by one (`0xb45f74`). Bytes.
+- Kind 1 is the eyes, 2 the fur color and 3 the pigment. Kind 0 is never colored. Bytes.
 - `0x283b74` puts the fur texture (`+0x23e8`) on the first material of kind 2 in slots 0, 2, 3 and 4. Bytes.
 
 ## Armor names and numbers
