@@ -146,6 +146,8 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 
 ## Which hunter is which
 
-- Hunter `+0x13c8` is the creator's type: 0 the quest hunter, 1 the village hunter, 2 and 3 the shared preview (`0x2761e0`, `0x2762a0`; the save screen and the smithy use type 2), 4 and 5 others (screens not traced). Vtable `+0x164` is female. Bytes, run for types 0, 1, 2.
+- Hunter `+0x13c8` is the creator's type: 0 the quest hunter, 1 the village hunter, 2 and 3 the shared preview (`0x2761e0`, `0x2762a0`; the save screen and the smithy use type 2), 4 and 5 menu and village copies (below). Vtable `+0x164` is female. Bytes, run for types 0, 1, 2.
+- Types 4 and 5 are menu copies, not cutscenes. `0x27632c(sPlayer, n)` makes type 4 and `0x2763c4` type 5 from the data block `sPlayer + 0x363c + n * 0x560` (n 0..6, the blocks after the members' and the preview's `0x30dc`). Type 4 then copies two values from the local live hunter (vcalls `+0xa0`, `+0xa4`). `0x27697c` also makes 2..5. Bytes.
+- Who reaches them, by caller chains to a DTI vtable slot. Type 4: `cUIOGuildCardEdit`, `cUIOGuildCardView`, `cUIONetworkRoomList`, `uUICave`, `uUIGuestHunterResult`, `uUIKitchen`, `uUIOtomoBoard`, `uUILobbyStartMenu`, and the scenes `aVillage02` and `aVillage07Offline`/`Online`. Type 5: `uUIOtomoBoard`, `uUIOtomoExercise`, `uUIGuestHunterResult`, `uUILobbyStartMenu`, `aVillage05`, `aVillage07`. `0x27697c`: `uUIItemBox`, `uUIOtomoBoard`. Bytes; which unit each screen draws is not run-checked.
 - The creator `0x275a68` sets `+0x13cc` bit 0 only on the local unit, before its armor loads; bit 3 marks a Prowler ([Palico gear](palico-models.md)). It writes the member index at `+0x1051` and stores the unit at `sPlayer + 0x1c + member * 4`. So a type 0 or 1 hunter without bits 0 and 3 is another player's. Bytes.
 - A type 2 or 3 preview is the save screen while no local live hunter exists, and the smithy's otherwise. Bytes, run.
