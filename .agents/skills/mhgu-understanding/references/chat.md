@@ -43,6 +43,8 @@ Offline (`0x227ba8` false), mode 3 or 4 replaces the given one (`0x21e36c..0x21e
 
 So target 192 reaches everyone else, and targets 1024 and 4096 include the sender when its own flags match. Member flags are the word at `+0x2fd8 + member * 296` under `[net+0x208]+8`. Bit 18 is group 4 (target 1024), bit 19 group 8 and bit 20 group 16 (target 4096).
 
+A mode 1 line a joiner sends before both games hold both hunters in the player table (`sPlayer + 0x1c + member * 4`) never reached the host. Observed in a Recomp host and gu-native joiner run: sent 2.4 s before the joiner's table showed the host, and the host never received it. Its town bit is probably not set yet then (inference).
+
 `0x22d8f4(net, member, state)` sets them (jump table `0x22d920`):
 
 | State | Bit 18 | Bit 19 | Bit 20 |
