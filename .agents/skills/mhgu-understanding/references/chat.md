@@ -43,8 +43,6 @@ Offline (`0x227ba8` false), mode 3 or 4 replaces the given one (`0x21e36c..0x21e
 
 So target 192 reaches everyone else, and targets 1024 and 4096 include the sender when its own flags match. Member flags are the word at `+0x2fd8 + member * 296` under `[net+0x208]+8`. Bit 18 is group 4 (target 1024), bit 19 group 8 and bit 20 group 16 (target 4096).
 
-A mode 1 line a joiner sends while it loads into the host's town never reaches the host. This is observed in Recomp host and gu-native joiner runs. The joiner's own table (`sPlayer + 0x1c + member * 4`) already holds the host's hunter then. Lines sent 4 s before the joiner's dps-meter count showed two hunters were lost. A line the host sends after its own table holds the joiner does arrive. Why the early line drops is not traced; an unset town bit is an inference.
-
 `0x22d8f4(net, member, state)` sets them (jump table `0x22d920`):
 
 | State | Bit 18 | Bit 19 | Bit 20 |
@@ -55,6 +53,24 @@ A mode 1 line a joiner sends while it loads into the host's town never reaches t
 | 3 | kept | kept | set when `net+0xa90+member*4` is 1 |
 | 4 | cleared | cleared | cleared |
 | 5 | kept | kept | kept |
+
+Each console keeps its own copy of these flags, and a mode 1 line reaches only members whose flags are set in the
+sender's copy. They come from the member-state message, procedure 14:
+
+- `0x2012d4(procedure, state, ask, target)` sends it. State 1 also sends this console's hunter data
+  (`0x227d68`) and sets the ask bit. Target -1 broadcasts (`0x9fc394`); 0..3 goes to one member.
+- `0x201390`, from slot `0x20b190`, receives it: `0x22d8f4(net, from, [message+8])`. With the ask bit
+  (`message+0xc` bit 1) it replies to that member with this console's state `net+0xa90 + own * 4`, and its hunter
+  data when that is 1.
+- `0x22d8f4` state 1 for this console's own index also sets bits 18 and 19 for every member already at state 1. It
+  then broadcasts state 1 with the ask bit (`0x22dbd8`).
+- The function at `0x10250..0x102a0` sets this console's own state to 1 or 2 when online. `0x23197c..0x2319ac`
+  set all four members to state 0.
+
+So a joiner's copy holds no flags for the host until the joiner reaches state 1 and the host's reply arrives.
+Until then its mode 1 lines reach nobody. A Recomp host and gu-native joiner run matches this. The joiner sent lines
+4 s before its dps-meter count showed two hunters, and the host received none. The host's lines, sent after it got
+the joiner's state, arrived.
 
 ## Receiving
 
