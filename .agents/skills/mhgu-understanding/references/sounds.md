@@ -109,7 +109,11 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
   - Only head armor can change the voice (`0xcfa88`, by the row's `mModel`; the other four parts return 0 at `0xcdd88`). Model 79 gives 51 (Gargwa Mask, S, X), 639 gives 52 (False Felyne, S) and 641 gives 53 (Larinoth Mask, S, X). No armor gives 54.
   - Entries 9 to 13 (`0x4ea678`): armor sounds, file `0x995 + n`, `snd_pl_arm_NN`.
 - Gestures speak through the same voice bank: kick back (`pl_cmn` motion 2:213) plays opcode 0x65 request 9 at frame 34, `f09_09` for voice f09 (run). Its other sounds there come from entry 0, `snd_com_lb`. The 720 hunter voice clips last up to 2.02 s (`f11_05rev`).
-- `0x4edefc` adds 400 to a request value when the slot's bank is the owner's entry 1 (and some others). A request is the hunter's voice when its slot's bank equals the owner's entry 1.
+- `0x4edefc(sound, slot, value)` adjusts a request record's +0x38 and +0x3c values, not the slot's request. The update calls it after the start (`0x4ec3ec`, `0x4ec458`) and passes the result to `0xbf0ca8` and `0xbf0cf4`. It adds 200 when sound byte +0x1b55 is set, and for kind 7 adds 100 or 400 by the owner (bytes; meanings unknown).
+- A request is the hunter's voice when its slot's table (+0x20) equals the owner's entry 1. That word is the request table (`rSoundRequest`): `0x4ed798` passes it to `0xb68280`.
+- After `0x4ed798` returns non-zero, the update reads slot +0x20 and +0x10 again (`0x4ec2bc`) and starts the sound with them (`0xbf0770`). So a table stored at +0x20 before then is the one that plays (bytes).
+- Loading a request table loads its banks: `0xb67ae4` creates the bank each record names (+0x54 an index to its path, -1 none) and stores it at record +0x58. The bank's load creates each wave by path (`0x876714`). Both use `sResource` vtable +0x30, blocking (bytes).
+- All 48 stock voice tables give each request number the same clip, where it exists. Requests 0 to 11 play clips 03 to 06, 00 to 02, then 07 to 11; request 100 + 10r + v (v 0 to 2) plays the clip of request r. Some lack 12 to 19 and 220 to 232 (RomFS).
 - A voice is one archive, `arc\player\com\{f|m}\vo\NN.arc`. It holds a request table (`rSoundRequest`, type `0x1bcc4966`), a bank (`rSoundBank`, `0x15d782fb`) and the waves, all under `sound\se\pl\vo\{f|m}NN\`.
 - The request table names its bank by full path, and the bank names its waves the same way. Loaded files are shared by path, so two different voices can't be loaded under one name.
 - Stock `f/vo/53.arc` also holds one wave of voice 54.
