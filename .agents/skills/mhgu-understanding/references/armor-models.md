@@ -36,7 +36,8 @@ What the game does to put an armor piece on a hunter, from the archive on disk t
 - A model gets its MRL by its own path (`0xb49854`), and an MRL gets its textures by the paths inside it, so those two need no file ID. Bytes.
 - Consequence, run: renaming textures and the MRL's texture paths works (the MOD keeps `plNNN`). Renaming the MOD too makes every ID lookup return null, and `0x3071f8` stores the null at `part + 0x1384`. State 4 then skips installing the model, the armor is not drawn, and the game freezes at the save screen.
 - So a piece under another name must be attached by hand after `0x288d10`. Find its MOD, CTC, CCL and display file by path hash with the resource manager's find. That is vtable `+0x38` of the object in cell `0x2126a64`; it never loads, and returns the resource with its count raised. Set them with `0x3071f8`, `0x307238`, `0x307278` and hunter `+0x23a8`. Run.
-- Open: when a body piece makes the helm follow its model (`0x28a30c`), an empty helm slot keeps the real model.
+- A body piece that makes the helm follow its model (`0x28a30c`) reaches the same request, by `b 0x2875c0` at
+  `0x28a660`. Bytes. Open: whether a replaced model shows there with the helm slot empty needs a run.
 
 ## Loading and sharing
 
