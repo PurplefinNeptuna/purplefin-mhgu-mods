@@ -57,3 +57,7 @@
 [submodule "mods/world-sharpness-gauge"]
 	path = mods/world-sharpness-gauge
 	url = https://github.com/PurplefinNeptuna/mhgu-world-sharpness-gauge.git
+[submodule "mods/hunter-debug"]
+	path = mods/hunter-debug
+	url = https://github.com/PurplefinNeptuna/mhgu-hunter-debug.git
+	update = none
