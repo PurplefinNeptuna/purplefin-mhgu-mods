@@ -23,7 +23,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r40 | PUBLISHED, GitHub release (works beside the Charge Blade to 4G plugins) | Accepted on Eden and MHGU Recomp beside those plugins |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
-| Skin Loader | r202 | DEVELOPMENT candidate (faster .wav build, moved copies, drink once) | Accepted; r161 released |
+| Skin Loader | r202 | READY_TO_DISTRIBUTE | Accepted (two players) |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
 | WishFinder (was Wishlist) | r162 | PUBLISHED, GitHub release (Definitive Edition 5.0.0's Apex Deviants row; 4000-record box) | Accepted on MHGU Recomp with DE's Apex Deviants; r160 accepted on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r12 | DEVELOPMENT candidate (4000-slot box; manifest.json) | Not run; r11 on Eden with My Weapon Tree 0.67 and WishFinder r83 |
@@ -51,7 +51,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Purple-lib | `releases/r40/` | `r35-before-r36/` |
 | Purple-lib Tester | `candidates/r11/` | none |
 | Shared Urgent Quests | `candidates/r2/` | none |
-| Skin Loader | `candidates/r202/` | `r161-before-r162/` |
+| Skin Loader | `releases/r202/` | `r161-before-r162/` |
 | Village Quests in Hub | `candidates/r8/` | `r8-before-r9/` |
 | WishFinder | `releases/r162/` | `r160-before-r161/` |
 | WishFinder bridge for My Weapon Tree | `candidates/r11/` | `r11-before-r12/` |
