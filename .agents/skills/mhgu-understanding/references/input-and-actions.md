@@ -108,6 +108,11 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
   - Bit 22 is confusion, which reverses movement: set while the u32 at +0x28b8 is above 0 (`0x2f5478`, `0x29f65c`). The applier `0x2f4120` stores 1 there and min(pending s16 +0x3248 × 60, 2400) as f32 frames at +0x28bc (bytes). A run showed the reversed input.
   - Bit 0 is poison: the summary starts with it while the s16 at +0x288c is above 0 (`0x29ee38`). Bit 18 or 23 replaces it when vtable +0x25c answers for flag 0x10000 or 0x10000000 (`0x29ee4c`); either one doubles the drain (bytes). The game has three poison levels (the tester).
   - Poison's s16 +0x288c counts seconds. The tick `0x2a4a20` lowers it each time the f32 at +0x2890 runs out of its 60 frames. Each time the f32 damage timer at +0x2894 runs out, it drains health through `0x2f4930`, and `0x2f5170` sets the timer again (bytes).
+- **Item use** (bytes). `0x2e04d4` is the get-item for gathering, not item use. The hunter's command function `0x2e9d54` stores a chosen item at +0x2520 (`0x2ea238`) and sets bit 4 of +0x2500.
+  - The item's action comes from vtable slot 0x5b8, `0x2f80f8(hunter, &category, &number, ..., item)` in `uPlayerQuest00`.
+  - It writes category 128 while held by a monster, otherwise category 1. The numbers are all below 1000:
+    15, 16, 17, 70, 75, 79, 81, 82, 85, 86, 87, 88, 90, 91, 98, 103, 109, 111, 154, 156, 195, 256, 257, 270, 346, 358, 360, 380.
+  - +0x2520 keeps the last item. The send code `0x8ba604` sends it only when it changes.
 - **Remote hunters' actions.** On the host, another player's hunter shows action numbers from 1000 as 1000 lower: 1:1000 as 1:0, 2:1002 as 2:2. Numbers below 1000, such as 1:166 and 1:170, match (Hunter Debug log).
 
 ## Stamina
