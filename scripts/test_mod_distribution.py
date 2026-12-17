@@ -308,6 +308,28 @@ class DistributionTests(unittest.TestCase):
                          {p: distribution.digest(b) for p, b in old.items()})
         distribution.check(self.root)
 
+    def test_support_refresh_drops_a_guide_no_longer_archived(self):
+        self.write('mods/sample-mod/GUIDE.md', b'# Guide\n\nHow to make one.\n')
+        self.spec.update(archived=['GUIDE.md'], support={'GUIDE.md': 'mods/sample-mod/GUIDE.md'})
+        self.save_spec()
+        archive = self.package()
+        old = distribution.inventory(archive.parent)
+        self.assertIn('GAMEBANANA_GUIDE.html', old)
+        self.spec.update(archived=[], support={})
+        self.save_spec()
+        self.rejected(self.package)
+        self.assertEqual(old, distribution.inventory(archive.parent))
+        self.package(refresh_support=True)
+        after = distribution.inventory(archive.parent)
+        self.assertNotIn('GUIDE.md', after)
+        self.assertNotIn('GAMEBANANA_GUIDE.html', after)
+        with zipfile.ZipFile(archive) as zipped:
+            self.assertEqual(zipped.namelist(), ['README.md', 'sample-mod/manifest.json',
+                                                 'sample-mod/romfs/nativeNX/plugins/test.nro'])
+        receipt = next((self.root / 'backups/sample-mod/distribution-support').glob('*/backup-manifest.json'))
+        self.assertEqual(distribution.inventory(receipt.parent / 'r1'), old)
+        distribution.check(self.root)
+
     def test_legacy_zip_refresh_adds_readme_and_preserves_backup(self):
         archive = self.package()
         runtime = {'romfs/nativeNX/plugins/test.nro': b'validated-runtime\x00\x01',

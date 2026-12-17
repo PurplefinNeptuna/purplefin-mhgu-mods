@@ -356,15 +356,22 @@ def package(mod, root=ROOT, refresh_support=False):
         if actual.get(metadata) != files.get(metadata):
             mod_manifest(spec, root)
         payloads = {p[len(prefix):]: actual.get(p, files[p]) for p in runtime}
+        # Guides the old ZIP carried beside the runtime folder that `archived` no longer lists.
+        # A support refresh drops them and their GameBanana pages from the release.
+        require(spec['archive'] in actual, f'Release has no {spec["archive"]}')
+        with zipfile.ZipFile(io.BytesIO(actual[spec['archive']])) as old:
+            old_guides = {n for n in old.namelist() if '/' not in n and n not in archived_support(spec)}
+        dropped = old_guides | {f'GAMEBANANA_{Path(name).stem}.html' for name in old_guides}
         # A refresh may add the spec's empty folders to a ZIP made before them.
         require(actual.get(spec['archive']) in [
                     make_zip(payloads, spec['package_name'], support, folders)
                     for support in (*({p: actual[p] for p in names if p in actual}
-                                      for names in (archived_support(spec), ARCHIVED_SUPPORT)), {})
+                                      for names in (archived_support(spec), ARCHIVED_SUPPORT,
+                                                    (*archived_support(spec), *old_guides))), {})
                     for folders in ((), spec.get('folders', []))],
                 'Existing ZIP differs from its runtime/documentation; preserve/migrate it explicitly')
         require(refresh_support, 'Support files changed; use --refresh-support to back up and refresh them')
-        require(actual.keys() <= files.keys() and files.keys() - actual.keys() <=
+        require(actual.keys() - files.keys() <= dropped and files.keys() - actual.keys() <=
                 {'README.html', 'GAMEBANANA_README.html', 'NOTICES.html', *spec.get('support', {}),
                  *spec.get('archives', {}),
                  *(f'GAMEBANANA_{Path(name).stem}.html' for name in spec.get('archived', []))},
@@ -381,6 +388,8 @@ def package(mod, root=ROOT, refresh_support=False):
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_bytes() != blob:
             path.write_bytes(blob)
+    for name in sorted(actual.keys() - files.keys()):
+        local(root, str((directory / name).relative_to(root))).unlink()
     return verify_release(spec, root)
 
 
