@@ -71,7 +71,7 @@ New code that runs beside ours:
 - `0x27c354`, the hunter's update, is hooked at its entry. Skin Loader's face tap at `0x27c394` and its window from `0x27c374` are untouched.
 - A lobby member's changed gear is swapped in place or the hunter is rebuilt with `0x27697c`, only while `sVillage+0x3d1` is set. Multiplayer Roaming reads the unit slot afresh each update, so it keeps no stale pointer (inference, not run).
 
-Since 4.0.0 a record sits on `0x287fec` (`wyb_slot`, `module/build.py`). Modern Weapon Controls r15 compares 64 bytes there at start, so it stays off beside 4.0.0 and later. r16 compares only its hook sites and the build ID.
+Since 4.0.0 a record sits on `0x287fec` (`wyb_slot`, `module/build.py`). Modern Weapon Controls r15 compares 64 bytes there at start, so it stays off beside 4.0.0 and later. r16 compares only its hook sites and the build ID, and runs beside 6.0.0 (MHGURecomp).
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 
