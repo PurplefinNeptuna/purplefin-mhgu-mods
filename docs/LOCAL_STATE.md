@@ -25,7 +25,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
 | Skin Loader | r204 | READY_TO_DISTRIBUTE, release | Accepted on MHGU Recomp (solo) |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
-| WishFinder (was Wishlist) | r163 | DEVELOPMENT candidate (chains follow every upgrade; DE scan bounds from DE's code; skips logged) | Not run; r162 accepted on MHGU Recomp with DE's Apex Deviants; r160 on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
+| WishFinder (was Wishlist) | r163 | DEVELOPMENT candidate (chains follow every upgrade; DE scan bounds from DE's code; skips logged) | Loads beside DE 6.0.0 (MHGU Recomp), scan and chains not run in game; r162 accepted on MHGU Recomp with DE's Apex Deviants; r160 on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r12 | DEVELOPMENT candidate (4000-slot box; manifest.json) | Not run; r11 on Eden with My Weapon Tree 0.67 and WishFinder r83 |
 | World Sharpness Gauge | r71 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites; info-level log; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK; r68 on Eden and Ryubing |
 | HD Project, wiki cheats, DTI dumper support | — | LOCAL_ONLY | — |
