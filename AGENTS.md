@@ -92,6 +92,10 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 - **Never hide an option (hard rule).** A setting, row or button that can't be used now stays in its place, grayed out,
   and its help says why in a few words. Examples: nothing installed for it, another setting is off, its hook failed.
   Leave a row out only when that build does not have the feature at all.
+- **Never hide a limit (hard rule).** Report every cap you add or find in chat, in the same reply: its number,
+  what happens past it and why. Caps include files, lines, skins, bones, sizes and anything skipped or dropped.
+  A limit written only in a guide, doc or code comment is hidden. Size memory from the data, never a fixed pool.
+  Ask before picking any cap that limits players or makers. A silent drop also logs a line.
 - **Humanize user-facing text.** Every new or changed README, guide,
   release note, setting label, tooltip, in-game window or message, and log line a
   player reads goes through the full process in
@@ -215,6 +219,29 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   treating the refusal as a rule. Missing registration is not a prohibition.
 - Record unknowns and keep going on the parts that don't depend on them. Never
   invent signatures, offsets, layouts, licenses or AI provenance.
+
+## Standing preferences
+
+- **No unreleased versions in user text.** READMEs, guides and in-game text name only READY_TO_DISTRIBUTE or
+  PUBLISHED versions. Name ZIPs without a version.
+- **Makers don't use our tools.** A maker guide or format works with stock Blender and common MHGU tools.
+- **No exhaustive retests.** Test steps cover one case per code path. Once the tester says it works, accept it.
+- **Line rule before package.** Run `python3 scripts/code_rules.py --repo mods/NAME FILES` on changed files
+  before packaging. Wrapping a line later moves panic line numbers and changes the NRO.
+- **Dead code in a release.** Remove compiled-out code and dead doc links at the current version with
+  `package NAME --refresh-support`, never a new version.
+- **Skin zips.** After the tester accepts a skin build, run `python3 work/atelier-resleriana/zip_skins.py`.
+  The tester plays on MHGU Recomp: read its `recomplog.txt`. New Atelier skins follow
+  `work/atelier-resleriana-jp/SKIN_GUIDE.md`.
+- **Batch jobs.** Use about 10 to 12 jobs on this 16-core machine, then rerun failures alone.
+- **Modern Weapon Controls is private.** Report its conflicts with other mods, but propose no fix unless asked.
+- **Purple-lib Tester stays.** Never remove or promote it. Update it with each Purple-lib API change.
+- **KatSmithy.** Its forge or upgrade choice covers only the exact node; chains come from WishFinder's
+  `weapon_step`. Never propose an upgrade-step API.
+- **Sound names.** Resolve them through `work/wishfinder/sound-samples/srqr_map.py`. Check them against sounds
+  the tester heard, and never drop an unresolved name.
+- **gu-native.** Its author won't change the port for mods, so fixes go on our side. Never copy its 0.1.7+ code.
+- **Nested KWin.** Run a virtual KWin only under `dbus-run-session`, with its own config and runtime folders.
 
 ## Writing project docs
 
