@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current version: **5.0.0** (tag `v5.0.0`, commit `5c5f062`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
+Current version: **6.0.0** (tag `v6.0.0`, commit `ff4f99f`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -59,6 +59,19 @@ At the Hub counter, `module/apex_tab.c` adds a rank row before Special Permit wh
 It keeps its own row-to-slot table and raises the category cursor's row count (cursor `+0xe`, counter `+0x135a`) to one past GU's.
 GU's five slot arrays at `+0x11a8` and `+0x11ad` stay as GU built them. A reader that maps the rows to those slots in order is one row off from the new row down.
 Apex mode points the selector's Special Permit lists `+0x1b4` at the mod's own table from that row's confirm until the category menu's next draw `0x616164`.
+
+6.0.0 (tag `v6.0.0`, commit `ff4f99f`) has 1178 IPS records: 150 new sites, 9 dropped and 546 with another word, mostly jumps that moved with the larger subsdk1.
+No record touches the 8 bytes of a hook site in any of our mods, read from each mod's source and from its built NRO.
+The last smithy item is 3222 (`e3005c96` at `0x6fcebc`). The quest, star board and Equipment Box limits keep 5.0.0's words.
+Map, monster and shared packages moved one folder down, to `maps/4u/`, `monsters/4u/` and `shared/4u/`.
+WishFinder's `tests/de_scan.py` passes on the installed 6.0.0 against `v6.0.0`: 159 quests, 4 guest adds, 3 upgrades and 145 frenzy rows.
+New code that runs beside ours:
+
+- The result screen and the network manager get a copied vtable (`module/resultskip.c`, `module/itembox.c`), so a check against `0x175332c` or `0x1745274` fails. None of our mods compares either.
+- `0x27c354`, the hunter's update, is hooked at its entry. Skin Loader's face tap at `0x27c394` and its window from `0x27c374` are untouched.
+- A lobby member's changed gear is swapped in place or the hunter is rebuilt with `0x27697c`, only while `sVillage+0x3d1` is set. Multiplayer Roaming reads the unit slot afresh each update, so it keeps no stale pointer (inference, not run).
+
+Since 4.0.0 a record sits on `0x287fec` (`wyb_slot`, `module/build.py`). Modern Weapon Controls r15 compares 64 bytes there at start, so it stays off beside 4.0.0 and later.
 
 3.1.0 raises GU's quest limits with plain immediates (`module/build.py`, `QUEST_LIMIT_SITES`):
 
