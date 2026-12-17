@@ -17,7 +17,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
 | Lock-on Target | r7 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
-| Modern Weapon Controls | r15 | READY_TO_DISTRIBUTE, release | Loads on MHGU Recomp; controls accepted on r14 (Eden) |
+| Modern Weapon Controls | r16 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 4.0.0 and later) | Not run; r15 loads on MHGU Recomp; controls accepted on r14 (Eden) |
 | Multiplayer Roaming (`online-roaming`) | r17 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
 | Purple-lib | r40 | PUBLISHED, GitHub release (works beside the Charge Blade to 4G plugins) | Accepted on Eden and MHGU Recomp beside those plugins |
@@ -45,7 +45,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Hunter Debug | none | none |
 | Key Quest Markers | `releases/r36/` | `r31-before-r32/` |
 | Lock-on Target | `releases/r7/` | `r6-before-r7/` |
-| Modern Weapon Controls | `candidates/r14/` | `r13-before-chaining/` |
+| Modern Weapon Controls | `candidates/r14/` | `r15-before-r16/` |
 | Multiplayer Roaming | `releases/r17/` | `r16-before-r17/` |
 | Please do Better | `releases/r37/` | `r31-before-api-2/` |
 | Purple-lib | `releases/r40/` | `r35-before-r36/` |
