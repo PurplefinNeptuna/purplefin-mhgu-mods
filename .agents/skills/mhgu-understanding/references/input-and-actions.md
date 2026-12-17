@@ -102,6 +102,10 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 | | 1016 | Sits up, then stands |
 
 - **Conditions.** `mPlCondition` is the u64 at +0x2840 and `mDmCondition` the u32 at +0x2850. The second holds the five blights, two bits each from bit 0. Stun, sleep and paralysis aren't in it.
+- **Condition summary bits.** In a quest the low word at +0x2840 is rebuilt each update and stored at `0x29f814`. In the village the same word holds a float.
+  - Stun sets 0x8, sleep 0x2 and paralysis 0x4 (run).
+  - Bit 11 is stench: set while the f32 at +0x28dc is above 0 (`0x2f5508`, `0x29f36c`). The hit applier fills it from the pending s16 +0x3230 × 60 (`0x2f3298`). A run showed the stench icon.
+  - Bit 22 is poison: set while the u32 at +0x28b8 is above 0 (`0x2f5478`, `0x29f65c`). The applier `0x2f4120` stores 1 there and min(pending s16 +0x3248 × 60, 2400) as f32 frames at +0x28bc (bytes).
 
 ## Stamina
 
