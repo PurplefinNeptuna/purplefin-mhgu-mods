@@ -63,16 +63,20 @@ Use the full three-argument availability predicate with `(id,0xff,0)` as audited
 
 Result routine `0x384af0` calls `0x388d40`, which writes completion with `0x523f30(sUserInfo+0x42c, sQuest+0xe0, 1)` (setter twin of `0x523da4`) unless the client gate at `0x388d8c..0x388ddc` returns first: `if (!A) { if (B) return; if (C) return; if (D) return; }`.
 
+Before that gate, `0x3a8c3c` reads sQuest `mFlgSubClear` (+0x5a). A clear by the subquest alone writes nothing, for the host too. A failed quest (state 4) sets its failed bit through `0x526b98` with no gate.
+
 | Gate | Address | Meaning |
 | --- | --- | --- |
 | A | `0x3ae3b4` | Host or offline: net mode `0xbf0ba8() != 1`, else session bytes +0xd788 == +0xd789. The joiner side is supported by a user run; the host side is inference |
 | B | `0x3ae75c` | Rank-up urgent: sQuest+0xb8 bit 12, set by `sQuest::initQuest` `0x3abc00` from cQuestData `mFlag` bit 0. One caller (`0x388da4`) |
-| C | `0x3ae768` | sQuest+0xb8 bit 19: the 4MMNN family (MM 1..18, NN 1..16) from `0x3b5bb4(id)`, unnamed |
-| D | `0x3a3424` | Request quest: `mRequestVillage` in {5, 6, 7, 8, 12} and `0x54af8c(id, 0xff, 0) != 1` |
+| C | `0x3ae768` | Special Permit: sQuest+0xb8 bit 19, set at `0x3abdc8` when `0x3b5bb4(id)`: ten-thousands digit 4, MM 1..18, NN 1..16. All 228 RomFS quests with requester 11 ("Chief Researcher") match |
+| D | `0x3a3424` | Request quest: `mRequestVillage` (cQuestData +13) in {5, 6, 7, 8, 12} and `0x54af8c(id, 0xff, 0) != 1`. RomFS has 171 such quests (81 Village, 90 Hub) and none with 12 |
 
 The write is at `0x388e40`. Other completion writers: script opcodes 0x33/0x34 in `0x3d17f8`, one fixed quest 0x41d in `0x50d494`, a bulk block in `0x521d4c`. After the write the native follow-up is `0x5106f8` (stores +0x3d4 when newly cleared), `0x50cbd0(…, sUserInfo)`, `0xb91be0`; whether HR-up and unlocks follow from that alone is unknown (`work/urgent-share/FINDINGS.md`).
 
-`0x388d40` is called unconditionally from `0x384af0` (+0x49c), and the gate window is `0x388d70..0x388ddc`. The host-only branch in `0x3afd54` uses the same host test (+0xd56/+0xd57). So an online joiner never records a rank-up urgent's clear.
+`0x388d40` is called unconditionally from `0x384af0` (+0x49c), and the gate window is `0x388d70..0x388ddc`. The host-only branch in `0x3afd54` uses the same host test (+0xd56/+0xd57). So an online joiner never records a rank-up urgent's or a Special Permit quest's clear. Each permit level's unlock case in `check_quest_unlocked` loads the level below's clear (0x76), so a joiner's permit clear unlocks nothing. Nothing in the gate reads hunter or Prowler, so Prowler quests (requester 9) record like any other.
+
+The other host-only result steps are the contract-fee value (`0x38a9dc`, cQuestData +0x30) and the permit-ticket refund (`0x3c72b4` → `0x525e44`).
 
 ## Investigate a new quest discrepancy
 
