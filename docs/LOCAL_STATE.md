@@ -22,7 +22,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
 | Purple-lib | r40 | PUBLISHED, GitHub release (works beside the Charge Blade to 4G plugins) | Accepted on Eden and MHGU Recomp beside those plugins |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
-| Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
+| Shared Urgent Quests | r3 | DEVELOPMENT candidate (adds Special Permit and DE Apex Deviant clears) | Not run; r2 reported working for an Eden joiner |
 | Skin Loader | r208 | READY_TO_DISTRIBUTE | Accepted (MHGU Recomp, solo) |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
 | WishFinder (was Wishlist) | r163 | PUBLISHED, GitHub release (chains follow every upgrade; DE scan bounds from DE's code; skips logged) | Accepted on MHGU Recomp beside DE 6.0.0 (scan rebuilt; chains host-tested only); r162 accepted on MHGU Recomp with DE's Apex Deviants; r160 on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
@@ -50,7 +50,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Please do Better | `releases/r37/` | `r31-before-api-2/` |
 | Purple-lib | `releases/r40/` | `r35-before-r36/` |
 | Purple-lib Tester | `candidates/r11/` | none |
-| Shared Urgent Quests | `candidates/r2/` | none |
+| Shared Urgent Quests | `candidates/r2/` | `r2-before-r3/` |
 | Skin Loader | `releases/r208/` | `r204-before-r205/` |
 | Village Quests in Hub | `candidates/r8/` | `r8-before-r9/` |
 | WishFinder | `releases/r163/` | `r162-before-r163/` |

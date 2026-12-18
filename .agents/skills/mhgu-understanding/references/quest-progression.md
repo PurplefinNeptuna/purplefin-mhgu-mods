@@ -69,7 +69,7 @@ Before that gate, `0x3a8c3c` reads sQuest `mFlgSubClear` (+0x5a). A clear by the
 | --- | --- | --- |
 | A | `0x3ae3b4` | Host or offline: net mode `0xbf0ba8() != 1`, else session bytes +0xd788 == +0xd789. The joiner side is supported by a user run; the host side is inference |
 | B | `0x3ae75c` | Rank-up urgent: sQuest+0xb8 bit 12, set by `sQuest::initQuest` `0x3abc00` from cQuestData `mFlag` bit 0. One caller (`0x388da4`) |
-| C | `0x3ae768` | Special Permit: sQuest+0xb8 bit 19, set at `0x3abdc8` when `0x3b5bb4(id)`: ten-thousands digit 4, MM 1..18, NN 1..16. All 228 RomFS quests with requester 11 ("Chief Researcher") match |
+| C | `0x3ae768` | Special Permit: sQuest+0xb8 bit 19, set at `0x3abdc8` when `0x3b5bb4(id)`: ten-thousands digit 4, MM 1..18, NN 1..16. All 228 RomFS quests with requester 11 ("Chief Researcher") match. A second caller, `0x173110`, reads it with a player count of 2 or more to pick a float from a table |
 | D | `0x3a3424` | Request quest: `mRequestVillage` (cQuestData +13) in {5, 6, 7, 8, 12} and `0x54af8c(id, 0xff, 0) != 1`. RomFS has 171 such quests (81 Village, 90 Hub) and none with 12 |
 
 The write is at `0x388e40`. Other completion writers: script opcodes 0x33/0x34 in `0x3d17f8`, one fixed quest 0x41d in `0x50d494`, a bulk block in `0x521d4c`. After the write the native follow-up is `0x5106f8` (stores +0x3d4 when newly cleared), `0x50cbd0(…, sUserInfo)`, `0xb91be0`; whether HR-up and unlocks follow from that alone is unknown (`work/urgent-share/FINDINGS.md`).
