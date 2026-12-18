@@ -176,7 +176,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   release players actually got wrote or read: one posted online (GameBanana or GitHub). A
   READY_TO_DISTRIBUTE build never posted counts as unpublished. An INI key, value, file format, API
   shape or setting that only unpublished builds ever had gets no fallback, migration or alias: rename
-  or drop it freely, and remove any such code you find. Skin Loader's only posted release is r161.
+  or drop it freely, and remove any such code you find. Skin Loader's posted releases include r130, r140, r142, r160
+  and r161 (its GameBanana update list).
 - **manifest.json.** Every candidate or release ships `manifest.json` beside `romfs/` as a
   payload ("Releases" in docs/DEVELOPMENT.md; rules in `scripts/mod_manifest.py`). A mod's known
   GameBanana page goes in its `gamebananalink` and publication record at its next needed build.
