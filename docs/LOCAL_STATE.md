@@ -23,7 +23,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r40 | PUBLISHED, GitHub release (works beside the Charge Blade to 4G plugins) | Accepted on Eden and MHGU Recomp beside those plugins |
 | Purple-lib Tester | r22 | DEVELOPMENT, not for distribution | Not run; r20 on MHGU Recomp and Eden with Purple-lib r32 and r33 |
 | Shared Urgent Quests | r2 | READY_TO_DISTRIBUTE, release | Eden joiner, no joiner log |
-| Skin Loader | r206 | DEVELOPMENT candidate | Not run; r204 accepted (MHGU Recomp, solo) |
+| Skin Loader | r207 | DEVELOPMENT candidate | Not run; r204 accepted (MHGU Recomp, solo) |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
 | WishFinder (was Wishlist) | r163 | PUBLISHED, GitHub release (chains follow every upgrade; DE scan bounds from DE's code; skips logged) | Accepted on MHGU Recomp beside DE 6.0.0 (scan rebuilt; chains host-tested only); r162 accepted on MHGU Recomp with DE's Apex Deviants; r160 on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r12 | DEVELOPMENT candidate (4000-slot box; manifest.json) | Not run; r11 on Eden with My Weapon Tree 0.67 and WishFinder r83 |
