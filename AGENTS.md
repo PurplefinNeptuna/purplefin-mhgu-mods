@@ -172,10 +172,11 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
     the rule above.
   - Builds and labels are plain `rN`, never `rN-dev` or `rN-probe`. Details: "Version and status
     changes" in docs/DEVELOPMENT.md.
-- **No compatibility with unreleased versions.** Keep backward compatibility only with
-  what a READY_TO_DISTRIBUTE or PUBLISHED release wrote or read (its `DISTRIBUTION.json` status).
-  An INI key, value, file format, API shape or setting that only DEVELOPMENT candidates ever had
-  gets no fallback, migration or alias: rename or drop it freely, and remove any such code you find.
+- **No compatibility with unpublished versions.** Keep backward compatibility only with what a
+  release players actually got wrote or read: one posted online (GameBanana or GitHub). A
+  READY_TO_DISTRIBUTE build never posted counts as unpublished. An INI key, value, file format, API
+  shape or setting that only unpublished builds ever had gets no fallback, migration or alias: rename
+  or drop it freely, and remove any such code you find. Skin Loader's only posted release is r161.
 - **manifest.json.** Every candidate or release ships `manifest.json` beside `romfs/` as a
   payload ("Releases" in docs/DEVELOPMENT.md; rules in `scripts/mod_manifest.py`). A mod's known
   GameBanana page goes in its `gamebananalink` and publication record at its next needed build.
@@ -222,8 +223,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 
 ## Standing preferences
 
-- **No unreleased versions in user text.** READMEs, guides and in-game text name only READY_TO_DISTRIBUTE or
-  PUBLISHED versions. Name ZIPs without a version.
+- **No unpublished versions in user text.** READMEs, guides, changelogs and in-game text name only versions
+  posted online, and never describe what an unposted build did. Name ZIPs without a version.
 - **Makers don't use our tools.** A maker guide or format works with stock Blender and common MHGU tools.
 - **No exhaustive retests.** Test steps cover one case per code path. Once the tester says it works, accept it.
 - **Line rule before package.** Run `python3 scripts/code_rules.py --repo mods/NAME FILES` on changed files
