@@ -61,3 +61,7 @@
 	path = mods/hunter-debug
 	url = https://github.com/PurplefinNeptuna/mhgu-hunter-debug.git
 	update = none
+[submodule "mods/skin-loader-api-test"]
+	path = mods/skin-loader-api-test
+	url = https://github.com/PurplefinNeptuna/mhgu-skin-loader-api-test.git
+	update = none
