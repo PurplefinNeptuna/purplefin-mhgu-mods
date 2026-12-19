@@ -27,7 +27,7 @@ import line_rules
 LIMIT = 600
 SOURCE = re.compile(r'\.(rs|c|cc|cpp|h|hpp|py|S|s|sh|js|ts|lua)$')
 # Generated or third-party: mdBook output, rendered test assets, vendored and tool trees.
-SKIP = re.compile(r'(^|/)(vendor|third_party)/|^tools/|/book/html/|/tests/oracle/assets/')
+SKIP = re.compile(r'(^|/)(vendor|third_party)/|^tools/|/(api-)?book/html/|/tests/oracle/assets/')
 ROOT = Path(__file__).resolve().parent.parent
 # Each mod's version when the line rule began to cover whole mods; only later versions must pass on every line.
 BASELINE = ROOT / 'scripts/line_rule_baseline.json'
@@ -114,6 +114,7 @@ def self_check():
     assert not list(problems({'b.rs': 599}))
     assert len(list(problems({'a.rs': 1400, 'b.rs': 600}))) == 2
     assert SKIP.search('mods/x/vendor/y.rs') and SKIP.search('mods/p/book/html/book.js') and not SKIP.search('mods/x/src/a.rs')
+    assert SKIP.search('mods/s/api-book/html/book.js') and not SKIP.search('mods/s/api-book/src/a.md')
 
 
 def tracked(repo, paths):

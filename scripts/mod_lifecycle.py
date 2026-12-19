@@ -130,7 +130,8 @@ def set_version_copies(root, mod, old, new):
 def leftovers(root, mod, old):
     """Lines in the mod that still name the old version, for the agent to read one by one."""
     found = subprocess.run(['git', '-C', str(root / 'mods' / mod), 'grep', '-nw', old, '--', '.',
-                            ':!EVIDENCE.json', ':!book/html', ':!vendor'], capture_output=True, text=True).stdout
+                            ':!EVIDENCE.json', ':!book/html', ':!api-book/html',
+                            ':!vendor'], capture_output=True, text=True).stdout
     return found.strip()
 
 

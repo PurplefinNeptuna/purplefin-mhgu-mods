@@ -18,7 +18,8 @@ import line_rules
 
 ROOT = Path(__file__).resolve().parent.parent
 # This checker names the British words it refuses, so it skips itself.
-SKIP = re.compile(r'(^|/)(vendor|third_party|licenses)/|^tools/|^references/|/book/html/|^scripts/spelling_rules\.py$')
+SKIP = re.compile(r'(^|/)(vendor|third_party|licenses)/|^tools/|^references/|/(api-)?book/html/'
+                  r'|^scripts/spelling_rules\.py$')
 CODE = re.compile(r'\.(rs|c|cc|cpp|h|hpp|py|lua|js|ts)$')
 STRING = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
 BRITISH = {
