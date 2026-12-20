@@ -154,7 +154,7 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 | 09 | 9 | Out of breath (5, 21), fainting on the feet (1010), ruined meat, Lament, Kick Back |
 | 10, 11 | 10, 11 | Stomach ache (2008, 2175) |
 | 12, 13 | 12, 13 | Nothing. Both are 0.01 s of silence in all 48 voices |
-| 05rev | 20 | An effect, not a motion: effect ID 412 in `sound\pts\cm\cm001_000` (Effect sounds, below) |
+| 05rev | 20 | Entering the Valor state: effect ID 412 in `sound\pts\cm\cm001_000` (Effect sounds, below) |
 
 - An event plays when the motion's frame passes it (`0x4d5e90`). A motion started past an event's frame skips it, so a faint from the ground has no voice ([Action state](input-and-actions.md#action-state)).
 - Requests 14 to 19 have no wave. An event names 18 for a silent turn.
@@ -172,4 +172,4 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 - Of all 291 such files in the RomFS, one record uses a hunter's voice bank: `cm001_000` (`shell/pl/com.arc`), effect ID 412, request 20, the 05rev clip.
 - Stock `m/vo/54.arc` holds the wave `m54_05rev` but no request 20, so that voice is silent there. The other 47 voices map 20 to their 05rev (RomFS).
 - Effect ID 412 also plays `pl_tatu_max` (722) from `snd_com_qst`. IDs 410 to 413 play `pl_tatu_loop`, `pl_tatu_up`, `pl_tatu_max` and `pl_tatu_end` (RomFS).
-- That ID 412 is the Valor state starting is inference from these names and a player's report. No run has logged it yet.
+- Effect ID 412 plays when the Valor state starts: Long Sword in Valor style logged request 20 from the hunter's voice there, and the tester heard the 05rev clip (run).
