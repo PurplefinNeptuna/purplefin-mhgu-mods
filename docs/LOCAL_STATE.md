@@ -20,8 +20,8 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Modern Weapon Controls | r16 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 4.0.0 and later) | Accepted on MHGU Recomp beside DE 6.0.0 |
 | Multiplayer Roaming (`online-roaming`) | r17 | READY_TO_DISTRIBUTE, release (start-up checks only the build ID and hook sites; manifest.json) | Accepted on MHGU Recomp beside the MHGU SDK |
 | Please do Better | r37 | PUBLISHED, GitHub release | MHGU Recomp with Purple-lib r17 (r36 registers on Eden too) |
-| Purple-lib | r43 | DEVELOPMENT; r40 is the PUBLISHED GitHub release | Not run; r42 ran on MHGU Recomp; r40 accepted on Eden and MHGU Recomp |
-| Purple-lib Tester | r23 | DEVELOPMENT, not for distribution | Runs on MHGU Recomp with Purple-lib r42 |
+| Purple-lib | r43 | DEVELOPMENT; r40 is the PUBLISHED GitHub release | Accepted on MHGU Recomp; not run on Eden |
+| Purple-lib Tester | r23 | DEVELOPMENT, not for distribution | Runs on MHGU Recomp with Purple-lib r43 |
 | Shared Urgent Quests | r3 | DEVELOPMENT candidate (adds Special Permit and DE Apex Deviant clears) | Not run; r2 reported working for an Eden joiner |
 | Skin Loader | r215 | DEVELOPMENT candidate (plugin API, fast swaps) | Not run; r211 accepted on MHGU Recomp, solo |
 | Skin Loader API Test | r4 | DEVELOPMENT, local test client, never published | Accepted on MHGU Recomp |
@@ -50,7 +50,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Multiplayer Roaming | `releases/r17/` | `r16-before-r17/` |
 | Please do Better | `releases/r37/` | `r31-before-api-2/` |
 | Purple-lib | `candidates/r43/` | `r40-before-r41/` |
-| Purple-lib Tester | `candidates/r11/` | none |
+| Purple-lib Tester | `candidates/r23/` | none |
 | Shared Urgent Quests | `candidates/r2/` | `r2-before-r3/` |
 | Skin Loader | `candidates/r211/` | `r208-before-r209/` |
 | Skin Loader API Test | `candidates/r4/` | none |
