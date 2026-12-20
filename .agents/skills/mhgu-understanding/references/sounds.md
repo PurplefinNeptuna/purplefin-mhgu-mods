@@ -154,7 +154,7 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 | 09 | 9 | Out of breath (5, 21), fainting on the feet (1010), ruined meat, Lament, Kick Back |
 | 10, 11 | 10, 11 | Stomach ache (2008, 2175) |
 | 12, 13 | 12, 13 | Nothing. Both are 0.01 s of silence in all 48 voices |
-| 05rev | 20 | No player found: no sequence in the RomFS asks for it, and no call with a constant request does |
+| 05rev | 20 | An effect, not a motion: effect ID 412 in `sound\pts\cm\cm001_000` (Effect sounds, below) |
 
 - An event plays when the motion's frame passes it (`0x4d5e90`). A motion started past an event's frame skips it, so a faint from the ground has no voice ([Action state](input-and-actions.md#action-state)).
 - Requests 14 to 19 have no wave. An event names 18 for a silent turn.
@@ -163,3 +163,12 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 - `0xbe598c(sound, group, wave, velocity, key)` sets that volume once, as the sound starts. The sound holds its bank at +0xa58, the base volume at +0xac8 and the volume now at +0xa30, both f32. Each update sets the volume now to the base times the fade at +0xa64 (`0xbe647c`). The bank's path tells whose sound it is. The last step cuts each speaker's gain off at 2 (`0xbe5474`).
 - Hunter voices are mixed low. The figure is the loudest 50 ms of the wave, plus the bank's gain, plus the request's f32 at +0x24 read as dB (inference). The median is -16 dB for attack shouts, -20 for the other voice clips, -17 for weapon sounds and -12 for monsters.
 - The Options have a music and an SFX volume, and none for voices (`StartMenuMsg_eng`).
+
+## Effect sounds
+
+- Effects play sounds from `rFestaPelTiedSe` files (type `0x4541367c`, XFS, `sound\pts\...`). Each `cFestaPelTiedSe` record holds effect type +6, effect ID +8, owner type +0xa, bank entry +0xb, request +0xc and event +0xe (DTI).
+- `0x42f08(effect, resource, effect type)` finds records by effect type and the effect's ID at +0x1b4 (`0x41070`). A record plays only when its owner type equals the owner's byte +0x1052 (bytes).
+- For a hunter (owner type 0) the bank is the owner's entry +0xb: `0x4f0088` gives class 7, and `0x4ee190` takes that class to `0x4ee278`, which reads the entry (bytes).
+- Of all 291 such files in the RomFS, one record uses a hunter's voice bank: `cm001_000` (`shell/pl/com.arc`), effect ID 412, request 20, the 05rev clip.
+- Effect ID 412 also plays `pl_tatu_max` (722) from `snd_com_qst`. IDs 410 to 413 play `pl_tatu_loop`, `pl_tatu_up`, `pl_tatu_max` and `pl_tatu_end` (RomFS).
+- That ID 412 is the Valor state starting is inference from these names and a player's report. No run has logged it yet.
