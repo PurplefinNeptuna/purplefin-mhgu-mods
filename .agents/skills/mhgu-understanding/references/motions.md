@@ -138,3 +138,19 @@ The handler of town category 1 is `0x2947dc`. Its jump table at `0x29480c` start
 - The walk is 3110 (`0x2976a4`) and the run is 39 (`0x297814`). Motion 39 also plays in quests (`0x2bd4f8`, `0x2c691c`, `0x2e7308`).
 
 Motions 3101 and 3102 show seated eating. No instruction in the hunter code loads them.
+
+## Motion layers, banks and root motion
+
+Read in the 1.4.0 main's code and checked against layer dumps of a walking hunter on MHGU Recomp.
+
+- A model's motion layers start at `+0x4b0`, 320 bytes each, count at `+0x4a4`. A layer's motion number is the
+  halfword at `+0x4` and its flags the halfword at `+0x6`. The number's bits 8 to 11 name its bank: the walk,
+  `0x0303`, plays from bank 3.
+- `0x957400(model, list, bank)` stores a motion list in bank slot `+0xf04 + bank * 4` (16 slots). It releases the
+  old list and adds the new one, then writes 2 to the flags of each layer playing from that bank.
+- The motion update (`0x951250`) clears flag 2 and zeroes that layer's last root (`+0x560` from the model for
+  layer 0) and current root (`+0x580`).
+- The move pass (`0x954a68`, called from `0x951a24`) adds each layer's current minus last root to `mPos`
+  (`+0x40`, written at `0x955aa0`). After a reset it adds the whole root offset since the cycle began.
+- The hunter's all-done step for an armor change sets the banks again with the lists they hold (inference from
+  the flag appearing in that update; the caller is `0x28be98` or `0x28c3a4`, through hunter vtable `+0x148`).
