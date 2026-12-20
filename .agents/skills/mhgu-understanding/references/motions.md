@@ -152,8 +152,10 @@ Read in the 1.4.0 main's code and checked against layer dumps of a walking hunte
   layer 0) and current root (`+0x580`).
 - The move pass (`0x954a68`, called from `0x951a24`) adds each layer's current minus last root to `mPos`
   (`+0x40`, written at `0x955aa0`). After a reset it adds the whole root offset since the cycle began.
-- `setModel` (`0x939da4`, vtable `+0x58`) rebuilds the joint table and sets flag 2 on every layer (`0x93a0a4`).
-  Installing an armor body calls it on the hunter (`0x289670`). That this causes a swap's forward jump is inference:
-  a correction keyed on the zeroed last root never triggered in walking swaps.
+- In the update an armor swap's part steps run, the walk layer enters the move pass with its root at zero. Its
+  last root is minus one step. The pass then moves the hunter by the root deep into the cycle plus one step. Normal
+  passes enter with root and last root equal. Source: Skin Loader move pass logs of 12 walking swaps.
+- What zeroes the root is inference: `setModel` (`0x939da4`, vtable `+0x58`) rebuilds the joint table and sets
+  flag 2 on every layer (`0x93a0a4`). Installing an armor body calls it on the hunter (`0x289670`).
 - One function runs the flag handler (`0x95123c`, called at `0x9511b0`) and then the move pass (through `0x951954`,
   called at `0x95122c`).
