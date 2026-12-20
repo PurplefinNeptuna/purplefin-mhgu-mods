@@ -23,8 +23,8 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r43 | PUBLISHED, GitHub release | Accepted on MHGU Recomp and Eden |
 | Purple-lib Tester | r23 | DEVELOPMENT, not for distribution | Runs on MHGU Recomp and Eden with Purple-lib r43 |
 | Shared Urgent Quests | r3 | DEVELOPMENT candidate (adds Special Permit and DE Apex Deviant clears) | Not run; r2 reported working for an Eden joiner |
-| Skin Loader | r216 | DEVELOPMENT candidate (up to 65,533 skins per kind) | Not run; r211 accepted on MHGU Recomp, solo |
-| Skin Loader API Test | r5 | DEVELOPMENT, local test client, never published | Not run; r4 accepted on MHGU Recomp |
+| Skin Loader | r216 | DEVELOPMENT candidate (up to 65,533 skins per kind) | Accepted on MHGU Recomp, solo |
+| Skin Loader API Test | r5 | DEVELOPMENT, local test client, never published | Accepted on MHGU Recomp |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
 | WishFinder (was Wishlist) | r163 | PUBLISHED, GitHub release (chains follow every upgrade; DE scan bounds from DE's code; skips logged) | Accepted on MHGU Recomp beside DE 6.0.0 (scan rebuilt; chains host-tested only); r162 accepted on MHGU Recomp with DE's Apex Deviants; r160 on Eden with DE 4.0.0 and 4.0.1. Needs Key Quest Markers r20+ |
 | WishFinder bridge for My Weapon Tree | r12 | DEVELOPMENT candidate (4000-slot box; manifest.json) | Not run; r11 on Eden with My Weapon Tree 0.67 and WishFinder r83 |
@@ -52,8 +52,8 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Purple-lib | `releases/r43/` | `r40-before-r41/` |
 | Purple-lib Tester | `candidates/r23/` | none |
 | Shared Urgent Quests | `candidates/r2/` | `r2-before-r3/` |
-| Skin Loader | `candidates/r211/` | `r208-before-r209/` |
-| Skin Loader API Test | `candidates/r4/` | none |
+| Skin Loader | `candidates/r216/` | `r208-before-r209/` |
+| Skin Loader API Test | `candidates/r5/` | none |
 | Village Quests in Hub | `candidates/r8/` | `r8-before-r9/` |
 | WishFinder | `releases/r163/` | `r162-before-r163/` |
 | WishFinder bridge for My Weapon Tree | `candidates/r11/` | `r11-before-r12/` |
