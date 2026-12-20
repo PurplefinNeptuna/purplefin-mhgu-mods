@@ -148,9 +148,11 @@ Read in the 1.4.0 main's code and checked against layer dumps of a walking hunte
   `0x0303`, plays from bank 3.
 - `0x957400(model, list, bank)` stores a motion list in bank slot `+0xf04 + bank * 4` (16 slots). It releases the
   old list and adds the new one, then writes 2 to the flags of each layer playing from that bank.
-- The motion update (`0x951250`) clears flag 2 and zeroes that layer's last root (`+0x560` from the model for
+- The flag handler (`0x95123c`) clears flag 2 and zeroes that layer's last root (`+0x560` from the model for
   layer 0) and current root (`+0x580`).
 - The move pass (`0x954a68`, called from `0x951a24`) adds each layer's current minus last root to `mPos`
   (`+0x40`, written at `0x955aa0`). After a reset it adds the whole root offset since the cycle began.
-- The hunter's all-done step for an armor change sets the banks again with the lists they hold (inference from
-  the flag appearing in that update; the caller is `0x28be98` or `0x28c3a4`, through hunter vtable `+0x148`).
+- `setModel` (`0x939da4`, vtable `+0x58`) rebuilds the joint table and sets flag 2 on every layer (`0x93a0a4`).
+  Installing an armor body calls it on the hunter (`0x289670`), so the next move pass adds the whole root offset.
+- One function runs the flag handler (`0x95123c`, called at `0x9511b0`) and then the move pass (through `0x951954`,
+  called at `0x95122c`).
