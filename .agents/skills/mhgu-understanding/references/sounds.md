@@ -170,5 +170,6 @@ Read from the request tables, the 15 hunter sound sequences (`pl_cmn`, `pl_wpNN`
 - `0x42f08(effect, resource, effect type)` finds records by effect type and the effect's ID at +0x1b4 (`0x41070`). A record plays only when its owner type equals the owner's byte +0x1052 (bytes).
 - For a hunter (owner type 0) the bank is the owner's entry +0xb: `0x4f0088` gives class 7, and `0x4ee190` takes that class to `0x4ee278`, which reads the entry (bytes).
 - Of all 291 such files in the RomFS, one record uses a hunter's voice bank: `cm001_000` (`shell/pl/com.arc`), effect ID 412, request 20, the 05rev clip.
+- Stock `m/vo/54.arc` holds the wave `m54_05rev` but no request 20, so that voice is silent there. The other 47 voices map 20 to their 05rev (RomFS).
 - Effect ID 412 also plays `pl_tatu_max` (722) from `snd_com_qst`. IDs 410 to 413 play `pl_tatu_loop`, `pl_tatu_up`, `pl_tatu_max` and `pl_tatu_end` (RomFS).
 - That ID 412 is the Valor state starting is inference from these names and a player's report. No run has logged it yet.
