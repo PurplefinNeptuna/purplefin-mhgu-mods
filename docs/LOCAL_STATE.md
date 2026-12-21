@@ -55,7 +55,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Skin Loader | `candidates/r216/` | `r208-before-r209/` |
 | Skin Loader API Test | `candidates/r5/` | none |
 | Village Quests in Hub | `candidates/r8/` | `r8-before-r9/` |
-| WishFinder | `releases/r163/` | `r162-before-r163/` |
+| WishFinder | `candidates/r163/` | `r163-before-r164/` |
 | WishFinder bridge for My Weapon Tree | `candidates/r11/` | `r11-before-r12/` |
 | World Sharpness Gauge | `releases/r71/` | `r70-before-r71/` |
 
