@@ -55,7 +55,16 @@ To find overlaps before a run, compare the addresses a foreign NRO passes to `fo
 
 ## Sites Forge itself owns
 
-Stock Forge 1.5.1 and 2.0.0 hook `0x3da8fc`, `0xb8692c`, `0x887810` and `0x88784c` plus its dynamic graphics bootstrap (Modern Weapon Controls `DEVELOPMENT.md`). Do not hook them. Damage Numbers holds `0x170968`, `0x9d6f8`, `0x2a87a8`, `0xb8909c`, `0x885844`, `0x16dd7c`, `0x16dc6c` and `0x178660`; chain on its entry hooks, never its interior taps.
+Stock Forge 1.5.1 and 2.0.0 hook `0x3da8fc`, `0xb8692c`, `0x887810` and `0x88784c` plus its dynamic graphics bootstrap (Modern Weapon Controls `DEVELOPMENT.md`). Do not hook them.
+
+## Hooking beside Damage Numbers
+
+Damage Numbers' nine entry hooks chain in either order. They observe around the original and always call it. Its start-up accepts another plugin's Forge hook already on them. Hook these entries freely, with a detour that calls the original:
+`0x170968`, `0x9d6f8`, `0x2a87a8`, `0xb8909c`, `0x885844`, `0x16dc6c`, `0x178660`, `0xa2664` and `0xaac54`.
+
+Only its two interior taps, `0x16dd7c` and `0x9978c`, need their exact 8 bytes. Never hook those two addresses: if another plugin hooks one first, Damage Numbers refuses to start. Hook the function's entry instead.
+
+Start-up compares only the 8 bytes at each site and the build ID (`hooks::compared` in its `src/hooks.rs`). Code next to a site, and functions it only calls, are free to hook or patch.
 
 ## On MHGURecomp
 

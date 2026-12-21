@@ -28,6 +28,7 @@ Sizers (slot 0xb0) give submenus only to lobby indices 4..11 and quest 4..5.
   - Open/close (0x18/0x1c) copy session `0x188ca48` +0x5d to +0x72.
 - **Row record** (0x50 bytes, on the caller's stack): +0 name `char*`, +4 kind, +8 u8 wrap, +0xa u16 min, +0xc u16 max, +0xe u8 label count, +0x10 sixteen `char*`.
   - The base redraw describes and reads get for every row (`0x5e65e0`, `0x5e660c`). It draws through the plain-string text setter. Kinds 0..4 take StartMenuMsg texts by value. Kind 8 shows `label[value]` when value <= 15 and value < count (`0x5e673c`), else a default text.
+  - A window with 0 rows has 0 pages, and the redraw then draws 8 rows (`0x5e63c0`). Give an empty page one row.
   - On the edited row both arrows show when wrap is set, else the left one while value != min and the right one while value != max (`0x5e67d0`..`0x5e6840`). A copy of the vtable with these slots replaced shows any rows (run).
 - **No disabled rows**: no slot or record field grays a row or refuses A. Slot 0x70 (page, row) only gates Left/Right in editing (`0x5e5df0`, `0x5e5ee4`; ForGame's `0x5e69b4` returns 1).
   - The redraw draws page row n into GUI instance `[3, 4, 5, 6, 9, 10, 11, 12][n]` (table `0x16256bc`, loaded at `0x5e6474`): the name as part 1 (`0x5e662c`), the value as part 2 (`0x5e67ac`). It sets no color.

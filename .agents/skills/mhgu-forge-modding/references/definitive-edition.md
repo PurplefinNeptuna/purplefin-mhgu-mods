@@ -47,7 +47,7 @@ WishFinder reads the table from the loaded `subsdk1` without a version ([its tab
 
 5.0.0 (tag `v5.0.0`, commit `5c5f062`) has 1037 IPS records; 4.1.1 has 1001 (both read from the installed IPS files).
 It writes `e28ff791` at `0x3ba900`, the second word of the category rebuild `0x3ba8fc` (`apex_free_pass`, `module/build.py`).
-That word is in Village Quests in Hub r8's hook site, so r8 refuses to start; r9 hooks the rebuild's board pass and a tap after its loop.
+That word is in Village Quests in Hub r8's hook site, so r8 refuses to start; r9 hooks the rebuild's board pass `0x3babf4` and a tap after its loop at `0x3babd8`.
 It replaces `0x142a38` and `0x142938` (sEquipBox empty-entry scans) and `0x199048` (item box total) with versions that read the size once (`module/equipbox.c`, `itembox.c`).
 WishFinder only calls those three, so its start-up check is unaffected.
 Its frenzy rows, guest adds and upgrades equal 4.0.2's; WishFinder's `tests/de_scan.py` passes on the installed 5.0.0 against `v5.0.0`.
@@ -102,7 +102,8 @@ Since 4.0.0 a record sits on `0x287fec` (`wyb_slot`, `module/build.py`). Modern 
 | Loaded quests (array size, loader cap, release loops) | `0x3b7d58`, `0x3b7d64`, `0x3b7e70`, `0x3b7f84`, `0x3b6300`, `0x3b65f0`, `0x3b659c` | 864 | 1024 |
 | Quests per star board (block size, getter stride, `board_put` strides and caps) | `0x3ba988`, `0x3ba994`, `0x3bc9c8`, `0x3bb3cc`..`0x3bb860` | 99 | 255 |
 
-A plugin that sizes a quest list or a board reads the immediate at its site, as Village Quests in Hub's `list_capacity` and WishFinder's `board_capacity` do. None of these sites lies in a window of ours. Its `build.py` also keeps `PLUGIN_CHECKED`, the windows of Key Quest Markers r18 and Damage Numbers r36, and refuses a hook or patched byte inside them.
+A plugin that sizes a quest list or a board reads the immediate at its site, as Village Quests in Hub's `list_capacity` and WishFinder's `board_capacity` do. None of these sites lies in a window of ours. Its `build.py` also keeps `PLUGIN_CHECKED`, the windows of Key Quest Markers r18 and Damage Numbers r36, and refuses a hook or patched byte of its own inside them.
+That is Definitive Edition's rule for itself. Damage Numbers compares only 8 bytes per hook site, so these windows are wider than it needs ([Hooking beside Damage Numbers](hooks-and-lifetimes.md#hooking-beside-damage-numbers)).
 
 ## What it adds
 

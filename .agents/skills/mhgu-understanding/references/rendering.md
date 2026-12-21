@@ -11,6 +11,7 @@ Offsets are main-relative, MHGU 1.4.0. Each fact names its source: bytes, a tran
 - On MHGU Recomp the entries are the host's own stubs; on Eden they point into the game's NVN driver code. Run (Recomp and Eden).
 - In gameplay the game draws only through `DrawArrays` (full-screen and 2D) and `DrawElementsBaseVertex` (models). It never calls the instanced, indirect or plain `DrawElements` entries, `BindUniformBuffers`, `BindTextures` or `UpdateUniformBuffer`. Run.
 - A texture handle's low 20 bits are its texture pool slot. `rTexture +0xd0` (`mpTexture`) points to an `nDraw::Texture`, whose word at +0x34 is that slot. Run: a skin's albedo slot is the one its draws bind.
+- The game hands out texture pool slots in rising order, up to at least 8417 (run). A tracker that follows fewer slots misses later textures.
 - Uniform buffer and vertex addresses are 32-bit CPU addresses on MHGU Recomp and 64-bit GPU addresses (unreadable) on Eden. Run.
 
 ## Shaders

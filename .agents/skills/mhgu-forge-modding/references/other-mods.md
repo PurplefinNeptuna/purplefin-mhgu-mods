@@ -26,6 +26,7 @@ No released source; read from their NROs, inis, logs and our runs.
   - Its ini (`katsmithy.ini` in the save folder) keeps `nav_direct`, `upgrade_direct`, `hide_locked`, `owned_icons`, `rotstick = 1` (right stick axis rotates the preview; the click is free).
   - It borrows a weapon id for one frame for the preview, so read its node from `forge_onUpdate` and require the same value twice.
   - When it asks WishFinder for a route, the kind (0 forge, 1 upgrade) is its own choice for the exact node the player is on. The steps below it come from `weapon_step`, so no `upgrade_step` call is needed.
+  - KatSmithy 1.5.0 calls WishFinder's API slot +0x38 for any version above 8 (`katsmithy.nro` `0x6b3ac`). Raise that API version only with a new table entry: version 9 without one crashed it.
   - Our bridge read two bss words and hooked its `ImDrawList_AddRectFilled` GOT slot for one pinned build. It is retired, since KatSmithy 8f93b and later call WishFinder themselves; see `mods/wishfinder-katsmithy-bridge/DEVELOPMENT.md` (in Git at `2888d72`).
 
 Source: [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md), [World Sharpness Gauge](../../../../mods/world-sharpness-gauge/docs/worked/sharpness-gauge.md).
@@ -47,6 +48,7 @@ Replaces weapon crafting, upgrades and armor crafting. It hooks the smithy updat
 - It hooks both World Sharpness Gauge sharpness functions, `0x29cdfc` and `0x2ad288`. The gauge drew normally beside it.
 - Damage Numbers' hooks sit next to its own (`0x9d67c` ends at `0x9d6f8`) without overlap, and the numbers showed in a quest with Magnet Spike.
 - It saves its own JSON in the save folder and imports no mutex call, so it writes without the game's save lock.
+- It packs its weapon data into bits 1..31 of the hunter data's `mAttr` on every send (`0x3eba4` in `mhgu-sdk.nro`). Do not tag those bits beside it.
 
 Source: its NROs, `recomplog.txt` of that run, [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md#the-mhgu-sdk).
 
@@ -74,7 +76,7 @@ Source: [WishFinder and other mods](../../../../mods/wishfinder/docs/worked/wish
 
 ## What KatSmithy and My Weapon Tree showed about smithy data
 
-All 700 material groups KatSmithy logged in `work/wishfinder/runs/r10-recomp-2026-11-07.txt` (tables 03, 04, 06, 07, 08, 10, 12, 13) equal a create row's four items exactly. They are 163 distinct rows (`work/wishfinder-katsmithy-bridge/rise_vs_wcd.py`). The 2026-11-09 log has 25 distinct groups, and `work/wishfinder-katsmithy-bridge/rise_vs_path.py` reproduces this count:
+All 700 material groups KatSmithy logged in `work/wishfinder/runs/r10-recomp-2026-11-07.txt` (tables 03, 04, 06, 07, 08, 10, 12, 13) equal a create row's four items exactly. They are 163 distinct rows. The 2026-11-09 log has 25 distinct groups. The scripts that compared them are lost; rerun the comparison before relying on a count:
 
 - 22 equal the matching row of `work/wishfinder/inputs/weaponPath.bin` at the number and level named.
 - 2 equal that number's create row at its own level.

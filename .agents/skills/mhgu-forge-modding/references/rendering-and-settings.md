@@ -38,7 +38,7 @@ Forge 1.5.1 has no draw hooks. Skin Loader swaps entries of the game's NVN funct
   samples undefined coordinates. A rebuilt fragment program must keep every channel it fetches in use. Source:
   Skin Loader r80 run and ShaderTools.
 
-Worked example: [Skin Loader: Keep skin colors](../../../mods/skin-loader/docs/worked/skin-loader-color.md).
+Worked example: [Skin Loader: Keep skin colors](../../../../mods/skin-loader/docs/worked/skin-loader-color.md).
 
 ## Assets and context replacement
 
