@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current version: **6.0.0** (tag `v6.0.0`, commit `ff4f99f`, source in `references/MHGU-Definitive-Edition/`, installed files in `/mnt/storage2/Programs/MHGU-DE/mod/`). Eden's `MHGUDE` load folder may still hold an older release; its `mhgu-de-install.json` names it. Other versions write other words, so never carry a site or count across versions.
+Current release: **6.0.1** (tag `v6.0.1`, commit `f7ba60e`, source in `references/MHGU-Definitive-Edition/`). Pre-releases 6.1.0-pre.1 and 6.1.0-pre.2 follow it (section below). The installed files in `/mnt/storage2/Programs/MHGU-DE/mod/` are 6.0.0. Each load folder's `mhgu-de-install.json` names its release. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -70,6 +70,26 @@ New code that runs beside ours:
 - The result screen and the network manager get a copied vtable (`module/resultskip.c`, `module/itembox.c`), so a check against `0x175332c` or `0x1745274` fails. None of our mods compares either.
 - `0x27c354`, the hunter's update, is hooked at its entry. Skin Loader's face tap at `0x27c394` and its window from `0x27c374` are untouched.
 - A lobby member's changed gear is swapped in place or the hunter is rebuilt with `0x27697c`, only while `sVillage+0x3d1` is set. Multiplayer Roaming reads the unit slot afresh each update, so it keeps no stale pointer (inference, not run).
+
+6.0.1 (tag `v6.0.1`) has 1176 IPS records, read from its update zip.
+It adds `0xe25538` (`em032_01_parts`) and drops `0x24588c`, `0x247b2c` and `0x554da4` (Hunter's Notes talk loops and unlock check).
+Its other changes are new jump immediates at sites it already patched. The smithy word stays `e3005c96`.
+WishFinder's `tests/de_scan.py` passes on 6.0.0's files with 6.0.1's update over them, against `v6.0.1`: 159 quests, 4 guest adds, 3 upgrades and 145 frenzy rows.
+
+### 6.1.0 pre-releases
+
+6.1.0-pre.1 (tag `v6.1.0-pre.1`) has 6.0.1's 1176 sites; only 16 data words moved.
+6.1.0-pre.2 (tag `v6.1.0-pre.2`) has 1337 records: 161 new sites and 190 changed words, none dropped.
+Both IPS files and `subsdk1` were read from the release's update zips.
+No new or changed record falls in a 32-byte window or hook site named in our mods' sources.
+Changes that reach our mods:
+
+- **Quest table layout.** `port_monster` loses `quest_slots[12]` (`module/port.h`), so each entry is 48 bytes shorter and every field after `quests` moves. WishFinder's `de_scan` finds no table on either pre-release and falls back to 3.1.1's 51 quests.
+- **Quest list.** Every ported quest is appended to `quest_group` from index 1509; no GU DUMMY entry is renamed any more. `port_boards` holds up to 511 rows, up from 255.
+- **200 My Sets (pre.2).** Everything in `sEquipBox` from the Palico sets (+0x3f58c) up moves by 0x5654 (`MYSET_SHIFT`, `module/build.py`). The boot size at `0x3d9270` becomes 0x78e7c (`e3080e7c`). WishFinder and the WishFinder MWT bridge accept only 0x73828 there, so they read 2000 records, not 4000. A hook at `0x714c3c` gives the set list 200 sets, or 40 where the save pair is blocked.
+- **HUD vtable copy (pre.2).** `0x6656d4`, uUIHud's vptr store, gives the HUD a copied vtable (`module/melody_hud.c`). The horn melody list takes HUD slot 0x15, and `0x6667dc` hides it at quest end. None of our mods compares that vtable or uses that slot.
+- **HD arcs (pre.2).** `0x152a7c`, in GU's arc request `0x1529a8`, loads `<path>_hd` while an HD texture mod is installed (`module/hd.c`). Skin Loader's preloads call `sResource` create themselves, so they never take that path.
+- **Item Box Palico Board (pre.2).** `0x28dc90` (the village interact dispatcher) and `0x73723c` (`uUILobbyHud_vt9`) add a prompt row.
 
 Since 4.0.0 a record sits on `0x287fec` (`wyb_slot`, `module/build.py`). Modern Weapon Controls r15 compares 64 bytes there at start, so it stays off beside 4.0.0 and later. r16 compares only its hook sites and the build ID, and runs beside 6.0.0 (MHGURecomp).
 
