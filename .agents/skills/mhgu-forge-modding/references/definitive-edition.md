@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current release: **6.0.1** (tag `v6.0.1`, commit `f7ba60e`, source in `references/MHGU-Definitive-Edition/`). Pre-releases 6.1.0-pre.1 and 6.1.0-pre.2 follow it (section below). The installed files in `/mnt/storage2/Programs/MHGU-DE/mod/` are 6.0.1. Each load folder's `mhgu-de-install.json` names its release. Other versions write other words, so never carry a site or count across versions.
+Current release: **6.0.1** (tag `v6.0.1`, commit `f7ba60e`, source in `references/MHGU-Definitive-Edition/`). Pre-releases 6.1.0-pre.1 and 6.1.0-pre.2 follow it (section below). The installed files in `/mnt/storage2/Programs/MHGU-DE/mod/` are 6.1.0-pre.2. Each load folder's `mhgu-de-install.json` names its release. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -80,11 +80,11 @@ WishFinder's `tests/de_scan.py` passes on the installed 6.0.1 against `v6.0.1`: 
 
 6.1.0-pre.1 (tag `v6.1.0-pre.1`) has 6.0.1's 1176 sites; only 16 data words moved.
 6.1.0-pre.2 (tag `v6.1.0-pre.2`) has 1337 records: 161 new sites and 190 changed words, none dropped.
-Both IPS files and `subsdk1` were read from the release's update zips.
+Both IPS files and `subsdk1` were read from the release's update zips; pre.2's equal the installed files.
 No new or changed record falls in a 32-byte window or hook site named in our mods' sources.
 Changes that reach our mods:
 
-- **Quest table layout.** `port_monster` loses `quest_slots[12]` (`module/port.h`), so each entry is 48 bytes shorter and every field after `quests` moves. WishFinder's `de_scan` finds no table on either pre-release and falls back to 3.1.1's 51 quests.
+- **Quest table layout.** `port_monster` loses `quest_slots[12]` (`module/port.h`), so each entry is 48 bytes shorter and every field after `quests` moves. WishFinder's `de_scan` finds no table on either pre-release (`tests/de_scan.py` on the installed pre.2) and falls back to 3.1.1's 51 quests.
 - **Quest list.** Every ported quest is appended to `quest_group` from index 1509; no GU DUMMY entry is renamed any more. `port_boards` holds up to 511 rows, up from 255.
 - **200 My Sets (pre.2).** Everything in `sEquipBox` from the Palico sets (+0x3f58c) up moves by 0x5654 (`MYSET_SHIFT`, `module/build.py`). The boot size at `0x3d9270` becomes 0x78e7c (`e3080e7c`). WishFinder and the WishFinder MWT bridge accept only 0x73828 there, so they read 2000 records, not 4000. A hook at `0x714c3c` gives the set list 200 sets, or 40 where the save pair is blocked.
 - **HUD vtable copy (pre.2).** `0x6656d4`, uUIHud's vptr store, gives the HUD a copied vtable (`module/melody_hud.c`). The horn melody list takes HUD slot 0x15, and `0x6667dc` hides it at quest end. None of our mods compares that vtable or uses that slot.
