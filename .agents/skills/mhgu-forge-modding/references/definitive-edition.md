@@ -1,6 +1,6 @@
 # MHGU Definitive Edition
 
-Current release: **6.0.1** (tag `v6.0.1`, commit `f7ba60e`, source in `references/MHGU-Definitive-Edition/`). Pre-releases 6.1.0-pre.1 and 6.1.0-pre.2 follow it (section below). The installed files in `/mnt/storage2/Programs/MHGU-DE/mod/` are 6.0.0. Each load folder's `mhgu-de-install.json` names its release. Other versions write other words, so never carry a site or count across versions.
+Current release: **6.0.1** (tag `v6.0.1`, commit `f7ba60e`, source in `references/MHGU-Definitive-Edition/`). Pre-releases 6.1.0-pre.1 and 6.1.0-pre.2 follow it (section below). The installed files in `/mnt/storage2/Programs/MHGU-DE/mod/` are 6.0.1. Each load folder's `mhgu-de-install.json` names its release. Other versions write other words, so never carry a site or count across versions.
 
 ## What it patches
 
@@ -74,7 +74,7 @@ New code that runs beside ours:
 6.0.1 (tag `v6.0.1`) has 1176 IPS records, read from its update zip.
 It adds `0xe25538` (`em032_01_parts`) and drops `0x24588c`, `0x247b2c` and `0x554da4` (Hunter's Notes talk loops and unlock check).
 Its other changes are new jump immediates at sites it already patched. The smithy word stays `e3005c96`.
-WishFinder's `tests/de_scan.py` passes on 6.0.0's files with 6.0.1's update over them, against `v6.0.1`: 159 quests, 4 guest adds, 3 upgrades and 145 frenzy rows.
+WishFinder's `tests/de_scan.py` passes on the installed 6.0.1 against `v6.0.1`: 159 quests, 4 guest adds, 3 upgrades and 145 frenzy rows.
 
 ### 6.1.0 pre-releases
 
