@@ -88,8 +88,8 @@ Hunter +0x32d8 holds the state of the meat.
 
 | Number | Motion | When |
 | --- | --- | --- |
-| 2, 3, 9, 10 (`0x2c28c0`) | 2007 or 2174, the flex | Quest finished (inference) |
-| 4 (`0x2c2af4`) | 2203, down on all fours | Quest failed (inference) |
+| 2, 3, 9, 10 (`0x2c28c0`) | 2007 or 2174, the flex | Quest finished (2: run; the others: inference) |
+| 4 (`0x2c2af4`) | 2203, down on all fours | Quest failed (inference). Failing by a third faint doesn't play it: the hunter stays in 256:0 (run) |
 | 5 (`0x2c2bb8`) | 21, then 5 | Quest abandoned (the tester) |
 | 6 (`0x2c2dcc`) | 1010 | Falls on the face. When is open |
 | 8 (`0x2c2f08`) | Unread | Not named |

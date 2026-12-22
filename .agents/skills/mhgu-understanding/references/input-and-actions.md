@@ -108,6 +108,27 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
   - Bit 22 is confusion, which reverses movement: set while the u32 at +0x28b8 is above 0 (`0x2f5478`, `0x29f65c`). The applier `0x2f4120` stores 1 there and min(pending s16 +0x3248 × 60, 2400) as f32 frames at +0x28bc (bytes). A run showed the reversed input.
   - Bit 0 is poison: the summary starts with it while the s16 at +0x288c is above 0 (`0x29ee38`). Bit 18 or 23 replaces it when vtable +0x25c answers for flag 0x10000 or 0x10000000 (`0x29ee4c`); either one doubles the drain (bytes). The game has three poison levels (the tester).
   - Poison's s16 +0x288c counts seconds. The tick `0x2a4a20` lowers it each time the f32 at +0x2890 runs out of its 60 frames. Each time the f32 damage timer at +0x2894 runs out, it drains health through `0x2f4930`, and `0x2f5170` sets the timer again (bytes).
+- **Buff and bad-state fields** (bytes). A run confirmed every bit but Armorskin's Mega level, the defense songs and bit 19. A level is an s8 and a timer is f32 frames, unless stated. "High" is the word at +0x2844.
+
+| State | Field | Summary bit | Source |
+| --- | --- | --- | --- |
+| Demondrug | Level +0x2800, 5 (Mega 7) | 4 | `0x301e64` |
+| Armorskin | Level +0x2801, 15 (Mega 25) times a tuning value | 5 | `0x301ee8` |
+| Hot Drink, Cool Drink | Timers +0x2880, +0x287c | 10, 9 | `0x2a6d84`, `0x2a6dc0` |
+| Dash Juice, Psychoserum | Timers +0x2904, +0x2908 | None | `0x2a70d0`, `0x3021cc` |
+| Horn attack song | Level +0x2810 (5, 10 or 15), timer +0x2814 | High 15 | `0x302024` |
+| Horn defense songs | Levels +0x2811, +0x2812; timers +0x2818, +0x281c | High 16, 17 | `0x302098`, `0x30210c` |
+| Water, thunder, ice, dragon | Bits 2, 4, 6, 8 of +0x2850; timers +0x28f4, +0x28f8, +0x28fc, +0x2900 | None | `0x2f331c` |
+| Bleeding | Level +0x29b8, timer +0x29bc | 31 | `0x2f3d28` |
+| Blast | u16 amount +0x28e0, u8 +0x28e8, timer +0x28e4 | None | `0x2f3af8`, `0x2a515c` |
+| Defense down | Timer +0x28c8; a stronger kind at +0x28cc | 6, 19 | `0x2f3084` |
+| Bubbles | u32 +0x2934 | 20 | `0x2ef7fc` |
+| SP state | Timer +0x2b14, u8 level +0x32e9 | High 14; the level sets high 19 to 21 | `0x2af7c0`, `0x29f664`; `0x278dd8` gives it to hunters near an SP Art (bytes) |
+
+- **Binds** (run). Four kinds share the Bind skill (15). The tester saw snow for 64:39, mud for 64:53, bubbles for 64:102 and perhaps bone for 64:121. Their bits are 7, 8, 21 and high 0.
+- **Hunter Arts** (bytes; a run confirmed the fill). The three gauges are s16 at +0x2758 and their maximums s16 at +0x275e. `0x2a2720(hunter, s32)` adds to all three. `0x2ac4bc(hunter)` fires an Art: it empties the gauge of the slot at +0x2754, then sets that slot to 3, for none. Polling the slot misses it.
+- **Area effects** (bytes). `0x277a1c(sUnit, effect, value, source, flags)` applies an effect to every hunter in the source's area through `0x2aeea0(hunter, effect, value, source)`. Items (`0x2fafc4`) and the network receiver (`0x21c75c`) call it. So do `0x46cce0` and `0x47df3c`, which look like companion code (inference).
+- **Mounting** (run, two mounts). 1:53 is the grab, 16:803 to 16:805 the stabs, 1:50 holding on, and 1:69 the topple.
 - **Item use** (bytes). `0x2e04d4` is the get-item for gathering, not item use. The hunter's command function `0x2e9d54` stores a chosen item at +0x2520 (`0x2ea238`) and sets bit 4 of +0x2500.
   - The item's action comes from vtable slot 0x5b8, `0x2f80f8(hunter, &category, &number, ..., item)` in `uPlayerQuest00`.
   - It writes category 128 while held by a monster, otherwise category 1. The numbers are all below 1000:

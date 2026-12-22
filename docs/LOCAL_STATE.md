@@ -13,7 +13,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Mod | Current | Status | Runtime |
 | --- | --- | --- | --- |
 | Damage Numbers | r60 | DEVELOPMENT candidate (probe: game GUI numbers; Classic in the game's font) | Not run; r58 ran too big without outline; r51 accepted |
-| Hunter Debug | r6 | DEVELOPMENT test tool, not for distribution (drowsy, hungry, low health rows) | New rows ran on MHGU Recomp; r5's rows on MHGU Recomp and Android |
+| Hunter Debug | r7 | DEVELOPMENT test tool, not for distribution (buff, blight, bind and Hunter Arts rows) | New rows ran on MHGU Recomp |
 | ImGui Meter | r4 | DEVELOPMENT | NOT RUN; r3 cut Eden to 37 fps (r1 ran on MHGU Recomp, unitemized) |
 | Key Quest Markers | r36 | PUBLISHED, GitHub release | MHGU Recomp and Eden |
 | Lock-on Target | r7 | PUBLISHED, GitHub release (start-up checks only the build ID and hook sites) | Accepted on MHGU Recomp beside the MHGU SDK |
@@ -23,7 +23,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r43 | PUBLISHED, GitHub release | Accepted on MHGU Recomp and Eden |
 | Purple-lib Tester | r23 | DEVELOPMENT, not for distribution | Runs on MHGU Recomp and Eden with Purple-lib r43 |
 | Shared Urgent Quests | r3 | DEVELOPMENT candidate (adds Special Permit and DE Apex Deviant clears) | Not run; r2 reported working for an Eden joiner |
-| Skin Loader | r231 | DEVELOPMENT candidate (400% volume, four new voice events, + names) | Accepted on MHGU Recomp, solo |
+| Skin Loader | r232 | DEVELOPMENT, packaged (TTF fonts, 19 voice events) | Not run; r231 accepted on MHGU Recomp, solo |
 | Skin Loader API Test | r7 | DEVELOPMENT, local test client, never published | Not run; r5 accepted on MHGU Recomp |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
 | WishFinder (was Wishlist) | r164 | DEVELOPMENT candidate (reads DE 6.1.0's quest table and box) | Not run; r163 PUBLISHED and accepted on MHGU Recomp beside DE 6.0.0. Needs Key Quest Markers r20+ |
