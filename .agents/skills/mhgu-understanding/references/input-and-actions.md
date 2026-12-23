@@ -123,7 +123,7 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 | Blast | u16 amount +0x28e0, u8 +0x28e8, timer +0x28e4 | None | `0x2f3af8`, `0x2a515c` |
 | Defense down | Timer +0x28c8; a stronger kind at +0x28cc | 6, 19 | `0x2f3084` |
 | Bubbles | u32 +0x2934 | 20 | `0x2ef7fc` |
-| SP state | Timer +0x2b14, u8 level +0x32e9 | High 14; the level sets high 19 to 21 | `0x2af7c0`, `0x29f664`; `0x278dd8` gives it to hunters near an SP Art (bytes) |
+| SP state | Timer +0x2b14, u8 level +0x32e9, Arts gauge tick timer +0x2b1c | High 14; the level sets high 19 to 21 | `0x2af7c0`, `0x29f664`, tick `0x29e598`; `0x278dd8` gives it to hunters near an SP Art (bytes) |
 
 - **Binds** (run). Four kinds share the Bind skill (15). The tester saw snow for 64:39, mud for 64:53, bubbles for 64:102 and perhaps bone for 64:121. Their bits are 7, 8, 21 and high 0.
 - **Hunter Arts** (bytes; a run confirmed the fill). The three gauges are s16 at +0x2758 and their maximums s16 at +0x275e. `0x2a2720(hunter, s32)` adds to all three. `0x2ac4bc(hunter)` fires an Art: it empties the gauge of the slot at +0x2754, then sets that slot to 3, for none. Polling the slot misses it.
