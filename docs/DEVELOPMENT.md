@@ -305,7 +305,8 @@ These rules are the user's, from corrections to the Skin Loader README. They hol
   formats, unless the player must act on it.
 - State facts, not suggestions: "the skin loads whatever its folder is called", not "you can
   rename the folder". Offer an action only as a step the player needs.
-- Name only released versions (READY_TO_DISTRIBUTE or PUBLISHED) of the mod and its requirements.
+- Name only versions posted online, including requirements. Local approval alone does not count.
+  Check each version in shipped text against publication evidence. Omit version numbers from ZIP names in prose.
 - Use a word for one thing only: "version" is not both a release and a variant.
 - After any README change, run the humanizer over the whole README, not only the edited
   paragraph, and show the user the final text.

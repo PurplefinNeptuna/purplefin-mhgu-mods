@@ -29,7 +29,7 @@ At `forge_onInit` every plugin is already loaded, so look another plugin up then
 
 A guard checks only what the plugin's own writes depend on. A wider check refuses whenever another plugin hooks nearby code, so it makes every later mod incompatible.
 
-- **Once, before any hook:** the program and the 1.4.0 build ID (the GNU note at main+0x172e52c). That proves every offset the plugin calls or reads.
+- **Once, before any hook:** the program and the 1.4.0 build ID (the GNU note at main+0x172e52c). This identifies the target build. Verify offsets offline against the original bytes.
 - **Each hook site:** the 8 bytes the hook replaces, and nothing around them.
 - **Never:** bytes of a function the plugin only calls, or code before or after a site.
 - **A value the code depends on** (an immediate Definitive Edition changes, a stride, a literal): read and check it where it is used. When it differs, that feature stays off.

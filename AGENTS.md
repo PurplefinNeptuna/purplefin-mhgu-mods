@@ -2,7 +2,9 @@
 
 Host: Linux; the user's interactive shell is fish. MHGU Switch title ID is
 0100770008DD8000, game 1.4.0. No automated in-game suite exists.
-Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs:
+Start with README.md and docs/LOCAL_STATE.md. Choose a task below.
+These workspace rules take priority over old memory, examples and skill shortcuts.
+Use the source for behavior, DISTRIBUTION.json for delivery and run logs for runtime claims.
 
 | Task | Read |
 | --- | --- |
@@ -10,7 +12,9 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 | Forge plugin code, hooks, ABI, NRO builds, GUI insertion, ImGui, input/keybinds, reading game files, host differences (Recomp, gu-native) | `.agents/skills/mhgu-forge-modding/SKILL.md` (step-by-step: its `references/playbooks.md`) |
 | A mod's settings in the game's Options (Mod Options) or topics in the game's help | `mods/purple-lib/API.md`; copy from Purple-lib Tester (every feature) and Please do Better (a shipping mod's page); rules in forge-modding `references/plugin-apis.md`, "A library that calls its clients" |
 | Game code, Ghidra/DTI, resources, IDs, native GUI research, menus and screens | `.agents/skills/mhgu-understanding/SKILL.md` (step-by-step: its `references/research-playbook.md`). It holds only what the game does |
-| How one of our mods works, or building something like it | "How each mod works" in the forge-modding `SKILL.md` (each mod's `docs/worked/`); a game window on another screen or in a quest: `references/gui-screen-reuse.md` |
+| Understand or reuse a mod | [How each mod works](.agents/skills/mhgu-forge-modding/SKILL.md#how-each-mod-works). Follow its row to the implementation. |
+| Investigate a runtime failure | Read "Runtime evidence" below, then [P3](.agents/skills/mhgu-forge-modding/references/playbooks.md#p3-diagnose-a-user-report) before P2. |
+| Cut a showcase video | [Showcase](.agents/skills/mhgu-forge-modding/references/playbooks-release.md#showcase) |
 | Toolbox (START_TOOLS.sh, scripts/tool.sh), Ghidra, ARC/GMD/Kuriimu2, models | docs/TOOLS.md |
 | HD Project resources, merge order, ownership | mods/hd-project/README.md |
 | User-facing prose (READMEs, guides) | `.agents/skills/humanizer/SKILL.md` and the release README standard in docs/DEVELOPMENT.md |
@@ -192,8 +196,8 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
   work through "New plugin: definition of done" in docs/DEVELOPMENT.md.
 - **Ask before a public contract changes.** An API version number, a table layout or an exported
   behavior other mods read changes only after the user says yes in chat. A step inside a plan they
-  approved is not that yes: such a step waits for it, and the report names it as the blocker. After a crash report, explain the cause and propose the fix before
-  building or committing it.
+  approved is not that yes. Check how each known client handles the change before asking.
+  Report the missing approval as a blocker.
 - **Check the premise in the data first.** Before planning or implementing a feature about game
   content, compute the set it would affect from RomFS, the main executable or a save, then report
   its size and examples before any code.
@@ -235,7 +239,7 @@ Start with README.md and docs/LOCAL_STATE.md, then read only what the task needs
 - **Skin zips.** After the tester accepts a skin build, run `python3 work/atelier-resleriana/zip_skins.py`.
   The tester plays on MHGU Recomp: read its `recomplog.txt`. New Atelier skins follow
   `work/atelier-resleriana-jp/SKIN_GUIDE.md`.
-- **Batch jobs.** Use about 10 to 12 jobs on this 16-core machine, then rerun failures alone.
+- **Batch jobs.** Check CPU count and free memory. Aim for 10 to 12 jobs here, then rerun failures alone.
 - **Modern Weapon Controls is private.** Report its conflicts with other mods, but propose no fix unless asked.
 - **Purple-lib Tester stays.** Never remove or promote it. Update it with each Purple-lib API change.
 - **KatSmithy.** Its forge or upgrade choice covers only the exact node; chains come from WishFinder's
@@ -254,7 +258,7 @@ describe the project as it is now, not how it got here.
 | --- | --- |
 | Current state, commands, files, open items of one mod | `mods/NAME/DEVELOPMENT.md` |
 | What the game does, found by any mod | The matching `mhgu-understanding` reference, with no mod named; its source in forge-modding `references/knowledge-sources.md` |
-| How a mod works, hooks and designs | Its page in `mods/NAME/docs/worked/`, listed in forge-modding `SKILL.md` |
+| How a mod works | Put the reusable mechanism in the Forge skill's mod row. Link detailed hooks and designs in `mods/NAME/docs/worked/` or the local tool's own documentation. |
 | A refuted approach | One line in that file's "Do not" list: what not to do and why |
 | Run results: hashes, log counts, tester quotes | `mods/NAME/EVIDENCE.json` |
 | Tester steps and log-line meanings, current version only | `mods/NAME/TESTING.md` |
@@ -298,6 +302,13 @@ repeated as the first section heading. Split a long sentence into short ones, a 
 into a chain of clauses.
 
 ## Runtime evidence
+
+**Prove the cause before proposing or building a fix.** Quote run log values for each link,
+including the writer, update, value and exact condition the fix would test.
+Check that condition against the recorded values. Static research tells you what to log.
+Mark missing links "unproven" in chat and propose a diagnostic that covers them.
+Ask before starting that build. After a crash, explain the proven cause and proposed fix.
+Wait for explicit approval before building or committing the fix.
 
 Paths for RomFS, the library, each emulator's mods, logs and saves, and what each `run.sh`
 copies, are in docs/LOCAL_STATE.md, "Emulators and runtime paths". Never symlink an emulator save.

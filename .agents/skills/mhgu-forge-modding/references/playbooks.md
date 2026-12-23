@@ -31,16 +31,20 @@ Every playbook ends with the same rules: commit locally only after the full chec
 8. **Test.** Add host tests in `tests/`, then from the mod folder: `./build.sh test --host`, `./build.sh test`, `./build.sh verify`.
 9. **Write the README** with the release README standard in `docs/DEVELOPMENT.md` (Requirements, Installation, Usage, Update and removal). Run it through the humanizer skill. Candidate ZIPs ship this README.
 10. **Register the candidate** in `DISTRIBUTION.json`: `version`, `package_name`, `archive` = `NAME-rN-candidate.zip`, `candidate` = `build/NAME/candidates/rN/delivery`, `candidate_builder` = `scripts/build.py`, and a `gamebanana` record (copy the shape from another mod; fill AI disclosure truthfully). Status stays `DEVELOPMENT`.
+   Before packaging, run `python3 scripts/code_rules.py --repo mods/NAME FILES` on changed source files.
 11. **Package and check.** `python3 scripts/mod_distribution.py package NAME`, then `python3 scripts/mod_distribution.py check`. Both must pass.
 12. **Commit** (see [Finish](playbooks-release.md#finish-every-playbook)) and report with the [report template](playbooks-release.md#report-template).
 
 ## P2 Change a mod's behavior
 
 1. Read `mods/NAME/AGENTS.md`, `DEVELOPMENT.md` and `DISTRIBUTION.json`. Note the current version and status.
+   For a reported failure, finish [P3](#p3-diagnose-a-user-report) first.
+   For content changes, measure and report affected rows and examples before coding.
+   Read known clients and get explicit approval for any public contract change before starting.
 2. **Choose the version.** A runtime change needs a new version when the current one is released, was handed to the tester, or was already packaged. Only an unpackaged DEVELOPMENT version takes more changes. The candidate guard refuses the rest.
    - The user asking for this change is the yes for its version. Ask first only when the version would hold work they did not ask for, such as a diagnostic build.
 3. **Start it.** With the mod repo clean, run `python3 scripts/mod_lifecycle.py start NAME --reason TEXT` and commit that alone. It archives a READY release by move into `backups/accepted/NAME/` and moves `DISTRIBUTION.json`, `mod.json`, `scripts/paths.py` and `manifest.json` to `rNEW`. Never copy, bump or archive these by hand.
-4. **Fix what `start` prints.** It lists the lines still naming `rOLD`: typically the plugin label in `forge_onLoad`, the startup log line, tests that assert the label, and `README.md`. Keep lines about `rOLD` itself, and leave dated records in EVIDENCE.json alone.
+4. **Fix what `start` prints.** It lists the lines still naming `rOLD`: typically the plugin label in `forge_onLoad`, the startup log line, tests that assert the label, and internal documentation. Keep lines about `rOLD` itself, and leave dated records in EVIDENCE.json alone. Keep unpublished versions out of player text.
    - If this version removes a feature, control or mode, also grep its words in `src/`, `core/src/` and log strings, and fix every comment, name and message that still describes it.
 5. Make the change. If it needs a new hook, use [P4](#p4-add-a-native-hook). Add or update a host test that fails without your change.
    - **One structural change per candidate.** If you have two fixes, ship the one the last run proved and hold the other. When a packaged candidate has not been run yet, the next version supersedes it instead of building on its result. Tell the user which one to run.
@@ -49,12 +53,15 @@ Every playbook ends with the same rules: commit locally only after the full chec
 6. From the mod folder: `./build.sh build`, `./build.sh test`, `./build.sh verify`.
 7. Update `DISTRIBUTION.json` `reason` and evidence summary, `DEVELOPMENT.md` (replace the one current-state paragraph at the top, correct the facts in their sections, and add any refuted approach to "Do not". No run logs), and the mod's `docs/LOCAL_STATE.md` row: version, status, run state and path, with no hashes. Hashes are in each build's `SHA256SUMS`, and dated run results in `EVIDENCE.json`. Say `Gameplay NOT RUN`.
 8. **Review the premise before asking for a run.** Re-read what this version assumes against the decompile or bytes, and against the tester's own words. If it fails, withdraw the candidate and say why; this has saved whole runs.
+   Run `python3 scripts/code_rules.py --repo mods/NAME FILES` on changed source files before packaging.
 9. `python3 scripts/mod_distribution.py package NAME`, then `... check`.
 10. Commit and report.
 
 ## P3 Diagnose a user report
 
-Do not change code until step 5.
+Follow [Runtime evidence](../../../../AGENTS.md#runtime-evidence). Do not change code until step 5 or an approved diagnostic.
+Before proposing a fix, quote each causal link and evaluate the proposed trigger on logged values.
+If any link is unproven, go to step 6.
 
 1. **Which run?** Ask or determine: emulator (Eden, Ryujinx, MHGURecomp, real Switch), date/time, which mod version they think they ran.
 2. **Read the newest log**, not an old one: Eden `~/.local/share/eden/log/eden_log.txt`; Ryubing 1.3.3 `/mnt/storage2/Programs/Ryubing-1.3.3/app/portable/Logs/` (newest file; Ryujinx-Nextendo counts as a superset, so test on Ryubing); MHGURecomp `/mnt/storage2/Programs/MHGURecomp/recomplog.txt` (its `run.sh` replaces it each launch).
@@ -71,14 +78,16 @@ Do not change code until step 5.
    8. Survives menu and scene changes.
    9. Settings persist after restart. Compare with the known failures table in diagnostics.md.
    - **Check the gate against the log.** When a validation gate fails, open its code and list every assumption it makes (which node is whose parent, child or sibling; field meanings; sizes). For each one, find the logged value that confirms or refutes it. Write refuted assumptions into the research notes as refuted *before* changing code. Then grep the mod's code comments, DEVELOPMENT.md and README for the refuted claim and fix them in the same change. The mod's own tree and sample lines often already answer the question.
-   - **Log says it worked, the user saw no change?** The log measures the wrong thing, or the run never reached values where the effect shows. Find what it misses before writing code; never explain the report away. A forced-value candidate settles it (SKILL.md, Common mistakes).
-   - **Same build, new gate later in the run** (for example after a quest ends) means a stale pointer, not a new layout. Find where the object is destroyed and clear the capture there.
+   - **Positive log, no visible change?** Trace what the log misses. Ask before building a forced-value diagnostic.
+   - **Late gate failure?** Treat a stale pointer as unproven. Check logged capture, destruction and reuse before concluding.
    - **Two candidates in a row failed on validation gates?** Stop building candidates. Never relax, delete or redefine a gate so the next build gets further: a gate that fails on live data means the model behind it is wrong. Go back to static research (decompiled code, original bytes), and report the blocker if that research cannot settle it.
-   - **Two candidates in a row with no visible effect?** This counts as two gate failures, even when every logged gate passed. Stop and go back to static research. The next candidate is a forced-value one whose effect the eye cannot miss.
-   - **The mechanism works and only a value is unknown?** Give the tester a session-only tuner instead of rebuilding per guess: one closed Plugin UI row, sliders that write a draft, Apply and Reset, and a line saying which state is live. Bake the accepted value into the build and remove the panel with P7. Check that an untouched control leaves the same state as Reset.
+   - **Two candidates in a row with no visible effect?** This counts as two gate failures, even when every logged gate passed. Stop and go back to static research. Ask before building a forced-value one whose effect the eye cannot miss.
+   - **The mechanism works and only a value is unknown?** Ask before building a session-only tuner instead of rebuilding per guess: one closed Plugin UI row, sliders that write a draft, Apply and Reset, and a line saying which state is live. Bake the accepted value into the build and remove the panel with P7. Check that an untouched control leaves the same state as Reset.
    - **One hypothesis per candidate.** Before the user runs a candidate, write in the report what they will see and which logged values will confirm it. A run that matches neither prediction refutes the hypothesis; do not reinterpret it afterwards.
-5. **Reproduce statically.** Write a host or ARM fixture that fails the same way with the old build (`mods/key-quest-markers/tests/native_adapter.py` shows the method). Then fix with [P2](#p2-change-a-mods-behavior). After a crash report, explain the cause and propose the fix first; build it once the user says yes.
-6. If you cannot tell which stage fails, ask before starting a diagnostic candidate (its own version, bounded logs outside hooks, at ERROR level because stock Forge filters below ERROR). Then ask the user to run it. Say exactly what to do and which log to send back.
+5. **Reproduce the proven failure.** Use the logged case in a host or ARM fixture under P2's editable candidate.
+   Never rebuild or test a packaged or released version. After a crash, explain the cause and proposed fix.
+   Wait for approval before building or committing. Continue with [P2](#p2-change-a-mods-behavior).
+6. If any link lacks evidence, ask before starting a diagnostic candidate (its own version, bounded logs outside hooks, at ERROR level because stock Forge filters below ERROR). Log every missing link and the exact trigger. Then ask the user to run it. Say exactly what to do and which log to send back.
 7. Report what the log proves, what it does not, and the next step.
 
 ## P4 Add a native hook
@@ -86,10 +95,10 @@ Do not change code until step 5.
 1. **Find the function** with the research tools (mhgu-understanding skill): `./scripts/tool.sh research find QUERY --kind functions`. Convert the Ghidra address: `main_offset = ghidra_address - 0x009c9000`.
 2. **Read the original bytes** at that offset from the copied main NSO through `scripts/mhgu_binary.py` `main_image()` (it checks the hash and decompresses segments). Do not read bytes from Ghidra: one text byte differs.
 3. **Check the first 8 bytes can be moved.** Forge copies them into a trampoline without relocating. Reject the site if either instruction is PC-relative (`ldr rX,[pc,...]`, `adr`, `b`, `bl`), or if anything branches to the second instruction. A typical safe entry is `push {...}` followed by `sub sp, sp, #N`.
-4. **Write the contract down** in DEVELOPMENT.md: offset, function purpose, arguments and return value, callers, whether it is an entry hook or an interior tap, and which registers your code reads.
+4. **Write the contract down** in the mod’s worked page linked from the Forge skill: offset, function purpose, arguments and return value, callers, whether it is an entry hook or an interior tap, and which registers your code reads.
 5. **GE/flags audit.** Scan the hooked function and its continuation for `SEL`, `MRS`, `MSR` and parallel add/subtract instructions. If none, GE is dead there; write that result down. Restore flags with `msr APSR_nzcvq` only. Never use `APSR_g` or `APSR_nzcvqg` (Ryujinx cannot translate them).
-6. **Guard the site, nothing more**: before any hook, check the build ID and the 8 bytes this hook replaces. An entry hook that calls its original also accepts another plugin's Forge pair there ([Minimal guards](hooks-and-lifetimes.md#minimal-guards)). Never add a runtime check over a function you only call.
-7. **Install all-or-nothing.** All hooks for one feature succeed, or roll back the ones you installed and stay disabled. Check each returned trampoline (original 8 bytes, then `e51ff004`, then target+8).
+6. **Guard the site, nothing more**: before any hook, check the program ID, build ID and the 8 bytes this hook replaces. An entry hook that always calls its original also accepts another plugin's Forge pair there ([Minimal guards](hooks-and-lifetimes.md#minimal-guards)). Never add a runtime check over a function you only call.
+7. **Install all-or-nothing.** All hooks for one feature succeed, or roll back the ones you installed and stay disabled. Check each returned trampoline (8 bytes present at installation, then `e51ff004`, then target+8).
 8. **Inside the hook**: copy numbers out, never keep game pointers past the callback, never do file I/O or take locks, never log every call.
 9. Count pool use: each ordinary hook takes a 16-byte slot; Forge has at most two 16 KiB chunks shared by all plugins.
 10. Add a fixture that runs the hook path (host double or Unicorn ARM test).

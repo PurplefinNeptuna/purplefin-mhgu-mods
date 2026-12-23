@@ -1,5 +1,13 @@
 # Playbooks: promote, refresh, consolidate, finish
 
+## Showcase
+
+Check frame zero of the export. Start with bright, moving gameplay. Remove loading frames and fades from black.
+Show only the title over gameplay for 3 to 5 seconds, then introduce features.
+Describe the mod without naming the skin or referring to its character as "she".
+Use "can" for features a maker supplies. Match voice captions to item lines, variants and shared files.
+Skin Loader shot lists live in `work/skin-loader/showcase/`.
+
 ## P5 Promote a candidate
 
 Only when the user explicitly approves this exact version for distribution. Approval is not a gameplay result unless they also report a run. If the version still carries test scaffolding, run-history comments or tester text in its README, say so and propose [P7](#p7-consolidate-after-acceptance) first. If this version is P7's output, its bytes were not the ones the user accepted. Ask whether to run it or promote it on static validation, and quote the choice in `approval.basis`, with the accepted version named as the runtime evidence.
@@ -12,15 +20,19 @@ Only when the user explicitly approves this exact version for distribution. Appr
 
 ## P6 Support-only refresh
 
-For a READY mod whose README, DEVELOPMENT.md or EVIDENCE.json changed but whose runtime did not. The release folder keeps copies of these files, so `check` will report `Stale or modified release file`.
+Use P6 for approved deliveries with changes to documents, manifest metadata or compiled-out code.
+Keep the current version. The release contains support copies, so check for stale files.
 
-1. Make the doc change.
-2. `python3 scripts/mod_distribution.py package NAME --refresh-support`. It refuses if any runtime byte would change, backs up the old release folder to `backups/NAME/distribution-support/<timestamp>/`, then rewrites only the support files.
-3. Compare the ZIP SHA-256 before and after (it changes only when README.md changed, because the ZIP contains README.md). Run the full `check`. Commit.
+1. Make the change. Check shipped version references against actual online posts. Run the humanizer on the whole edited README.
+2. Run `python3 scripts/mod_distribution.py package NAME --refresh-support`. This backs up the old delivery.
+   The mod manager's manifest.json can change. Game-loaded files must match the original hashes.
+3. Compare ZIP and payload hashes. README.md and manifest.json can both change the ZIP. Run the full check before committing.
 
 ## P7 Consolidate after acceptance
 
-Run this when the user accepts a behavior (or closes a phase) and before the next feature or a P5 promotion. Experiments add code; this playbook removes it. It is a P2 change with a new `rNEW`. Visible behavior stays the same: anything that must change position or format gets a host test showing identical output on the accepted values.
+Run P7 after acceptance or phase closure, before another feature or promotion.
+Keep Purple-lib Tester and its rows, topics and tests. If only support changes remain, use P6 for approved releases.
+For runtime cleanup use P2 with a new version. Test that the accepted values still give identical results.
 
 Never combine it with a behavior change: a rejected build then has no read-backs left to diagnose it. Before stripping, confirm the accepted candidate stays under `build/NAME/candidates/rN/` and list it in `docs/LOCAL_STATE.md`, because `rNEW`'s bytes will not be the accepted ones (P5 says what to ask next).
 

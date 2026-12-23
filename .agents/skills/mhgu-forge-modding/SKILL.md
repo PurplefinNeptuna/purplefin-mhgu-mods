@@ -11,7 +11,9 @@ This skill is **how a plugin does things**: builds, hooks, GUI insertion, render
 
 ## Start here
 
-1. Read the workspace `AGENTS.md`, then `mods/NAME/AGENTS.md`, the top of `mods/NAME/DEVELOPMENT.md` and `mods/NAME/DISTRIBUTION.json` (authoritative status and hashes).
+1. Read workspace `AGENTS.md` and [How each mod works](#how-each-mod-works).
+   Read the mod's AGENTS.md and DEVELOPMENT.md or the local tool's README.md.
+   Check DISTRIBUTION.json for status and hashes. For runtime failures start with P3 before P2.
 2. Pick the matching procedure in [Playbooks](references/playbooks.md) and follow it step by step. Each step names the exact command or file.
 3. Open a topic reference below only when a step needs it. Before shipping anything, run the checklist in [Runtimes](references/runtimes.md).
 4. Finish with the playbook's commit steps and report template.
@@ -35,7 +37,7 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 | Interior tap | A hook in the middle of a function, not at its entry. Needs full register preservation. |
 | GE / NZCVQ | ARM status flag groups. Restore NZCVQ; never write GE (`APSR_g`). |
 | Candidate | A packaged DEVELOPMENT build under `build/NAME/candidates/rN/`. |
-| Release | A READY_TO_DISTRIBUTE build under `build/NAME/releases/rN/`. |
+| Release | READY_TO_DISTRIBUTE or PUBLISHED. Only versions posted online count for compatibility and player text. |
 | Accepted | The user reported it working on a named emulator for an exact payload NRO hash. A ZIP hash moves with any README refresh, so it does not identify a build. |
 
 ## Hard rules
@@ -46,7 +48,7 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 - Before writing a native field by hand, find what reads it and what gates that read. If a setter exists, use it. A field that reads back your value has only been stored; World Sharpness Gauge wrote fields nothing consumed in three separate rounds.
 - Use Forge headers and APIs first. When you must go lower, write the verified gap next to the code.
 - Keep PIC and `-nostartfiles` / `-Wl,-z,text` in every Rust/GCC NRO target.
-- Install hooks all-or-nothing, with rollback on failure. Before any write, check only the build ID and each hook site's 8 bytes ([Minimal guards](references/hooks-and-lifetimes.md#minimal-guards)).
+- Install hooks all-or-nothing, with rollback on failure. Before any write, check only the program ID, build ID and each hook site's 8 bytes ([Minimal guards](references/hooks-and-lifetimes.md#minimal-guards)).
 - Copy values out of game memory inside the hook; render and log from copies later.
 - Run `python3 scripts/mod_distribution.py check` before every commit.
 - Say exactly what was validated and what was not.
@@ -67,6 +69,8 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 - You need a game input that is not in `work/` or `build.local.json` (for example a different game version).
 - Two sources disagree about an offset or layout and you cannot resolve it from the original bytes.
 - The fix would change behavior the user did not ask about.
+- A public API version, layout or behavior would change. Read known clients first. Plan approval alone is insufficient.
+- A crash fix or unrequested diagnostic needs approval. Follow [P3](references/playbooks.md#p3-diagnose-a-user-report).
 - A promotion is implied but the user never said "ready to distribute" (or equivalent) for that version.
 
 Otherwise keep going, record unknowns in DEVELOPMENT.md, and finish the parts that do not depend on them.
@@ -80,7 +84,7 @@ Topic-specific mistakes live with their topic: native GUI in [Native GUI extensi
 | Rebuilding a release to "promote" it | Promotion ships the existing candidate bytes unchanged (playbook P5). |
 | Trusting a nonzero `Hook` record | Forge returns one even on failure. Check the trampoline bytes and executable mapping. |
 | Hooking a function that starts with `ldr rX,[pc,#N]` | PC-relative instructions break when copied. Pick another site. |
-| Refusing to load because another plugin hooked nearby code | Check only the build ID and each hook site's 8 bytes. An entry hook that calls its original accepts the foreign hook. |
+| Refusing to load because another plugin hooked nearby code | Check only the program ID, build ID and each hook site's 8 bytes. An entry hook that always calls its original accepts a prior Forge hook. |
 | Reading the local player index from sUserInfo | Use session `0x188ca48` +0x30 (input-and-actions in mhgu-understanding). |
 | Shipping a texture or table extracted from the game | Read it from the user's `app:/nativeNX/` at run time, sized from the file header, because other mods may replace it ([Game files at runtime](references/game-files-at-runtime.md)). |
 | Fixing `check` failures by editing release folders by hand | Use `package NAME --refresh-support` for doc-only changes. |
@@ -90,9 +94,9 @@ Topic-specific mistakes live with their topic: native GUI in [Native GUI extensi
 | Concluding from an old log or a folder listing | Read the newest log and match installed hashes first (playbook P3). |
 | Assuming a test double proves pixels | GPU commands are doubles. Visible output needs a user run. |
 | Shipping one candidate per failed gate, adjusting the gate each time | Check each gate assumption against the logged values (playbook P3 step 4). After two gate failures in a row, return to static research. |
-| Explaining a "looks like vanilla" report with a theory that makes the feature invisible by construction | The user's eyes decide the "visible on screen" stage. A positive log with a negative visual report means the log measures the wrong thing, or the run never reached values where the effect shows. Test with forced values. |
-| Testing a visual mechanism only with live data | Build a forced-value candidate first, with extremes the eye cannot miss (for example 0/25/50/100%). Connect live data after the user sees each step, then remove the forced path with P7. |
-| Rebuilding once per guess at a visual value | If no native model gives the value, ship a session-only tuner (P3 step 4): one run with a tuner found what four builds of photo measuring did not. |
+| Dismissing a visual report because the log says success | The tester decides visibility. Trace what the log misses. |
+| Testing only with live data | Ask before building a forced-value diagnostic. Confirm visible extremes and remove the forced path with P7. |
+| Rebuilding once per guess at a visual value | If no native model gives the value, ask before building a session-only tuner (P3 step 4): one run with a tuner found what four builds of photo measuring did not. |
 | Working from a task's paraphrase of the tester | Copy the tester's words into the plan and `TESTING.md`, and check the build against those. A rewording once had the requirement backwards. |
 | Leaving test controls, probes, "record" helpers and their log lines in after the user accepts | Every experiment is scaffolding. Run P7 after acceptance: delete what nothing live reads, fix stale names and messages. |
 | Storing a value the user dialed in as absolute screen pixels | Store it relative to the rect it was measured on (offset or fraction), with a host test reproducing the accepted output. |
@@ -148,24 +152,34 @@ Topic-specific mistakes live with their topic: native GUI in [Native GUI extensi
 
 ## How each mod works
 
-Each mod's pages live in its own `docs/worked/`, because a mod's repo stays private until it is published; a link here resolves only when that mod is checked out. Read the mod's page before changing it, and copy from the closest one when building something similar. Each mod's `DEVELOPMENT.md` keeps its current state, commands, files, "Do not" list and open items.
+Follow the links for hook details. Read the deciding code and data before answering.
+Keep detailed pages with their owners. Private links require the matching checkout.
+See [GUI screen reuse](references/gui-screen-reuse.md) for moving game windows between screens.
 
-| Mod | Worked example |
-| --- | --- |
-| Damage Numbers | [Capture](../../../mods/damage-numbers/docs/worked/damage-capture.md), [crop, projection, assets](../../../mods/damage-numbers/docs/worked/damage-view.md), [Mod Options and preview](../../../mods/damage-numbers/docs/worked/mod-options.md), [GE audit](../../../mods/damage-numbers/docs/worked/ge-audit.md) |
-| ImGui Meter | [Counting a plugin's ImGui calls](../../../mods/imgui-meter/docs/worked/imgui-meter.md) |
-| Key Quest Markers | [Classification and badges](../../../mods/key-quest-markers/docs/worked/quest-badges.md) |
-| Lock-on Target | [Hooks](../../../mods/lock-on-target/docs/worked/hooks.md) |
-| Shared Urgent Quests | [Design and hooks](../../../mods/shared-urgent-quests/docs/worked/hooks.md) |
-| Modern Weapon Controls | [Remap and hooks](../../../mods/modern-weapon-controls/docs/worked/weapon-controls.md), [bowgun reload](../../../mods/modern-weapon-controls/docs/worked/bowgun-reload.md) |
-| Multiplayer Roaming | [Design and hooks](../../../mods/online-roaming/docs/worked/multiplayer-roaming.md) |
-| Please do Better | [Capture and attribution](../../../mods/please-do-better/docs/worked/reward-capture.md), [hooks and multiplier](../../../mods/please-do-better/docs/worked/reward-multiplier.md), [Mod Options](../../../mods/please-do-better/docs/worked/mod-options.md), [cache audit](../../../mods/please-do-better/docs/worked/cache-audit.md) |
-| Purple-lib | [Hooks and Options window](../../../mods/purple-lib/docs/worked/purple-lib-window.md), [API, registry, help](../../../mods/purple-lib/docs/worked/purple-lib-registry.md) |
-| Skin Loader | [Paths, attach, skin files](../../../mods/skin-loader/docs/worked/skin-loader.md), [raw skins, text, sync](../../../mods/skin-loader/docs/worked/skin-loader-save.md), [hunter voices](../../../mods/skin-loader/docs/worked/skin-loader-voices.md), [Keep skin colors](../../../mods/skin-loader/docs/worked/skin-loader-color.md), [weapon skins](../../../mods/skin-loader/docs/worked/skin-loader-weapons.md), [Palico and Prowler skins](../../../mods/skin-loader/docs/worked/skin-loader-palicoes.md), [plugin API, fast swaps](../../../mods/skin-loader/docs/worked/skin-loader-plugin-api.md) |
-| Village Quests in Hub | [Design and hooks](../../../mods/village-quests-in-hub/docs/worked/hooks.md) |
-| WishFinder | [Hunter's Notes](../../../mods/wishfinder/docs/worked/wishfinder-notes.md), [smithy page](../../../mods/wishfinder/docs/worked/wishfinder-smithy.md), [upgrades and kinsects](../../../mods/wishfinder/docs/worked/wishfinder-smithy-upgrades.md), [quest rows and pages](../../../mods/wishfinder/docs/worked/wishfinder-quests.md), [guide, popups, jingle](../../../mods/wishfinder/docs/worked/wishfinder-guide.md), [welcome window](../../../mods/wishfinder/docs/worked/wishfinder-welcome.md), [API, save, hooks](../../../mods/wishfinder/docs/worked/wishfinder-api.md), [tables](../../../mods/wishfinder/docs/worked/wishfinder-tables.md), [other mods](../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md) |
-| WishFinder bridge for My Weapon Tree | [Layout and update](../../../mods/wishfinder-mwt-bridge/docs/worked/mwt-bridge.md) |
-| World Sharpness Gauge | [Insertion and cut](../../../mods/world-sharpness-gauge/docs/worked/sharpness-gauge.md), [fill per tier](../../../mods/world-sharpness-gauge/docs/worked/sharpness-fill.md) |
+| Mod | Mechanism | Details |
+| --- | --- | --- |
+| Damage Numbers | Project captured hits into the visible crop using the camera and host viewport. | [Capture](../../../mods/damage-numbers/docs/worked/damage-capture.md), [crop, projection, assets](../../../mods/damage-numbers/docs/worked/damage-view.md), [Mod Options and preview](../../../mods/damage-numbers/docs/worked/mod-options.md), [GE audit](../../../mods/damage-numbers/docs/worked/ge-audit.md) |
+| ImGui Meter | Attribute ImGui calls to plugins when tracing shared mirror exhaustion. | [Counting a plugin's ImGui calls](../../../mods/imgui-meter/docs/worked/imgui-meter.md) |
+| Key Quest Markers | Classify the quest before attaching a badge to its row. | [Classification and badges](../../../mods/key-quest-markers/docs/worked/quest-badges.md) |
+| Lock-on Target | Use detours for tap and reticle behavior on Recomp. | [Hooks](../../../mods/lock-on-target/docs/worked/hooks.md) |
+| Shared Urgent Quests | Recheck blocked urgent and permit clears with the request quest availability test. | [Design and hooks](../../../mods/shared-urgent-quests/docs/worked/hooks.md) |
+| Modern Weapon Controls | Trace remapping through command buffering. Report conflicts only unless asked. | [Remap and hooks](../../../mods/modern-weapon-controls/docs/worked/weapon-controls.md), [bowgun reload](../../../mods/modern-weapon-controls/docs/worked/bowgun-reload.md) |
+| Multiplayer Roaming | Short-circuit the idle leave flow for travel destinations. Preserve real exits. | [Design and hooks](../../../mods/online-roaming/docs/worked/multiplayer-roaming.md) |
+| Please do Better | Separate reward decisions from accepted copies before applying multipliers. | [Capture and attribution](../../../mods/please-do-better/docs/worked/reward-capture.md), [hooks and multiplier](../../../mods/please-do-better/docs/worked/reward-multiplier.md), [Mod Options](../../../mods/please-do-better/docs/worked/mod-options.md), [cache audit](../../../mods/please-do-better/docs/worked/cache-audit.md) |
+| Purple-lib | Register client pages and help before the Options window uses them. | [Hooks and Options window](../../../mods/purple-lib/docs/worked/purple-lib-window.md), [API, registry, help](../../../mods/purple-lib/docs/worked/purple-lib-registry.md) |
+| Skin Loader | Trace wearer and attachment separately from saved choices. | [Paths, attach, skin files](../../../mods/skin-loader/docs/worked/skin-loader.md), [raw skins, text, sync](../../../mods/skin-loader/docs/worked/skin-loader-save.md), [hunter voices](../../../mods/skin-loader/docs/worked/skin-loader-voices.md) |
+| Skin Loader rendering | Apply a per-draw multiplier to Base Color. | [Auto adjust color](../../../mods/skin-loader/docs/worked/skin-loader-color.md), [weapon skins](../../../mods/skin-loader/docs/worked/skin-loader-weapons.md), [Palico and Prowler skins](../../../mods/skin-loader/docs/worked/skin-loader-palicoes.md), [plugin API, fast swaps](../../../mods/skin-loader/docs/worked/skin-loader-plugin-api.md) |
+| Village Quests in Hub | Counter page presses toggle village mode across areas and quests. | [Design and hooks](../../../mods/village-quests-in-hub/docs/worked/hooks.md) |
+| WishFinder | Use the selected node for forge or upgrade and `weapon_step` for chains. | [Hunter's Notes](../../../mods/wishfinder/docs/worked/wishfinder-notes.md), [smithy page](../../../mods/wishfinder/docs/worked/wishfinder-smithy.md), [upgrades and kinsects](../../../mods/wishfinder/docs/worked/wishfinder-smithy-upgrades.md), [quest rows and pages](../../../mods/wishfinder/docs/worked/wishfinder-quests.md) |
+| WishFinder integration | Trace the guide and callbacks separately from quest rows. | [Guide, popups, jingle](../../../mods/wishfinder/docs/worked/wishfinder-guide.md), [welcome window](../../../mods/wishfinder/docs/worked/wishfinder-welcome.md), [API, save, hooks](../../../mods/wishfinder/docs/worked/wishfinder-api.md), [tables](../../../mods/wishfinder/docs/worked/wishfinder-tables.md), [other mods](../../../mods/wishfinder/docs/worked/wishfinder-other-mods.md) |
+| WishFinder bridge for My Weapon Tree | Check for My Weapon Tree before binding WishFinder on its first update. | [Layout and update](../../../mods/wishfinder-mwt-bridge/docs/worked/mwt-bridge.md) |
+| World Sharpness Gauge | Preserve animation tracks and relocate pointers when replacing the draw block. | [Insertion and cut](../../../mods/world-sharpness-gauge/docs/worked/sharpness-gauge.md), [fill per tier](../../../mods/world-sharpness-gauge/docs/worked/sharpness-fill.md) |
+| Hunter Debug | Queue the press until Options closes, then apply the effect. | [Rows](../../../mods/hunter-debug/core/src/rows.rs), [update](../../../mods/hunter-debug/DEVELOPMENT.md#how-it-works) |
+| Purple-lib Tester | Register valid and invalid records. Keep this client through P7 and update it with each API change. | [Registration](../../../mods/purple-lib-tester/core/src/registration.rs) |
+| Skin Loader API Test | Size names from API counts. Pass choices through atomics to Forge updates. | [Client](../../../mods/skin-loader-api-test/DEVELOPMENT.md#how-it-works) |
+| HD Project | Merge Base, HD Project, Z_Balanced, then other changes. | [Ownership](../../../mods/hd-project/README.md) |
+| Wiki cheats | Stage separate Eden packages with upstream code words intact. | [Packages](../../../mods/wiki-cheats/README.md) |
+| DTI dumper support | Use the saved dump. Extraction requires separate runtime authorization. | [Recipe](../../../mods/dti-dumper-support/README.md) |
 
 For GUI plans, read [GUI insertion](references/gui-insertion.md) before treating the quest-row recipe as a solution for another menu.
 
