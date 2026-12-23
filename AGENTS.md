@@ -12,7 +12,7 @@ Use the source for behavior, DISTRIBUTION.json for delivery and run logs for run
 | Forge plugin code, hooks, ABI, NRO builds, GUI insertion, ImGui, input/keybinds, reading game files, host differences (Recomp, gu-native) | `.agents/skills/mhgu-forge-modding/SKILL.md` (step-by-step: its `references/playbooks.md`) |
 | A mod's settings in the game's Options (Mod Options) or topics in the game's help | `mods/purple-lib/API.md`; copy from Purple-lib Tester (every feature) and Please do Better (a shipping mod's page); rules in forge-modding `references/plugin-apis.md`, "A library that calls its clients" |
 | Game code, Ghidra/DTI, resources, IDs, native GUI research, menus and screens | `.agents/skills/mhgu-understanding/SKILL.md` (step-by-step: its `references/research-playbook.md`). It holds only what the game does |
-| Understand or reuse a mod | [How each mod works](.agents/skills/mhgu-forge-modding/SKILL.md#how-each-mod-works). Follow its row to the implementation. |
+| Understand or reuse a mod | [How each mod works](.agents/skills/mhgu-forge-modding/SKILL.md#how-each-mod-works). Read the skill recipe, then check its source. |
 | Investigate a runtime failure | Read "Runtime evidence" below, then [P3](.agents/skills/mhgu-forge-modding/references/playbooks.md#p3-diagnose-a-user-report) before P2. |
 | Cut a showcase video | [Showcase](.agents/skills/mhgu-forge-modding/references/playbooks-release.md#showcase) |
 | Toolbox (START_TOOLS.sh, scripts/tool.sh), Ghidra, ARC/GMD/Kuriimu2, models | docs/TOOLS.md |
@@ -258,7 +258,7 @@ describe the project as it is now, not how it got here.
 | --- | --- |
 | Current state, commands, files, open items of one mod | `mods/NAME/DEVELOPMENT.md` |
 | What the game does, found by any mod | The matching `mhgu-understanding` reference, with no mod named; its source in forge-modding `references/knowledge-sources.md` |
-| How a mod works | Put the reusable mechanism in the Forge skill's mod row. Link detailed hooks and designs in `mods/NAME/docs/worked/` or the local tool's own documentation. |
+| How a mod works | Write the reusable steps, checks and failure behavior in a Forge skill recipe. Index it under "How each mod works". Keep implementation details in the owning repo. |
 | A refuted approach | One line in that file's "Do not" list: what not to do and why |
 | Run results: hashes, log counts, tester quotes | `mods/NAME/EVIDENCE.json` |
 | Tester steps and log-line meanings, current version only | `mods/NAME/TESTING.md` |
@@ -278,7 +278,8 @@ describe the project as it is now, not how it got here.
 - **docs/LOCAL_STATE.md is a snapshot**: one short row per mod (version, status, run state,
   path). Replace the row; no history, quotes or hashes (hashes are in each build's `SHA256SUMS`).
 - **The tester** is "the tester" or they/them, never he or she.
-- **One home per fact.** Link instead of copying. When you remove a section or
+- **One home per fact.** A skill recipe must make sense without its source links.
+  Update it against the code whenever a worked example changes. When you remove a section or
   file, fix what points at it.
 - **Short sentences.** Write short sentences, about 20 words or fewer. Split a longer one into two
   or three short ones, a list or a table, never a chain of clauses. Comments in shipped examples
