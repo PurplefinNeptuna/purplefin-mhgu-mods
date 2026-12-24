@@ -146,6 +146,21 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
   - +0x2520 keeps the last item. The send code `0x8ba604` sends it only when it changes.
 - **Remote hunters' actions.** On the host, another player's hunter shows action numbers from 1000 as 1000 lower: 1:1000 as 1:0, 2:1002 as 2:2. Numbers below 1000, such as 1:166 and 1:170, match (Hunter Debug log).
 
+## Weapon move lists and attack names
+
+Read from main and RomFS bytes. No run has confirmed the names matched this way.
+
+- The move graph is resource type `0x4b4c2bd3`, `player\cmd\wNN\plcmd_wNN_STYLE`, in `arc/player/quest/wNN_mS.arc`.
+- Styles 0 to 5 are named guild, old, airhike, bushi, kizuna, tatsujin: Guild, Striker, Aerial, Adept, Valor, Alchemy.
+- List 0 holds the moves from standing with the weapon drawn. Switch Axe sword mode and Charge Blade axe mode use list 1.
+- Each row names a command file. Its action number is a u16 at 510, its input type at 522 and its inputs at 528 to 552.
+- An action opens its follow-up list through `0x2e9b7c` or `0x2e9c50`, as list ID 2000 + n.
+- The Hunter's Notes control tables are u16 rows in main, about `0x163b100` to `0x163e000`. They hold 9 button and name
+  pairs, then up to 5 combos. IDs index `HN_WeaponControlsMsg`, and `0xffff` is empty.
+- To name an attack, match a Notes combo's buttons to the rows, list by list. Rows for a mode, such as Archdemon Mode,
+  carry an extra condition, so start from the right one.
+- Hunter Art motions sit in four blocks, in the order of the weapon's Art IDs: 7001, 7051, 7101 and 7151 onward.
+
 ## Stamina
 
 Current stamina is the f32 at hunter +0x13e0 and its cap the f32 at +0x13e4. 900 is a gauge of 150, so 6 is one point (bytes, and the community cheat codes).
