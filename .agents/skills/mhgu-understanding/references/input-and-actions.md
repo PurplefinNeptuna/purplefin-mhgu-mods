@@ -128,7 +128,13 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 - **Binds** (run). Four kinds share the Bind skill (15). The tester saw snow for 64:39, mud for 64:53, bubbles for 64:102 and perhaps bone for 64:121. Their bits are 7, 8, 21 and high 0.
 - **Hunter Arts** (bytes; a run confirmed the fill). The three gauges are s16 at +0x2758 and their maximums s16 at +0x275e. `0x2a2720(hunter, s32)` adds to all three. `0x2ac4bc(hunter)` fires an Art: it empties the gauge of the slot at +0x2754, then sets that slot to 3, for none. Polling the slot misses it.
   - Other consoles fire it too (bytes). An Art's action has flag 64. `0x1ff008` sends the flags as `mActFlag`, and `0x1ff788` starts the action there with flag 64 kept. The action start `0x2ab670` then calls `0x2ac4bc`.
-  - The message has the Art's level, 0 to 2 (+0x2764, set at `0x2acc90`), but neither its slot nor its ID. The slot stays 3 there.
+  - The message has the Art's level, 0 to 2 (+0x2764, set at `0x2acc90`), but neither its slot nor its ID. The slot stays 3 there. `0x1ff63c` stores the level before the action starts.
+  - The ID can be worked out there (bytes, no run). The hunter data message carries the three equipped Art IDs at +0x248. `0xe1940` copies them into the other hunter's equipment. A change in the Arts menu sends the data again (`0x549xxx` to `0x22e474`).
+  - Each Art has a command file, resource `0x152960(ID + 119)`, with its action's category (+0x64) and number (+0x66). IDs up to 10 use category 0x4000 and number = ID. Weapon Arts use category 16. IDs from 11 go 12 to a weapon type and 3 levels to an Art.
+  - Weapon type, category, number and level name one Art each: no collisions in all 178 (RomFS). Only Switch Axe's Trance Slash (16:82) can start as another number: 91, 94, 119, 120 or 121 (`0x11a7530`). The other weapons' renumbering (vtable +0x718) reaches no Art.
+  - `0x2878a0` loads the command files for the own hunter only. Another hunter's pointers at +0x24f4 stay empty.
+  - Escape Runner (0x4000:4) can also fire with no action, at `0x2eb3cc` in the own command function. That path sends no action with flag 64.
+  - An SP Art also sends its exact ID to the others (`0x2052b8`, read at `0x211120`).
 - **Area effects** (bytes). `0x277a1c(sUnit, effect, value, source, flags)` applies an effect to every hunter in the source's area through `0x2aeea0(hunter, effect, value, source)`. Items (`0x2fafc4`) and the network receiver (`0x21c75c`) call it. So do `0x46cce0` and `0x47df3c`, which look like companion code (inference).
 - **Mounting** (run, two mounts). 1:53 is the grab, 16:803 to 16:805 the stabs, 1:50 holding on, and 1:69 the topple.
 - **Item use** (bytes). `0x2e04d4` is the get-item for gathering, not item use. The hunter's command function `0x2e9d54` stores a chosen item at +0x2520 (`0x2ea238`) and sets bit 4 of +0x2500.
