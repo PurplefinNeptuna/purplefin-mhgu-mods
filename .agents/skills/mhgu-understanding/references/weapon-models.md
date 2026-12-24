@@ -51,6 +51,8 @@ Bytes throughout; no run has checked them.
 - **Link.** The unit stores itself at part 8's +0x13bc (`0x47f448`). A part starts with its own address there.
 - **Motions.** `weapon\bug\mot\bug` (file ID 0x5b8), in `arc/player/quest/w13.arc` and `arc/player/lobby/com.arc`, serves every kinsect. Its tracks move bones 0 and 1, and a few bone 2.
 - **Bones.** Every stock kinsect has 0, 1 and 3. Most have 2 and 4 too, and 032 has 100 as its root.
+- **What the bones carry.** Bone 0 carries the body and bone 1 a turning end piece. The wings of 001, 004, 010 and 021 are on bone 3, and 021's far model has them on bone 4. No motion track moves 3 or 4, so code must flap them (inference). The front is +z.
+- **Colors.** `0x287dd8` gives the kinsect's unit colors 5 and 6 through `0x53ae0c`. It never sets color 3.
 - **Per-kinsect behavior.** Part +0x1380 is the kinsect's number. Tables at `0x162b6a4` and `0x162b728` give 030 to 032 their own resting handling. That code writes to bone 1's joint without checking it exists (`0x4807a4`).
 
 ## Motion groups and weapon data
