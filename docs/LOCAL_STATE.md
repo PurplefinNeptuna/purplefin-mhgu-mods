@@ -23,7 +23,7 @@ Candidates are under `build/NAME/candidates/VERSION/`, packaged releases under
 | Purple-lib | r43 | PUBLISHED, GitHub release | Accepted on MHGU Recomp and Eden |
 | Purple-lib Tester | r23 | DEVELOPMENT, not for distribution | Runs on MHGU Recomp and Eden with Purple-lib r43 |
 | Shared Urgent Quests | r3 | DEVELOPMENT candidate (adds Special Permit and DE Apex Deviant clears) | Not run; r2 reported working for an Eden joiner |
-| Skin Loader | r232 | DEVELOPMENT, packaged (TTF fonts, 19 voice events) | Events ran on MHGU Recomp, solo, except `helped`; CJK fonts not run. r231 accepted |
+| Skin Loader | r232 | DEVELOPMENT, packaged (TTF fonts, 19 voice events) | Accepted on MHGU Recomp, two players |
 | Skin Loader API Test | r7 | DEVELOPMENT, local test client, never published | Not run; r5 accepted on MHGU Recomp |
 | Village Quests in Hub | r9 | DEVELOPMENT candidate (starts beside MHGU Definitive Edition 5.0.0) | Not run; r8 accepted on MHGU Recomp beside the MHGU SDK |
 | WishFinder (was Wishlist) | r164 | DEVELOPMENT candidate (reads DE 6.1.0's quest table and box) | Not run; r163 PUBLISHED and accepted on MHGU Recomp beside DE 6.0.0. Needs Key Quest Markers r20+ |
@@ -52,7 +52,7 @@ keeps the release that `mod_lifecycle.py rollback` restores.
 | Purple-lib | `releases/r43/` | `r40-before-r41/` |
 | Purple-lib Tester | `candidates/r23/` | none |
 | Shared Urgent Quests | `candidates/r2/` | `r2-before-r3/` |
-| Skin Loader | `candidates/r231/` | `r208-before-r209/` |
+| Skin Loader | `candidates/r232/` | `r208-before-r209/` |
 | Skin Loader API Test | `candidates/r5/` | none |
 | Village Quests in Hub | `candidates/r8/` | `r8-before-r9/` |
 | WishFinder | `candidates/r163/` | `r163-before-r164/` |
