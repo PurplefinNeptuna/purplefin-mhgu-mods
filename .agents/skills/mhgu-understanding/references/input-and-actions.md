@@ -151,7 +151,7 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 Read from main and RomFS bytes. No run has confirmed the names matched this way.
 
 - The move graph is resource type `0x4b4c2bd3`, `player\cmd\wNN\plcmd_wNN_STYLE`, in `arc/player/quest/wNN_mS.arc`.
-- Styles 0 to 5 are named guild, old, airhike, bushi, kizuna, tatsujin: Guild, Striker, Aerial, Adept, Valor, Alchemy.
+- Styles 0 to 5 are named guild, old, airhike, bushi, kizuna, tatsujin: Guild, Striker, Aerial, Adept, Alchemy, Valor.
 - List 0 holds the moves from standing with the weapon drawn. Switch Axe sword mode and Charge Blade axe mode use list 1.
 - Each row names a command file. Its action number is a u16 at 510, its input type at 522 and its inputs at 528 to 552.
 - An action opens its follow-up list through `0x2e9b7c` or `0x2e9c50`, as list ID 2000 + n.
@@ -159,6 +159,12 @@ Read from main and RomFS bytes. No run has confirmed the names matched this way.
   pairs, then up to 5 combos. IDs index `HN_WeaponControlsMsg`, and `0xffff` is empty.
 - To name an attack, match a Notes combo's buttons to the rows, list by list. Rows for a mode, such as Archdemon Mode,
   carry an extra condition, so start from the right one.
+- A move's damage tells look-alike names apart. `player\hit\pl_weNN_hitdata` (type `0x4e2ef008`) is in
+  `arc/player/quest/wNN.arc`. It has a 16-byte header with the count at +8, then 56-byte records with the motion value
+  u16 at +4. The Light Bowgun has no table.
+- `0x2b7240` (player, slot, hit number, kind) starts a weapon hit. The table move starter `0x2a8d10` reads the hit
+  number and kind through the last pointer of its 24-byte record.
+- Published motion value lists agree with these numbers. A Valor or Alchemy mix-up shows up here first.
 - Hunter Art motions sit in four blocks, in the order of the weapon's Art IDs: 7001, 7051, 7101 and 7151 onward.
 
 ## Stamina
