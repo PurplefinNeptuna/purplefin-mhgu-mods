@@ -98,7 +98,7 @@ All paths start at mods/skin-loader. Addresses use the Switch 1.4.0 main. These 
   In core/src/voice_trigger.rs detect category 1 or 128 item transitions and exclude drink follow-up 87 even after idle.
   Fire low health on crossing below 40% while alive, hunger at cap 150.
   Area leaving 255 starts quests. Phase 2 to 5 signals failure. Delay failure 300 ms and wait up to 15 seconds for either.
-  Capture Art ID before 0x2ac4bc clears it. Prefer specific then generic. Remote ID availability is uncertain.
+  Capture Art ID before 0x2ac4bc clears it. Prefer specific then generic. Other consoles call it too, without the slot, so the ID is unknown there.
   Check help at 0x277a1c including owner effects 0x17 and 0x34. Help, song and SP buffs avoid interrupting speech.
   Attempt the first available trigger via 0x4f0be8 locally. Its result is ignored.
   Mute competing voice requests for longest-take duration. Logs alone cannot prove audible playback.

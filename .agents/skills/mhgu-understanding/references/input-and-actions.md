@@ -127,6 +127,8 @@ Named actions of category 64 (decompiles; each name comes from the skill the cod
 
 - **Binds** (run). Four kinds share the Bind skill (15). The tester saw snow for 64:39, mud for 64:53, bubbles for 64:102 and perhaps bone for 64:121. Their bits are 7, 8, 21 and high 0.
 - **Hunter Arts** (bytes; a run confirmed the fill). The three gauges are s16 at +0x2758 and their maximums s16 at +0x275e. `0x2a2720(hunter, s32)` adds to all three. `0x2ac4bc(hunter)` fires an Art: it empties the gauge of the slot at +0x2754, then sets that slot to 3, for none. Polling the slot misses it.
+  - Other consoles fire it too (bytes). An Art's action has flag 64. `0x1ff008` sends the flags as `mActFlag`, and `0x1ff788` starts the action there with flag 64 kept. The action start `0x2ab670` then calls `0x2ac4bc`.
+  - The message has the Art's level, 0 to 2 (+0x2764, set at `0x2acc90`), but neither its slot nor its ID. The slot stays 3 there.
 - **Area effects** (bytes). `0x277a1c(sUnit, effect, value, source, flags)` applies an effect to every hunter in the source's area through `0x2aeea0(hunter, effect, value, source)`. Items (`0x2fafc4`) and the network receiver (`0x21c75c`) call it. So do `0x46cce0` and `0x47df3c`, which look like companion code (inference).
 - **Mounting** (run, two mounts). 1:53 is the grab, 16:803 to 16:805 the stabs, 1:50 holding on, and 1:69 the topple.
 - **Item use** (bytes). `0x2e04d4` is the get-item for gathering, not item use. The hunter's command function `0x2e9d54` stores a chosen item at +0x2520 (`0x2ea238`) and sets bit 4 of +0x2500.
