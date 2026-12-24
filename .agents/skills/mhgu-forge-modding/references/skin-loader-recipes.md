@@ -2,6 +2,8 @@
 
 All paths start at `mods/skin-loader/`. Follow the resource from selection through request, load and attachment.
 The current menu selection can change while a request is in flight.
+For exact paths, offsets, limits and fallback behavior, use [catalog, attachment, saves and peers](loader-implementation.md).
+See [equipment, voices, client calls and rendering](loader-extensions.md) for the remaining paths.
 
 ## Hunter armor and inner wear
 

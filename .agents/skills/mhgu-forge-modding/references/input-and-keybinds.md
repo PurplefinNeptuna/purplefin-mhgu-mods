@@ -19,7 +19,7 @@ Stock Forge reads handheld first, else player 1 (`input.cpp` `forge_input_update
 Forge refreshes its state in `ImGui_ImplNVN_NewFrame`, once per presented frame, not once per game update. MHGURecomp does the same before Forge draws, so a plugin sees the previous frame's state there.
 
 - In `forge_onImGuiRender` / `forge_onImGuiFreeRender`, `isPressed` gives one edge per frame. WishFinder's welcome window reads its controls there.
-- In `forge_onUpdate` or a game hook, `isPressed` can repeat (two updates between frames) or be missed (two frames between updates). Read `isDown` and keep your own previous state in the callback that consumes it. Village Quests in Hub does this for L/R in its counter hook (`counter_update`, `newly_pressed`).
+- In `forge_onUpdate` or a game hook, `isPressed` can repeat (two updates between frames) or be missed (two frames between updates). Read `isDown` and keep your own previous state in the callback that consumes it. For a native menu, prefer its own pressed bits when it already samples on that update.
 
 ## Owning a press
 
@@ -41,7 +41,9 @@ On original Forge (Switch, Eden, Ryujinx) ImGui's gamepad navigation is fed ever
 
 ## Choosing a button
 
-- **Scope the hotkey to a screen.** The game uses every button somewhere. Ship hotkeys that act only on one screen and state: Village Quests in Hub reads L/R only in the quest counter's states 0..2; WishFinder and its KatSmithy bridge read R3 only on smithy list screens.
+- **Scope the hotkey to a screen.** Village Quests in Hub checks the menu view's page buttons in counter states 1 and 2.
+  State 0 participates in area substitution only. Follow page_pressed and counter_update.
+  WishFinder and its KatSmithy bridge scope R3 to smithy lists.
 - **Show it in the game's button guide** with a guide extra entry, and choose L/R or ZL/ZR icons from the game's shoulder-swap byte, as the start menu does ([Button guide and popups](gui-screen-reuse.md#button-guide-and-popups); icon IDs in [Input and actions](../../mhgu-understanding/references/input-and-actions.md#button-names-and-icons)).
 - **Forge buttons are physical, game views are logical.** A player with the swapped shoulder layout presses physical ZR for the game's R. If your hotkey must match a game action, read the game's view or the config bytes.
 - **Check other plugins' use.** KatSmithy polls the pad at `0x86d34c` and uses the right stick's axis (not its click) to rotate the smithy preview. KatLib offers a pad filter (`katlib_register_pad_filter`) that can mask the game's menu-pressed word at `+0x6bfc`. Read their ini and imports before claiming a button is free.

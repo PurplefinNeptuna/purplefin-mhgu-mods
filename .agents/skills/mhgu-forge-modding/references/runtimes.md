@@ -31,7 +31,7 @@ Its license: upstream is under the "MHGU for Android License", all rights reserv
 | What `io.DisplaySize` covers | The swapchain allocation. In handheld the game may present a smaller crop of it | The host surface, scaled over the whole window | The whole window. The game's picture is fitted centered inside it, letterboxed when shapes differ (`device.c` `backend_present`) |
 | Where the game's real picture is | sFestaRender applied size +0xb8/+0xbc (`0x300a6cd8` type ID) | Same words hold the internal render size, which is not the overlay's size | Projection shape `m[5]/m[0]`, fitted in the window |
 | Can a plugin read draw-list buffers | Yes | No. `ImDrawList` is a guest mirror of a host object; `VtxBuffer.Data`, `CmdBuffer.Data` and other `ImVector` data words read 0 while `Size` is real | Same as MHGURecomp |
-| ImGui objects a plugin can hold | Heap only | 8192 mirrors shared by all plugins (`MAXM`, `forge_imgui.c:138`). Full pool: every plugin's drawing stops, with one log line naming nobody | Same pool code |
+| ImGui objects a plugin can hold | Heap only | 8192 mirrors shared by all plugins (`MAXM`, `forge_imgui.c:138`). At capacity mirror_new logs once and refuses new mirrors. Existing mirrors can still resolve | Same pool code |
 | Default font | Roboto Medium | Roboto only when a mod layer ships `nativeNX/forge/fonts/Roboto-Medium.ttf`, else ImGui's wider vector default | A mod layer's Roboto, else Android's `/system/fonts/Roboto-Medium.ttf` or `RobotoStatic-Regular.ttf`, else ImGui's vector default (`overlay.cpp`) |
 | Temporal jitter in the game's projection | None | With `[Upscaler] FSR = On`, writes per-frame jitter into m[8]/m[9] of the matrix the game's projection builds, in guest memory (`runtime/hle/camera_jitter.c`) | The same code (`src/runtime/hle/camera_jitter.c`). Its comment says "the GPU's copy", but the store goes to the game's own matrix |
 
@@ -43,7 +43,7 @@ What to do:
 - **Offset text by whole pixels.** `ImFont::RenderText` truncates the text origin (`IM_TRUNC`, `imgui_draw.cpp`), so a fractional offset flips between 0 and 1 px as the text moves. Damage Numbers keeps its fractional vertex shift on Forge and draws whole-pixel outline copies when `render::host_lists` sees host lists.
 - **Free every ImGui object you create**, or the shared Recomp pool drains. Use `mods/imgui-meter` to count mints and frees per plugin.
 - **Never call `ImFontAtlas_RemoveFont` on Recomp.** 0.17.2, 0.17.5 and the source at `330f968` read the font's fields after freeing it (`ig_ImFontAtlas_RemoveFont` in `runtime/forge_imgui_thunks.inc`) and crash in host libc. Keep a loaded font for the session.
-- **Do not hook the ImGui implementation** to observe other plugins: Recomp's HLE stubs are not functions, so Forge refuses the hook. Rewrite the plugin's own `R_ARM_JUMP_SLOT` instead (`mods/imgui-meter`). Do this on MHGURecomp only: on Eden the stubs cost a third of the frame rate (37 fps, 60 without them; ImGui Meter `DEVELOPMENT.md`).
+- **Do not hook the ImGui implementation** to observe other plugins: Recomp's HLE stubs are not functions, so Forge refuses the hook. Rewrite the plugin's own matching import slots (JUMP_SLOT, GLOB_DAT or ABS32) instead (`mods/imgui-meter`). Do this on MHGURecomp only: on Eden the stubs cost a third of the frame rate (37 fps, 60 without them; ImGui Meter `DEVELOPMENT.md`).
 
 ## Input on each host
 
@@ -86,7 +86,7 @@ Other people's plugins differ by host too. KatLib and UIScale load on MHGURecomp
 | Placing ImGui drawing from HUD node positions, or cutting a HUD sprite with a scissor | gu-native and UIScale move HUD quads after the game draws them. Use the sprite's own geometry at its draw ([HUD movers](gui-masks-and-movers.md#hud-movers-gu-native-and-uiscale)). |
 | Treating Forge's `io.DisplaySize` as the game's picture | It is the swapchain (Switch), the window surface (MHGURecomp) or the whole window with a letterboxed picture inside (gu-native) ([Runtimes](#imgui-on-each-host)). |
 | Writing through `ImDrawList` `VtxBuffer.Data` or other `ImVector` data | On MHGURecomp and gu-native those read 0 (guest mirrors), so the write hits the null page, which Recomp backs with memory. Pass whole-pixel offsets to ImGui calls. |
-| Creating ImGui objects every frame without destroying them | MHGURecomp shares one 8192-slot mirror pool among all plugins; when it fills, every plugin's drawing stops. Count with `mods/imgui-meter`. |
+| Creating ImGui objects every frame without destroying them | MHGURecomp shares one 8192-slot mirror pool among all plugins; at capacity new mirrors fail until a slot returns. Count with `mods/imgui-meter`. |
 | Using `i32::saturating_add`/`saturating_sub` | They compile to QADD/QSUB, which Ryubing 1.3.3 cannot run, and `-dsp` does not stop them in ARM mode. Use plain or u32-capped arithmetic and gate the build ([Diagnostics](diagnostics.md)). |
 | Laying out ImGui text to Roboto's widths only | MHGURecomp falls back to a wider font. Measure and fall back to smaller sizes ([Rendering](rendering-and-settings.md#fonts-and-text-fit)). |
 

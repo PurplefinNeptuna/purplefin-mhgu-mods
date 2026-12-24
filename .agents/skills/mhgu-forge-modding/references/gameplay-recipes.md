@@ -2,9 +2,13 @@
 
 ## Target camera tap (Lock-on Target)
 
-Lock-on Target does what clarkekoko's lock-on and No Target Reticle cheats do with two replacing hooks. The tap logic detour runs the cheat's version for the local hunter: a tap flips a lock flag, and while it is on only bit 0 is raised, every frame, except while weapon R (`+0x13f4 & 0x65f93c()`) is held. The reticle check `0x190d4` returns 0. Layout and install: `mods/lock-on-target/docs/worked/hooks.md`.
+Use [the local tap recipe](input-and-session-recipes.md#replace-only-the-local-tap-path) for the two replacing hooks.
+The lock follows the game's camera gate and pauses during weapon aim. The reticle has a separate predicate.
 
-Running the window out every frame (0.001 before the original) also raises bit 24 through the countdown path, and the user found that ruined aiming. The earlier "Lock-on Target V1" cheat gates on `[main+0x184ddc8]` != 0 and writes 5.0 through `[main+0x2126f48]` -> +0x58. It works on Eden only because Eden's cheat engine writes 12 times a second, so the window keeps running out; written every frame, it never fires. The end path `0x5584a0([...])` == 1 clears bit 6 (tail call `0x285ec4`); bit 6 is set at `0x27ee04`.
+Forcing expiry every frame can also raise bit 24. Its role in the reported aiming issue remains unproven.
+The [native timer](../../mhgu-understanding/references/input-and-actions.md#target-camera-tap) tests opposite conditions for expiry and a second press.
+The earlier Lock-on Target V1 cheat writes 5.0 through `[main+0x2126f48]` then +0x58 when `[main+0x184ddc8]` is nonzero.
+A repeated timer write depends on cadence. Refreshing it before every decrement prevents normal expiry.
 
 The target crosshair's zoom-in animation replaying while locked looks like a twitch. The reticle draw is `0x61ecc0`, called only from `0x61e95c` (input-and-actions.md, Target camera tap). Its panel class is unconfirmed: lead `cUIOCPanelTargetCamera` (DTI size 0x58, vtable `0x177a4d0`), which does not hold `0x61e95c`'s caller `0x61e20c`.
 
@@ -20,8 +24,10 @@ General command flag 0 is shared with drawn states, so changing it globally brea
 
 The maintained conversion requires an original-accepted empty-shot row, drawn local bowgun, fresh buffered logical A edge, empty magazine at the press, reloadable reserve, matching active native reload row/frame window, and no competing eligible X action. Replace the complete local Exec, retaining native evaluation/buffering, animation, refill, and timing. Restore temporary X flag views immediately. Holds through the last shot do not create a fresh conversion.
 
-Candidate selection uses that form; the unchanged native evaluator later applies `(p,0)` for dispatch. r9's early strict check could fall back to dry fire during restrictions; r10 separated selection and dispatch and was user-accepted. This does not authorize skipping native restrictions or directly starting animations.
+For flagged postcondition 16, test capability with (player, 1). Native dispatch still checks (player, 0), including current action restrictions.
+See [deferred reload](input-and-session-recipes.md#keep-a-deferred-reload-distinct-from-an-empty-shot) for the distinct replay path.
 
-Unknown rows, ambiguous duplicates, unsupported postconditions, missing reserve, different timing, or lost ownership retain native behavior. Retain a replacement only while its native row/cache remains valid; cancel owned latches on menu/settings/sheathing transitions.
+Reject duplicate active dry shots. Take the first compatible reload. A competing eligible special X action vetoes substitution.
+Cancel owned latches on menu, settings or sheathing transitions.
 
 Forge's singleton map is built once before `sApp_run`, so objects constructed later are missing from it; check the native cells instead.
