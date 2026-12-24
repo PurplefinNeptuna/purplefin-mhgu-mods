@@ -40,6 +40,19 @@ What the game does to put a weapon model on a hunter. Offsets are main-relative,
 - Eight branches and the fall-through from `0x15430c` reach `0x154310`; none reaches `0x154314` to `0x15431c`. Each sets r1 to its format PC-relative just before. Bytes.
 - `0x2899fc(hunter, slot, model)` handles slots 7 and 8 like armor. Slot 8 exists only for types whose bit `type - 1` is set in `0x3745`: types 1, 3, 7, 9, 10, 11, 13 and 14. For other types it returns 1 and does nothing. Bytes.
 
+## The kinsect
+
+Bytes throughout; no run has checked them.
+
+- **Files.** `weapon/bug/NNN.arc` holds one model, its material and its textures, named `weapon\bug\bugNNN\...`. There are 31: 001 to 032 without 023.
+- **Request.** `0x28780c` is the only kind 36 request: slot 24, the kinsect's model as the type, and -1 as the model. The path is `weapon\bug\%03d` (`0x1557069`, case `0x153adc`).
+- **Model.** `0x288d10` slot 8 gets file ID 0x63aa + NNN from `0x286ac0` and stores the model at part +0x1384. It gives the kinsect no weapon motion group.
+- **One unit draws it.** The install `0x307f18` sets no model on the part for part kind 20. It calls hunter vtable +0x2c8 and gives that unit the model (`0x307f60` to `0x307f98`). A quest hunter with an Insect Glaive returns `uShellPlw13_000` at +0x3338; town and preview hunters return +0x26f0.
+- **Link.** The unit stores itself at part 8's +0x13bc (`0x47f448`). A part starts with its own address there.
+- **Motions.** `weapon\bug\mot\bug` (file ID 0x5b8), in `arc/player/quest/w13.arc` and `arc/player/lobby/com.arc`, serves every kinsect. Its tracks move bones 0 and 1, and a few bone 2.
+- **Bones.** Every stock kinsect has 0, 1 and 3. Most have 2 and 4 too, and 032 has 100 as its root.
+- **Per-kinsect behavior.** Part +0x1380 is the kinsect's number. Tables at `0x162b6a4` and `0x162b728` give 030 to 032 their own resting handling. That code writes to bone 1's joint without checking it exists (`0x4807a4`).
+
 ## Motion groups and weapon data
 
 - `gNN.arc` holds `rMotionList` files (`0x76820d81`) named `weapon\wTT\mot\wgTT_NN`, the weapon's own moving parts. Bytes, `w00/g00` to `g02`.
