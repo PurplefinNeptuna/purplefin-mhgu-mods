@@ -13,9 +13,10 @@ This skill is **how a plugin does things**: builds, hooks, GUI insertion, render
 
 1. Read workspace `AGENTS.md` and [How each mod works](#how-each-mod-works).
    Read the mod's AGENTS.md and DEVELOPMENT.md or the local tool's README.md.
-   Check DISTRIBUTION.json for status and hashes. For runtime failures start with P3 before P2.
+   Check DISTRIBUTION.json for status and hashes. For any reported failure, start with [P3](references/playbooks.md#p3-diagnose-a-user-report).
 2. Pick the matching procedure in [Playbooks](references/playbooks.md) and follow it step by step. Each step names the exact command or file.
 3. Open a topic reference below only when a step needs it. Before shipping anything, run the checklist in [Runtimes](references/runtimes.md).
+   Before building, read the [Humanizer](../humanizer/SKILL.md) in full and apply all four steps to every text change, even one tooltip.
 4. Finish with the playbook's commit steps and report template.
 
 ## Game data
@@ -70,7 +71,7 @@ Where the RomFS, executables, Ghidra project and sealed files are: "Game data" i
 - Two sources disagree about an offset or layout and you cannot resolve it from the original bytes.
 - The fix would change behavior the user did not ask about.
 - A public API version, layout or behavior would change. Read known clients first. Plan approval alone is insufficient.
-- A crash fix or unrequested diagnostic needs approval. Follow [P3](references/playbooks.md#p3-diagnose-a-user-report).
+- A crash fix or diagnostic needs explicit approval. Follow [P3](references/playbooks.md#p3-diagnose-a-user-report).
 - A promotion is implied but the user never said "ready to distribute" (or equivalent) for that version.
 
 Otherwise keep going, record unknowns in DEVELOPMENT.md, and finish the parts that do not depend on them.

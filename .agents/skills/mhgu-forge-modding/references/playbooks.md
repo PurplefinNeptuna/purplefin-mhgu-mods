@@ -9,8 +9,8 @@ Every playbook ends with the same rules: commit locally only after the full chec
 | The user asks... | Playbook |
 | --- | --- |
 | "Make a new mod that does X" | [P1 New Switch plugin](#p1-new-switch-plugin) |
-| "Make X also do Y" / "it misses Z" | [P2 Change a mod's behavior](#p2-change-a-mods-behavior) |
-| "It crashes / does nothing / shows wrong thing" | [P3 Diagnose a user report](#p3-diagnose-a-user-report) |
+| Any reported failure, including "it misses Z", even with a suggested fix | [P3 Diagnose a user report](#p3-diagnose-a-user-report) |
+| "Make X also do Y" with no reported failure | [P2 Change a mod's behavior](#p2-change-a-mods-behavior) |
 | "Hook function F" (as part of P1 or P2) | [P4 Add a native hook](#p4-add-a-native-hook) |
 | "It works, make it ready to distribute" | [P5 Promote a candidate](playbooks-release.md#p5-promote-a-candidate) |
 | "Fix the README/docs" of an already released mod | [P6 Support-only refresh](playbooks-release.md#p6-support-only-refresh) |
@@ -28,7 +28,8 @@ Every playbook ends with the same rules: commit locally only after the full chec
 5. **Research.** Follow the `mhgu-understanding` skill. Write every offset you rely on, with its source and how you verified it, into `mods/NAME/DEVELOPMENT.md`.
 6. **Implement.** Add hooks with [P4](#p4-add-a-native-hook). Keep game logic in small pure functions so host tests can call them without the game.
 7. **Settings (only if needed).** Either a page in the game's Options through Purple-lib (`mods/purple-lib/API.md`), or one closed-by-default tree row in `forge_onImGuiRender`. Either way, one primary INI and explicit Save. See rendering-and-settings.md. No settings means an empty `forge_onImGuiRender`.
-8. **Test.** Add host tests in `tests/`, then from the mod folder: `./build.sh test --host`, `./build.sh test`, `./build.sh verify`.
+8. **Test.** Check all player text with [Humanizer](../../humanizer/SKILL.md) before building, even one label or log line.
+   Add host tests in `tests/`, then from the mod folder: `./build.sh test --host`, `./build.sh test`, `./build.sh verify`.
 9. **Write the README** with the release README standard in `docs/DEVELOPMENT.md` (Requirements, Installation, Usage, Update and removal). Run it through the humanizer skill. Candidate ZIPs ship this README.
 10. **Register the candidate** in `DISTRIBUTION.json`: `version`, `package_name`, `archive` = `NAME-rN-candidate.zip`, `candidate` = `build/NAME/candidates/rN/delivery`, `candidate_builder` = `scripts/build.py`, and a `gamebanana` record (copy the shape from another mod; fill AI disclosure truthfully). Status stays `DEVELOPMENT`.
    Before packaging, run `python3 scripts/code_rules.py --repo mods/NAME FILES` on changed source files.
@@ -38,19 +39,24 @@ Every playbook ends with the same rules: commit locally only after the full chec
 ## P2 Change a mod's behavior
 
 1. Read `mods/NAME/AGENTS.md`, `DEVELOPMENT.md` and `DISTRIBUTION.json`. Note the current version and status.
-   For a reported failure, finish [P3](#p3-diagnose-a-user-report) first.
+   For a reported failure, enter here only from [P3](#p3-diagnose-a-user-report) step 5 or an approved diagnostic in step 6.
    For content changes, measure and report affected rows and examples before coding.
    Read known clients and get explicit approval for any public contract change before starting.
 2. **Choose the version.** A runtime change needs a new version when the current one is released, was handed to the tester, or was already packaged. Only an unpackaged DEVELOPMENT version takes more changes. The candidate guard refuses the rest.
-   - The user asking for this change is the yes for its version. Ask first only when the version would hold work they did not ask for, such as a diagnostic build.
-3. **Start it.** With the mod repo clean, run `python3 scripts/mod_lifecycle.py start NAME --reason TEXT` and commit that alone. It archives a READY release by move into `backups/accepted/NAME/` and moves `DISTRIBUTION.json`, `mod.json`, `scripts/paths.py` and `manifest.json` to `rNEW`. Never copy, bump or archive these by hand.
-4. **Fix what `start` prints.** It lists the lines still naming `rOLD`: typically the plugin label in `forge_onLoad`, the startup log line, tests that assert the label, and internal documentation. Keep lines about `rOLD` itself, and leave dated records in EVIDENCE.json alone. Keep unpublished versions out of player text.
+   - A requested feature authorizes its version. A diagnostic always gets its own version after approval.
+3. **Start a new version only when needed.** Before running `start`, confirm any required crash, diagnostic and public API approvals in chat.
+   With the mod repo clean, run `python3 scripts/mod_lifecycle.py start NAME --reason TEXT` and commit that alone.
+   It archives a READY release by move into `backups/accepted/NAME/` and moves `DISTRIBUTION.json`, `mod.json`, `scripts/paths.py` and `manifest.json` to `rNEW`. Never copy, bump or archive these by hand.
+4. **If you ran `start`, fix what it prints.** It lists the lines still naming `rOLD`: typically the plugin label in `forge_onLoad`, the startup log line, tests that assert the label, and internal documentation. Keep lines about `rOLD` itself, and leave dated records in EVIDENCE.json alone. Keep unpublished versions out of player text.
    - If this version removes a feature, control or mode, also grep its words in `src/`, `core/src/` and log strings, and fix every comment, name and message that still describes it.
-5. Make the change. If it needs a new hook, use [P4](#p4-add-a-native-hook). Add or update a host test that fails without your change.
+5. For a proven failure, first reproduce the logged case in a host or ARM fixture on the editable candidate.
+   Make the change. If it needs a new hook, use [P4](#p4-add-a-native-hook). Add or update a host test that fails without your change.
    - **One structural change per candidate.** If you have two fixes, ship the one the last run proved and hold the other. When a packaged candidate has not been run yet, the next version supersedes it instead of building on its result. Tell the user which one to run.
    - **Test the state after your writes.** When the change writes game state (links, flags, cache pointers), build the fixture's tree and run your write on it. Then run two things over the result. One is a port of the native consumer (for GUI trees, the decompiled walker). The other is your own code that runs on later frames (per-frame readers, apply, restore). Assert what they produce: for a walker, every node visited exactly once, every enter entry matched by its exit, and the exact cache length. A fixture that only checks the state before your writes proves nothing about them.
    - **Trace the consumer of each native write.** Name the function that reads the field and any dirty bit or cache in front of it. No host fixture can cover game code, so this is the only check before a run.
-6. From the mod folder: `./build.sh build`, `./build.sh test`, `./build.sh verify`.
+6. **Before building**, read [Humanizer](../../humanizer/SKILL.md) in full. Mark, draft, check and finalize every changed string.
+   This includes a single tooltip, label or player log line. Check every shipped language and show the final text in the report.
+   From the mod folder: `./build.sh build`, `./build.sh test`, `./build.sh verify`.
 7. Update `DISTRIBUTION.json` `reason` and evidence summary, `DEVELOPMENT.md` (replace the one current-state paragraph at the top, correct the facts in their sections, and add any refuted approach to "Do not". No run logs), and the mod's `docs/LOCAL_STATE.md` row: version, status, run state and path, with no hashes. Hashes are in each build's `SHA256SUMS`, and dated run results in `EVIDENCE.json`. Say `Gameplay NOT RUN`.
 8. **Review the premise before asking for a run.** Re-read what this version assumes against the decompile or bytes, and against the tester's own words. If it fails, withdraw the candidate and say why; this has saved whole runs.
    Run `python3 scripts/code_rules.py --repo mods/NAME FILES` on changed source files before packaging.
@@ -59,14 +65,16 @@ Every playbook ends with the same rules: commit locally only after the full chec
 
 ## P3 Diagnose a user report
 
-Follow [Runtime evidence](../../../../AGENTS.md#runtime-evidence). Do not change code until step 5 or an approved diagnostic.
-Before proposing a fix, quote each causal link and evaluate the proposed trigger on logged values.
-If any link is unproven, go to step 6.
+Follow [Runtime evidence](../../../../AGENTS.md#runtime-evidence). Steps 1–4 are for diagnosis.
+Do not start a version, edit code, build or commit a fix during diagnosis.
 
 1. **Which run?** Ask or determine: emulator (Eden, Ryujinx, MHGURecomp, real Switch), date/time, which mod version they think they ran.
 2. **Read the newest log**, not an old one: Eden `~/.local/share/eden/log/eden_log.txt`; Ryubing 1.3.3 `/mnt/storage2/Programs/Ryubing-1.3.3/app/portable/Logs/` (newest file; Ryujinx-Nextendo counts as a superset, so test on Ryubing); MHGURecomp `/mnt/storage2/Programs/MHGURecomp/recomplog.txt` (its `run.sh` replaces it each launch).
    - Copy it to `work/NAME/runs/rN-<emulator>-<YYYY-MM-DD>.txt` before anything else, because the next launch overwrites it. Eden also keeps only a rolling 100 MiB window, so a long session can lose a build's lines while it runs. Ask for a copy after every run, and for the tester's exact words.
-3. **Match the bytes.** `sha256sum` the installed NRO/assets (read-only) and compare with `DISTRIBUTION.json` payload hashes and the candidate folder. If they differ, the report is about a different build; say so.
+3. **Match the bytes.** Use `sha256sum` on the installed NRO and assets. Match them to the packaged files and `SHA256SUMS`.
+   Check `DISTRIBUTION.json` for release pins. A DEVELOPMENT version can have empty pins.
+   If the hashes differ, report the mismatch and identify the actual build before continuing.
+   If you cannot match the run to a build, stop and ask for the missing evidence.
 4. **Find the failing stage.** Walk this list and stop at the first stage the log does not prove:
    1. Module loaded.
    2. `forge_onInit` startup line.
@@ -84,11 +92,19 @@ If any link is unproven, go to step 6.
    - **Two candidates in a row with no visible effect?** This counts as two gate failures, even when every logged gate passed. Stop and go back to static research. Ask before building a forced-value one whose effect the eye cannot miss.
    - **The mechanism works and only a value is unknown?** Ask before building a session-only tuner instead of rebuilding per guess: one closed Plugin UI row, sliders that write a draft, Apply and Reset, and a line saying which state is live. Bake the accepted value into the build and remove the panel with P7. Check that an untouched control leaves the same state as Reset.
    - **One hypothesis per candidate.** Before the user runs a candidate, write in the report what they will see and which logged values will confirm it. A run that matches neither prediction refutes the hypothesis; do not reinterpret it afterwards.
-5. **Reproduce the proven failure.** Use the logged case in a host or ARM fixture under P2's editable candidate.
-   Never rebuild or test a packaged or released version. After a crash, explain the cause and proposed fix.
-   Wait for approval before building or committing. Continue with [P2](#p2-change-a-mods-behavior).
-6. If any link lacks evidence, ask before starting a diagnostic candidate (its own version, bounded logs outside hooks, at ERROR level because stock Forge filters below ERROR). Log every missing link and the exact trigger. Then ask the user to run it. Say exactly what to do and which log to send back.
-7. Report what the log proves, what it does not, and the next step.
+5. **Check the cause before proposing a fix.** Quote the tester's words and each link from the log.
+   For each link, name the writer and update, quote the value and evaluate the exact condition the fix would test.
+   - **Any gap?** Go to step 6. A crash report alone proves only the symptom.
+   - **Diagnosis only?** Report the evidence and stop.
+   - **Proven crash?** Explain the cause and proposed fix. Ask for explicit approval and stop until the user approves that fix.
+     Once approved, continue with P2.
+   - **Requested fix with all approvals?** Continue with [P2](#p2-change-a-mods-behavior). Reproduce the case there.
+     Never rebuild or test a packaged or released version.
+6. **Missing evidence.** Mark each gap "unproven" and report what the log proves. Use static research to name the missing values.
+   For diagnosis alone, stop here. Otherwise propose one diagnostic that records every missing link and the exact trigger.
+   Ask for approval and stop until the user agrees.
+   After approval, use P2 for a separate diagnostic version. Bound logs outside hooks at ERROR level because stock Forge filters below ERROR.
+   Tell the user what to run and which log to send. Start again at step 1 with the new run.
 
 ## P4 Add a native hook
 

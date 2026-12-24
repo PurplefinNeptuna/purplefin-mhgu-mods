@@ -13,11 +13,11 @@ Use the source for behavior, DISTRIBUTION.json for delivery and run logs for run
 | A mod's settings in the game's Options (Mod Options) or topics in the game's help | `mods/purple-lib/API.md`; copy from Purple-lib Tester (every feature) and Please do Better (a shipping mod's page); rules in forge-modding `references/plugin-apis.md`, "A library that calls its clients" |
 | Game code, Ghidra/DTI, resources, IDs, native GUI research, menus and screens | `.agents/skills/mhgu-understanding/SKILL.md` (step-by-step: its `references/research-playbook.md`). It holds only what the game does |
 | Understand or reuse a mod | [How each mod works](.agents/skills/mhgu-forge-modding/SKILL.md#how-each-mod-works). Read the skill recipe, then check its source. |
-| Investigate a runtime failure | Read "Runtime evidence" below, then [P3](.agents/skills/mhgu-forge-modding/references/playbooks.md#p3-diagnose-a-user-report) before P2. |
+| Any reported failure, even "it misses Z" | Read "Runtime evidence" below. Start with [P3](.agents/skills/mhgu-forge-modding/references/playbooks.md#p3-diagnose-a-user-report) even if the user suggests a fix. |
 | Cut a showcase video | [Showcase](.agents/skills/mhgu-forge-modding/references/playbooks-release.md#showcase) |
 | Toolbox (START_TOOLS.sh, scripts/tool.sh), Ghidra, ARC/GMD/Kuriimu2, models | docs/TOOLS.md |
 | HD Project resources, merge order, ownership | mods/hd-project/README.md |
-| User-facing prose (READMEs, guides) | `.agents/skills/humanizer/SKILL.md` and the release README standard in docs/DEVELOPMENT.md |
+| Any player or maker text, even one word | Read `.agents/skills/humanizer/SKILL.md` in full. For a README, also read the release standard in docs/DEVELOPMENT.md. |
 
 ## Always
 
@@ -304,12 +304,16 @@ into a chain of clauses.
 
 ## Runtime evidence
 
-**Prove the cause before proposing or building a fix.** Quote run log values for each link,
-including the writer, update, value and exact condition the fix would test.
-Check that condition against the recorded values. Static research tells you what to log.
-Mark missing links "unproven" in chat and propose a diagnostic that covers them.
-Ask before starting that build. After a crash, explain the proven cause and proposed fix.
-Wait for explicit approval before building or committing the fix.
+**Start with P3.** Save the latest log, match the installed payload hashes and quote the tester.
+For each link, quote the writer, update and value from the log. Check the exact condition
+the fix would test against those values. Follow the first matching case.
+
+1. **Missing evidence.** Mark each gap "unproven" in chat. Use static research to propose
+   a diagnostic for those gaps. Ask and wait for approval before starting its version.
+2. **Proven crash.** Explain the cause and proposed fix. Ask and wait for explicit approval
+   before starting a version, changing code, building or committing the fix.
+3. **Other proven failure.** If the user requested a fix, continue with P2. For a diagnosis
+   alone, report the evidence and stop. Check public API approval separately in every case.
 
 Paths for RomFS, the library, each emulator's mods, logs and saves, and what each `run.sh`
 copies, are in docs/LOCAL_STATE.md, "Emulators and runtime paths". Never symlink an emulator save.
