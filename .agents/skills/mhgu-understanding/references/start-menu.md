@@ -12,8 +12,15 @@ Three classes share the base `uUIStartMenu` (1,712 bytes, vtable `0x177adac`): v
 | +0x4c | Top menu index; 5 is Hunter's Notes (4 Palicoes) |
 | +0x50 | Submenu row chosen on A; +0x58 page step (0 open, 1 running), +0x5c page shown |
 | +0xa8 / +0xb0 / +0xb8 | Row arrays {u8 enabled, 3 pad, u32 text pointer}, counts +0xac / +0xb4 / +0xbc. The base constructor `0x66de60` sizes the submenu array to 7 (`mov r0,#7; str r0,[r4,#0xb4]`) |
-| +0xc0 / +0xc8 / +0xd0 | Help arrays, 12-byte entries {vtable, u8 flag +4, u16 file +6, u16 message +8, u16 0xffff +10}; the +0xc8 count is +0xcc, its allocation unread |
-| +0xd8, +0xfc, +0x120 ... | Cursors, 0x24 bytes each: row on the page u8 at cursor +0xd, rows per page u8 +0xe, page u16 +0x10, row count u16 +0x14. +0xd8 is the top list's (+0xe5, +0xe6, +0xe8), +0xfc the submenu's (+0x109, +0x10a, +0x10c). `0x66f644` divides by +0x10a and stores the page in +0x10c |
+| +0xc0 / +0xc8 / +0xd0 | Help arrays, 12-byte entries {vtable, u8 flag +4, u16 file +6, u16 message +8, u16 0xffff +10}; the +0xc8 count is +0xcc, seven entries requested at `0x66dfec` |
+| +0xd8, +0xfc, +0x120 | Cursors at stride 0x24. Row and rows per page are bytes +0xd and +0xe. Page and row count are halfwords +0x10 and +0x14. |
+Top cursor row, page size and page are +0xe5, +0xe6 and +0xe8.
+At 0x66f644 the submenu reads rows per page at +0x10a. Divide selection +0x50 by that byte.
+Store the zero-based page at +0x10c and the remainder at +0x109.
+The base constructor computes menu +0xc8 as menu +0x580 minus 0x4b8 at 0x66df8c.
+At 0x66dfe4 it passes seven to 0x625138. Growth requests 12 bytes per entry at 0x62516c–0x625174.
+A null allocation branches to the count store at 0x62533c. Check the pointer before trusting the count.
+
 
 | Slot | Lobby / quest | Role |
 | --- | --- | --- |

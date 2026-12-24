@@ -8,6 +8,7 @@ The checks below describe static code. Probe names identify ways to test it. The
 * Start at src/features.rs and src/hooks.rs. Check program and build first, then each overwritten eight bytes.
   Exact interior taps and the chat receiver can refuse where forwarding entries can chain.
   Shared attach refusal disables all three skin families. A request or path refusal disables that family alone.
+  src/features.rs logs hook refusals. Only failures carrying a feature ID mark rows unavailable.
   Without armor hooks, return choice -1 and skip armor reconciliation to avoid endless retries.
   MESSAGE_ONLY still calls clients, handles settings and notices, and attempts weapon hiding and volume. It skips sync.
 * In core/src/package.rs and src/package.rs, walk nativeNX/arc/skins/FOLDER breadth first.
@@ -46,7 +47,9 @@ The checks below describe static code. Probe names identify ways to test it. The
   Accept empty helm and waist paths and clear their models. Invisible retains the actual mesh until mask application.
 * At 0x288d10 strip arc\ from the completed path and use manager cell 0x2126a64, vtable +0x38.
   Stock numeric file IDs cannot resolve custom models. Set MOD, CTC and CCL via 0x3071f8, 0x307238 and 0x307278.
-  Put helm display at +0x23a8. Clear absent resources. Each chain uses collision from its own archive.
+  Stop before writes if MOD is absent. Set CTC on slots 0, 1, 2 and 4, CCL on all. Clear missing physics inputs.
+  Release lookup references after setters retain their own. For helm display +0x23a8 transfer the new reference directly.
+  Release the old display only on replacement. Each chain uses collision from its own archive.
   Physics off clears both moving resources. Keep non-body physics enabled when the parts tap failed.
 * src/still_parts.rs tracks 64 parts cyclically. At 0x306e58 write 0x1000000 instead of 0x9000000 to +0x4a8
   for still parts. Clearing bit 27 restores parent-based joint construction. Body links still copy joints 0–19.
@@ -64,6 +67,8 @@ The checks below describe static code. Probe names identify ways to test it. The
   Recheck strands every frame and disable only those containing face joints via 0xc740dc.
   Even disabled animation must write rest values. See tests/face_probe.py and tests/face_strands.py.
 * core/src/expression.rs fades over 300 ms. Apply sleep and cart overrides before motion and damage.
+  Decode motion as ((motion >> 8) & 15) × 1000 + (motion & 255). Close eyes for category 256 or 64:29.
+  Close them for cart 512:0 or 512:1 except motion 1016. Stamina uses six units per point.
   Prefer flex and food motions over category 64 or hunger. Actions 27 and 28 there indicate fatigue.
   Handle motions 1010 and 39 after damage. Stamina or cap at most 150 can trigger tired.
   Remote stamina is unreliable. Missing tired falls back to a half blink.
@@ -80,7 +85,9 @@ The checks below describe static code. Probe names identify ways to test it. The
   Check the commit before exposing ready parts. Clean obsolete copies in batches of 16 until short or no progress.
   Cleanup ignores the commit result. Verify persistence independently.
 * src/load_filter.rs intercepts both blocking and asynchronous loads through sResource +0x13040 with context +0x13044.
-  Match both roots at +0x4024 and +0x4028. Rewrite only known ready paths to savedata: or the actual folder.
+  Call the previous filter with its saved context first. Match the resulting path against roots +0x4024 and +0x4028.
+  Read each pointed string at +8. Root plus \arc\weaponskins\ must total under 96 bytes or prefix setup fails.
+  Allow 32 bytes for the armor suffix. Redirect only known ready paths to savedata: or the actual folder.
   Test failure recovery with tests/failed_copy_check.py and redirection with tests/saved_probe.py.
 * src/progress.rs counts pending copies at mount, adds voice clips at build start and advances even on failed attempts.
   Display the slower of shader and conversion progress. The English title avoids sharing busy language buffers.
@@ -102,11 +109,15 @@ The checks below describe static code. Probe names identify ways to test it. The
 * Compare core/src/sync.rs with src/sync.rs. Send Skin: Hunter X, Weapon Y using lowercase hex with zero for none.
   Parse whole typed lines with 1–16 digits into u64. For Prowler use ID MtCRC with bit 32 set.
   The second line uses Skin: Palico X, Weapon Y, Hide HHHH for the first companion and hunter part looks.
-  Default absent Hide to zero and allow comma-space extensions. Suppress repeated all-zero companion state.
+  Default absent Hide to zero. Mask the u16 to 0x3ff. Only companion lines allow comma-space extensions.
+  Fit payloads in 119 bytes plus NUL. Limit sender indices to 0–3. Suppress repeated all-zero companion state.
 * Check every 30 updates. Restart a two-tick wait on options close, member appearance, first announcement
   or a carried-type change affecting the line. Defer companion traffic behind hunter traffic.
   Retry missing sender prerequisites next tick. Use procedure 107, group 10 plus member and mode 1 at 0x21e204.
-  Game communication settings can still block delivery. Unmodified clients may see the text.
+  Check OUT_READY, player data and procedure. No separate name check or delivery acknowledgment exists.
+  Communication settings can block delivery. Unmodified clients may see text.
+  Compare packed sizes, size words and first 1,024 packed bytes per model and texture before trusting a fingerprint.
+  Changes later in equal-size entries can collide. A random collision estimate assumes uniform independent hashes.
 * At 0x21e580 consume recognized typed lines including echoes. Only record valid remote members.
   Forward everything else. Clear IDs on departure, disconnect or becoming local. ANSWERED prevents reply loops.
   Apply peer choices only when allowed and locally available. A message-only session installs no sync.

@@ -30,7 +30,10 @@ The four heard cases agree: 1 `sys_kettei` (accept), 2 `sys_cancel`, 3 `sys_bubu
     - No parameter byte follows a wave's length or rate. Those live only in the wave file (Waves, below). In hunter voice banks, clips of 80 to 97110 samples at 8000 or 48000 Hz differ only in bytes 9, 0xe, 0x3e and 0x4c..0x4e (`f01`, `f11`).
     - Groups of 12 bytes from 0x14: a u32 holding the u16 group id and the wave count in bits 17..26, then a u32 first wave.
     - Then each wave as a null-terminated path and 80 bytes of parameters. In memory they are 84-byte records: +0 the wave resource, +4 the parameters.
-    - One wave path can sit in several rows, each with its own parameters. Of 3,009 banks in RomFS, 255 put one wave in two or more groups; `snd_FS02_soil` has `FS02_soil_a` in groups 0 to 4. No bank's group ranges overlap (RomFS scan).
+    - A wave path can appear in several parameter rows. Of 3,158 bank entries in 2,446 archives, 1,630 repeat a wave path.
+      The same path occurs in multiple groups in 517 entries, representing 256 distinct bank paths.
+      In snd_FS02_soil, FS02_soil_a occupies groups 0 to 4. No nonempty group ranges overlap.
+      Across the 48 hunter SRQR tables, 47 include request 20. The exception is m/vo/54.arc.
   - A wave answers a key when parameter bytes 0x4c <= key <= 0x4d (memory +0x50, +0x51; the picker `0x876ab0` compares them), within the request's group. When several waves of the group answer, the picker chooses by weight, parameter byte 8 (memory +0xc): request 38 of `snd_com_qst` plays `pl_haraheri` 3 times in 7 and the silent `blank` otherwise.
   - **Random clips for one request** (the picker's code run in Unicorn, and all 273 weighted groups of 125 stock banks).
     - Parameter byte 8 is the wave's weight. The u16 pair at 0x3e is its share of the roll, counted over the whole group in file order: first 0..w-1, the next from w.

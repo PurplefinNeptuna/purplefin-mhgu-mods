@@ -31,6 +31,10 @@ Use body table +6 with message zero for title and head. Supply 1..16 pages with 
 Keep page text within five CRLF-separated lines. Change count byte +4 and pointer +8 in the copy.
 Keep the allocation alive. The native byte count includes existing topics. Drop later additions beyond 255.
 An access or allocation error stops installation without reverting earlier categories. Overflow logs depend on completing installation.
+The count loads at 0x5ab550, 0x5abb04, 0x5abbd0 and 0x5abcdc are unsigned bytes.
+Use ceiling division by eight for the observed grids. The recorded 211 global and 202 set topics yielded 27 and 26 pages.
+The combined set-topic registration count spans multiple sets. It cannot predict one set's last page.
+Use the registration address for purplelib_add_set_help and purplelib_options_shown. Copying the record changes its key.
 
 ## Attach the submenu without taking over ordinary Options
 
@@ -74,6 +78,9 @@ Cancel a picker first, otherwise pop to the stored row. B on the top list closes
 
 Kind 8 displays up to sixteen labels. Accept 2–65,535 values. An invalid client get reads as zero.
 Numbers, text, larger label sets and even short labels at zero-based rows 22–24 use previous/current/next.
+At 0x5e5f74..0x5e5ffc, page 2 rows 6 and 7 can confirm a change to 1.
+At 0x5e61b0..0x5e61cc, page 3 row 0 can confirm any changed nonzero value. These are zero-based positions.
+Keep the native center value stable across confirmation. Apply changes through the client callback.
 Those positions can trigger game-specific confirmation. Keep native get at 1 and use 0/2 for steps.
 Hide unreachable ends with min or max 1. Cancel 1 restores only a matching set/row browsing snapshot.
 At frame end step repeat +0x6c34 minus fresh presses +0x6bfc, left first. Dirty and play tone 4 on success.
@@ -93,6 +100,14 @@ Its 64-entry ring drops and counts newest arrivals, so callbacks can be lost. On
 Preserve foreign entries. Skip additions when full. Relayout after removal with the original preset and flags.
 `src/wrap.rs` resolves object 4 through GUI +0x24, table +0xf8 and count +0x298.
 Use instance 1 part 13 or subclass instance 9 part 1. Recognize direct text instances before looking up parts at +0xd8.
+In the checked main, verify set-text slot +0x64. Vtable 0x1777b48 uses 0x642b6c and 0x1777bc0 uses 0x6431bc.
+Object holders 0x178fdc8 and 0x178fe58 use +0xf8 bits 18..19. Instance holders 0x178f7ac and 0x178f848 use +0x118.
+Use matching getters and setters at 0xa53318/0xa53324 or 0xa3d434/0xa3d440. Preserve AutoScale.
+EVIDENCE.json records mode 1 splitting words. Mode 2 wrapped at spaces in the measured text.
+In src/wrap.rs::find, failure 1 means no recognized bar. Failure 2 covers the GUI, table or instance bound.
+Failure 3 means no instance, 4 no part and 5 an unsupported holder. An unreadable word also yields zero.
+Only the first report is published. Later opens still try the lookup. Restore checks the current class at the saved address.
+A recognized class alone cannot prove the same object still owns that address.
 Save AutoWrap through matching object or instance accessors, set 2 and restore only on a recognized holder.
 Keep AutoScale intact. About 65 characters per line was observed on two hosts. A fourth line can overflow.
 
@@ -100,6 +115,10 @@ Keep AutoScale intact. About 65 characters per line was observed on two hosts. A
 Clamp page to the topic's last page. Skip hidden panels and null strings. Set title 0x11 part 2 and body 0x14.
 For set help borrow category 18, preserve count neighbors and publish at most 255 topics using its count byte.
 Keep NO_HELP cleared only across the open call. Restore the table on refusal or update after close.
+Use 0x65f830 for the help action. Setting +0x446d swaps bits 0x1 and 0x8. Guide glyphs are 15 and 14.
+Save the current category pointer at 0x176fd0c + 18 × 4. It can already contain globally added topics.
+Read flag 0x176fdf8 before clearing via 0x65efcc. Open with 0x65ed60(18, 0xffff).
+Only call 0x65efc8 if the flag was set. Restore the table even on forced closure.
 Replace the category caption on mode switch. Close before queueing an open callback.
 Options stays shown underneath. Query help separately with the registered record address.
 

@@ -14,19 +14,38 @@
 | `0x178660` | Shot HZV calculation, copied after return |
 | `0x0a2664` | Poison tick: reads pending `work+0x5d66` after return |
 | `0x0aac54` | Blast detonation: reads the blast table s16 +0xc at entry |
-| `0x09978c` | Mount finisher inside monster update: r4 amount, `[sp+60]` work block |
+| `0x09978c` | Ride damage (finisher inferred) inside monster update: r4 amount, `[sp+60]` address of the work pointer |
 
-The numbers here are Damage Numbers' hook kinds, not viewport indexes. Typical nesting is collision 0, melee 6/tap 5, final damage 1. All five hit handlers are reached from the collision function, so its scope encloses every hit. Join final damage to the closest matching collision/monster scope, then pop only the returning scope. The viewport hook (kind 3) and camera tap (kind 4) are a separate route. The Forge skill owns the assembly/TLS lifetime procedure.
+The numbers here are Damage Numbers' hook kinds, not viewport indexes. Typical nesting is collision 0, melee 6/tap 5, final damage 1. All five hit handlers are reached from the collision function, so its scope covers those routes. Status events bypass it. Join final damage to the closest matching collision/monster scope, then pop only the returning scope. The viewport hook (kind 3) and camera tap (kind 4) are a separate route. The Forge skill owns the assembly/TLS lifetime procedure.
 
 ## Interpret outcome and owner
 
-Positive finalized HP contribution is display damage; native type 0x1d healing is excluded. Preserve physical hitzone separately from damage weighting. The shared tint rule is bounce first, otherwise physical HZV>=45 weak color, lower/unknown ordinary color. Unknown HZV is represented as-1. Affinity uses a separate critical field: native 1 negative, 2 positive, other none. Critical state does not make an arbitrary hitzone weak.
+Exclude healing type 0x1d and nonpositive contributions. Keep physical hitzone distinct from damage weighting.
+In core/src/lib.rs, tint gives gray to bounce or poison first. Blast and Status use the weak color.
+Other events need a physical hitzone of at least 45 for weak color. Unknown −1 stays ordinary.
+Native critical 1 is negative and 2 positive. Neither changes this threshold.
+At tap 5 select low d11 for r0 = 1 or low d10 for zero. Require the same monster in scopes 0 and 6.
+On shot return require matching hit and monster plus bit 0 at hit +0x30.
+Multiply the float at the pointer saved from stack +4 by 100. Both routes truncate finite values in 0..32767.
 
-Separate source (Attack, Monster, Object, Tick) from owner (local hunter/Palico, remote hunter/Palico, unknown). Current admission accepts direct attacks from the local hunter/Palico, admitted monster/object damage independently, and suppresses Tick. Resolve native source tags conservatively; do not count every unexplained hit as local.
+Read primary, subtype and secondary at hit +0x10, +0x6d and +0x6e.
+Follow core/src/capture.rs::attack_owner and core/src/lib.rs::source_outcome through src/runtime.rs.
+Primary 0 or 3 uses the owner at hit +0xc. Other sources use +0x70.
+An identified owner permits Attack for primary 0 or 3, triples (2,1,0), (2,4,3), (2,8,3) and kinsect (6,1,0).
+Only local hunter or local Palico attacks display. A remote capture need not be visible.
+Subtype 2 with primary 1 or primary 2 secondary 1 gives Monster. Triple (2,8,0) requires a known owner for Object.
+Primary 2 secondary 2 requires Stage. Follow shell +0x136c then +0xc. Require owner +0xc masked by 7 in 1..2 and +0x1052 equal to 9.
+Unknown source byte 255 and generic Tick do not display. Status 4, Poison 6 and Blast 7 have independent paths.
+For these three read work through monster +0x1428, require 0x378 readable bytes and position at work +0x40.
+At the ride tap [sp+60] holds the address of the work pointer. Subtract 0x1428 for the monster.
+The mount-finisher label is inferred. Capture r4 before the displaced loads.
 
 Local hunter identity uses session+0x30 and the four-player table from [Input and actions](../../mhgu-understanding/references/input-and-actions.md). Native kind 0/3 ownership first compares hunter identities. A companion's work entry/master index distinguishes local from remote Palico. Missing objects/unsupported tags remain unknown. Display consumers compare copied identity values and never dereference them later.
 
-Bounce feedback copies both player attack entries and associates the one active entry with finalized damage using attack identity/counter and the captured scope. Do not recolour all simultaneous hits because one feedback slot says bounce. Epoch+serial+target+producer identity support duplicate suppression. Reset display epoch when player/camera context changes.
+Bounce requires local hunter melee tags 0 and 1, one active attack of two, and zero resolved, hit and attack effects.
+Match player, +0x2522 attack counter, attack pointer, flags and critical. Consume the association once.
+Feedback hzv 1 marks a match and damage carries the old serial. Require age under 0.1 seconds.
+Match epoch, serial, target and mailbox index. Reset the display epoch on player or camera context changes.
 
 Current fixed capacities are 64 capture scopes, 16 producer mailboxes×256 records, 256 pending events, 128 visible numbers, 512 recent identities. Pool exhaustion/overflow is bounded; queued data remains independent of thread-local object teardown. These are implementation limits, not native game counts.
 

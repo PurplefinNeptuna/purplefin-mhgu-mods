@@ -57,7 +57,7 @@ More code, read from the bytes:
 
 All in the dump's `nativeNX/loc/arc/resident.arc`.
 
-`table/kireajiData.kad`: 8-byte header, 164 entries of seven u16 cumulative thresholds. The tier index is how many thresholds are strictly below the sharpness value (main+`0xf4794`); all 12 measured transitions fit that rule and no type fits the non-strict one. Every entry is monotonic, starts at 10 or more and ends at 450, so tier 7 is unreachable. 70 bands are zero-width, 58 of them tier 6 (`..., 450, 450`), and the rule never lands in one.
+`table/kireajiData.kad`: 8-byte header, 164 entries of seven u16 cumulative thresholds. The tier index is how many thresholds are strictly below the sharpness value (main+`0xf4794`); all 12 measured transitions fit that rule and no type fits the non-strict one. Every entry is monotonic, starts at 10 or more and ends at 450, so tier 7 is unreachable. 58 rows have repeated thresholds. In total, 70 bands are zero-width, 58 of them tier 6 (`..., 450, 450`), and the rule never lands in one.
 
 `table/weaponNNLevelData` for the 11 melee weapons has an 8-byte header and these strides: 15 for 00, 01, 02, 03, 07 (Long Sword) and 13; 16 for 09 and 12; 17 for 08, 11 (Dual Blades) and 14. Each row starts: int32 level ID, u8 base ID, u8 level, u8 kireaji type, u8 sharpness amount, int16 raw. All 8766 rows have an even amount from 0 to 12 and a valid kireaji type, and file sizes match `8 + entries * stride`. Bow and bowgun tables were not read.
 

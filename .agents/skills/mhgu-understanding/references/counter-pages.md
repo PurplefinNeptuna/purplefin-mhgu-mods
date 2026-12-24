@@ -4,9 +4,14 @@
 
 Bytes; row decorations built on these rules were seen working in a run.
 
-**Counter.** `uUIQuestCounter` (vtable `0x177e2d4`): update slot 9 `0x781e34` runs the state dispatcher `0x781e60`, then the list draw `0x782af8` for states 1..2; draw slot 18 `0x781bb0`. State byte +0x3c: 0 rebuild (`0x783074` re-runs the rows, plays sound 121, moves to state 1), 1 rank page, 2 star page, 5 quest list (meanings upstream). Native writes are `strh`, so +0x3d clears with it. The village counter is the same class; `0x6e3f64` belongs to `uUIArenaCounter` (vtable `0x177d7e4`). `info` is counter +0x3c.
+**Counter.** uUIQuestCounter vtable 0x177e2d4 has update 0x781e34 at byte offset 0x24 and draw 0x781bb0 at +0x48.
+After 0x781e60 the update calls 0x782af8 when the low three bits at +0xc are 1 or 2.
+Keep that gate separate from the page byte at +0x3c. State 0 rebuilds through 0x783074 and plays sound 121.
+Native halfword writes clear +0x3d. The info structure starts at counter +0x3c.
+The village uses this same class. For arena, uUIArenaCounter vtable 0x177d7e4 has update 0x6e243c at slot address 0x177d808.
+Its draw path calls 0x54d030 at 0x6e3f64. The ordinary counter calls it at 0x782bb0.
 
-**Row builders** (`cUIOQuestList`, vtable `0x1774b98`, holder +0x24, reached as `0x65cb3c(counter, 2)`). The list draw switches on the list's kind byte +0x3c (1..11):
+**Row builders** (`cUIOQuestList`, vtable `0x1774b98`, holder +0x24, reached as `0x65cb3c(counter, 2)`). The list draw switches on the counter's page byte +0x3c (1..11):
 
 - 5, 7, 11: quest rows (`0x54d030` -> `0x616cb0`).
 - 1: rank rows `0x616164`.
@@ -39,7 +44,7 @@ That setter stores the count as a halfword at cursor `+0x14` and a byte at curso
 
 **Urgent pool** per code: the index is `[0, 2, 1, 3, 4][code]` (`0x1650aa0`). Each pool holds 16 IDs at `selector + 104 + 64 * i`, with a u16 count at `selector + 424 + 2 * i`. A quest shows when it is available and not cleared (`0x523da4([0x1897f78] + 0x42c, quest)` is 0). **Special Permit**: 18 groups of up to 16 IDs at `0x3bc9e0(selector, i)` (`[selector + 0x1b4] + 64 * i`), counts u16 at `selector + 440 + 2 * i`, kept by `0x54af8c`.
 
-**Which quests a page lists.** `0x54b994(ctrl, info, page, mode, first)` fills one page of eight quest rows (`page*8 .. page*8+7`) and returns how many quests passed; callers `0x54b834` (village `0x6e4554`, hub `0x782108`/`0x782268`) and the counter's step `0x54c130` (`0x54ca08`/`0x54ca30`).
+**Which quests a page lists.** `0x54b994(ctrl, info, page, mode, first)` fills one page of eight quest rows (`page*8 .. page*8+7`) and returns how many quests passed; callers `0x54b834` (arena `0x6e4554`, ordinary counter `0x782108`/`0x782268`) and the counter's step `0x54c130` (`0x54ca08`/`0x54ca30`).
 
 List number = row byte + 1, with these remaps:
 

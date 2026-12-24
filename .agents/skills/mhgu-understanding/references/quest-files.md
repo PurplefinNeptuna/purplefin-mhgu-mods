@@ -1,6 +1,8 @@
 # What a quest gives: rewards, carves, gathering, fishing
 
 Use this to answer "where can the player get item X" from the game's own files. Read from all 1,854 quest files of the 1.4.0 RomFS. Paths are relative to `nativeNX/`. ARC and other container layouts are in [File layouts](file-formats.md#file-layouts).
+Of the 1,854 numbered archives, 1,849 contain type 0x1bbfd18e. The five exceptions are q0090039 and q1111016 through q1111019.
+Read quest ID at +12 in each 369-byte record. Joining IDs below one million to village/common.arc quest_group gives 1,302 matches.
 
 ## Files and records
 

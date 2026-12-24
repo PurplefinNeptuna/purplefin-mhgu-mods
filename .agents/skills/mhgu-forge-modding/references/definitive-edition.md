@@ -9,7 +9,7 @@ An IPS32 file for main (`FB08F1D20FD1204FE7070672777F869B.ips`, file offset - 0x
 | Site | Word (3.0.0 / 3.1.0) | What it does | Effect on our mods |
 | --- | --- | --- | --- |
 | `0x3b7de8` quest list job loop | `e28ff790` both | Renames its placeholder quest-group entries | Village Quests in Hub accepts it |
-| `0x3b2194` in quest script query `0x3b2174` | `e28ff790` both | Answers 1 for its own quests | Village Quests in Hub accepts it |
+| `0x3b2194` in quest script query `0x3b2174` | `e28ff790` both | Returns 1 when handled. Reads star board access for installed quests and allows present tours. Writes the answer through regs[R1] | Village Quests in Hub accepts it |
 | `0x3bb318` star board fill (`board_put`) | `e28ff790` both | `tour_board` puts its Harvest Tours and ported quests first and returns 0; the fill's own code follows | Village Quests in Hub r7 accepts it and flips around the fill's three callers; r6 refuses it |
 | `0xb80fd0` atlas lookup | `e28ff771` both | To +0xabfd8; stub +0x3614 / +0x3a64, handler +0xd47c / +0xdbbc, the same code; claims only ids with top 24 bits `0x4d4800` | WishFinder accepts it and still gets the game's record for ids 9 and 21 |
 | `0x19443c` item obtained bit | `e28ff798` / `e28ff799` | To +0x7f444 / +0xbf444; stub +0x4344 / +0x47dc, handler +0x8ad0 / +0x9148, the same code; replaces the function | WishFinder r147 accepts both |
@@ -55,6 +55,9 @@ Its frenzy rows, guest adds and upgrades equal 4.0.2's; WishFinder's `tests/de_s
 5.0.0 adds the Apex Deviants package (`shared/apex_deviants`, `notes/apex-deviants.md`): GU's 18 Deviants in the frenzy engine's Apex state.
 Its 54 quests are 2040112 to 2041816, each 2,000,000 plus the Special Permit quest it comes from; their files are `loc/arc/quest/q20NNNNN.arc`.
 An Apex quest opens once its permit quest is cleared, through the mod's `0x3b2174` answer, and drops no frenzy crystal (`frenzy.c`).
+In module/quest.c check package presence before reading the source clear bit. A missing save leaves the handled result false.
+For both 6.0.0 and 6.1.0-pre.2 the IPS redirects 0x388d40 but leaves calls 0x388da4 and 0x388dbc untouched.
+Compare 0x3ae75c and 0x3ae768 separately. Both retain their original entry words.
 At the Hub counter, `module/apex_tab.c` adds a rank row before Special Permit when GU's builder has a Special Permit slot.
 It keeps its own row-to-slot table and raises the category cursor's row count (cursor `+0xe`, counter `+0x135a`) to one past GU's.
 GU's five slot arrays at `+0x11a8` and `+0x11ad` stay as GU built them. A reader that maps the rows to those slots in order is one row off from the new row down.
@@ -101,6 +104,9 @@ Since 4.0.0 a record sits on `0x287fec` (`wyb_slot`, `module/build.py`). Modern 
 | --- | --- | --- | --- |
 | Loaded quests (array size, loader cap, release loops) | `0x3b7d58`, `0x3b7d64`, `0x3b7e70`, `0x3b7f84`, `0x3b6300`, `0x3b65f0`, `0x3b659c` | 864 | 1024 |
 | Quests per star board (block size, getter stride, `board_put` strides and caps) | `0x3ba988`, `0x3ba994`, `0x3bc9c8`, `0x3bb3cc`..`0x3bb860` | 99 | 255 |
+
+For 6.0.0 and 6.1.0-pre.2 the loaded quest limit is 1,280. The star board still holds 255.
+See [the capacity checks](input-and-session-recipes.md#scope-the-area-override-to-native-calls) before appending a quest.
 
 A plugin that sizes a quest list or a board reads the immediate at its site, as Village Quests in Hub's `list_capacity` and WishFinder's `board_capacity` do. None of these sites lies in a window of ours. Its `build.py` also keeps `PLUGIN_CHECKED`, the windows of Key Quest Markers r18 and Damage Numbers r36, and refuses a hook or patched byte of its own inside them.
 That is Definitive Edition's rule for itself. Damage Numbers compares only 8 bytes per hook site, so these windows are wider than it needs ([Hooking beside Damage Numbers](hooks-and-lifetimes.md#hooking-beside-damage-numbers)).

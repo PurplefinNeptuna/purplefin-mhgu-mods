@@ -32,6 +32,8 @@ An unavailable row stays in the same position. Preserve its registered shape and
 
 ## WishFinder
 
+Use [WishFinder checks](wishfinder-checks.md) to trace keys, UI fields, resource formats and failure paths.
+
 ### Translate API levels once
 
 Worked example: [wishfinder-api.md](../../../../mods/wishfinder/docs/worked/wishfinder-api.md).
@@ -137,7 +139,7 @@ In `src/native/notes_materials.rs`, load shop_cmn_win by language before calling
 Use the English layout beyond the five supported folders. Drop the temporary resource reference once the object holds one.
 Validate the resulting window. Set mode mask +0x20, populate four 20-byte records via +0x4c and enable +0x50 bit 0.
 Cache shop file 14 messages 0x1d and 0x99 in town. Each buffer holds 63 text bytes plus NUL.
-Restore them after draws lacking shop messages. The holder's final disposal remains unverified.
+Restore them after draws lacking shop messages. Check [holder detachment](../../mhgu-understanding/references/gui-objects.md#ui-objects-outside-their-screen).
 
 ### Coexist with other smithy modifications
 
@@ -186,12 +188,13 @@ Link shadow first and use priorities 3 and 4 to survive sorting. Tint neutral ar
 Quest rows use atlas 21, a 24×24 pair at (4,0) with shadow offset 2.
 Smithy rows use atlas 9, a 16×21 shield at (-8,-4) with offset 1.5.
 Scale texture coordinates against the loaded atlas. Preserve other mods' existing nodes.
-For individual quests cycle shapes with the first enabled source per shape. For groups cycle the source mask.
+For individual quests cycle shapes with the first enabled source per shape. For groups OR those winners across quests and cycle the resulting source mask.
 Refresh on changes to page, rows, source filters, unmet items or counter, and after a draw gap.
 
 In `core/src/counter_rows.rs`, map rank slots from enabled flags and kinds.
 An extra row before Special Permit can represent Apex. Check availability of quest ID plus 2,000,000.
-For event row 15, request read-only system slot headers on counter open. Check ARC magic, event IDs and listing rules.
+For event row 15, request read-only system slot headers after a draw gap over two updates.
+Check ARC magic, event IDs and listing rules.
 Respect the board's compiled stride when bounding lists. A patched board can expand from 99 to 255 entries.
 
 Counter and board start added rows at index 3. Their cursors are list +0x28 and board +0x1370.
@@ -236,7 +239,7 @@ In `src/native/smithy_upgrade.rs`, resolve source_of and source_index before bui
 An upgrade needs the source box entry as well as the target key.
 For kinsects, examine kinsect_sources and preserve the selected source for the later panel and action.
 at_box temporarily enters kinsect mode and presents the glaive type 20 to native code.
-The page itself uses type 0. Restore the previous fields after the call and on setup failure.
+The page itself uses type 0. Verify restoration separately. `at_box` ignores restoration failures.
 Compare upgrade_record before the action with upgraded afterward. A menu selection alone cannot prove completion.
 
 Prefer the worn copy, then box order. Use the previous level or convert a first-level derive's parent to zero-based.
@@ -293,7 +296,7 @@ This keeps the opening press from accepting the dialog. Verify the underlying me
 In `src/purple_lib.rs`, register twelve rows with API v4. Map eight sources to legend entries 1–6, 8, 7.
 Follow with popup, welcome, jingle and stick. Wrap help at 48 columns counting CJK twice.
 Apply live settings immediately and persist changes on close. Category 18 Help requests bypass automatic display preference.
-Require loaded settings, published strings and a rendered frame during the stay. Wait for previous input blocking to end.
+Require loaded settings, published strings and a rendered frame during the stay. Only Help waits for prior input blocking.
 Read localized sections with English fallback. Test English CommonMsg for Hangul before selecting kor with eng game files.
 Retain published strings while native pointers survive. Subset CJK fonts against text and example names.
 In `core/src/imitation.rs`, cache twelve cuts and names as WFWI keyed by language, archive sizes and selection data.
@@ -307,6 +310,7 @@ Release after buttons clear or 180 frames. Close after 60 pad updates without re
 ### Translate goals from another plugin
 
 Worked example: [mwt-bridge.md](../../../../mods/wishfinder-mwt-bridge/docs/worked/mwt-bridge.md).
+See [Checking a new My Weapon Tree image](wishfinder-checks.md#checking-a-new-my-weapon-tree-image).
 
 `wishfinder-mwt-bridge/src/lib.rs` checks for My Weapon Tree before discovery.
 Receive WishFinder's table through wishfinder_on_register. The ARM32 version 8 client layout is 56 bytes.
@@ -322,12 +326,13 @@ The parent walk stops at 64 steps or output capacity. Further steps are omitted 
 Check completeness before treating this as a general dependency resolver.
 
 In `src/lib.rs`, connect once at update 60. Missing file, API below 8 or unmatched build leaves sync disabled.
-First read at update 120, then every 60 updates. Preserve the last accepted snapshot on failed reads or sync rejection.
+First read at update 120, then every 60 updates. Preserve the last accepted snapshot on failed box or goal vector reads or sync rejection.
 In 0.67 the goal vector is at WISH +0x14, with six-byte goals. Use class 200 for armor.
 Map 14 weapon classes around omitted W05. Resolve 36-byte lines to 80-byte levels by first + level − 1.
 Normalize goal zero to one. A kind 1–15 ingredient gives parent table kind − 1 and packed number/level.
 For 48-byte armor pieces match names within part, accept either matching series and key by the first.
-Reject line scans beyond 4096 or ingredient lists beyond eight. Keep four items, saturate weapon counts at 255 and truncate names to 47 bytes.
+`line` rejects number searches over 4096 lines. `line_at` only bounds the index. Reject ingredient lists beyond eight.
+Keep four items, saturate weapon counts at 255 and truncate names to 47 bytes.
 Read 44-byte records at +0x1c with payloads at +0x20. Ignore armor series above 2047 and weapon numbers above 255.
 Size 0x73828 selects 4000 slots. The bridge misses slots beyond 2000 at 0x78e7c, which WishFinder recognizes.
 It skips raw level zero and compares raw box levels directly with one-based goals. Owned gear can remain listed.

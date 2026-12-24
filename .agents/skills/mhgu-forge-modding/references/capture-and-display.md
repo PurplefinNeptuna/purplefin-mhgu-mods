@@ -25,9 +25,9 @@ Advance past torn records instead of waiting on the game thread. These storage s
 
 Use [damage-capture.md](damage-capture.md) for the eleven sites and ownership tests.
 In `src/runtime.rs::start`, establish TLS and clock availability before hooks.
-`src/hooks.rs` has 15 offline windows of 64 bytes. Only indices 0 through 10 are hook sites.
+`src/signatures.rs` has 15 offline windows of 64 bytes. Only indices 0 through 10 are hook sites.
 `compared` checks eight bytes there. Only interior sites 5 and 10 require exact originals among those eleven.
-Distinguish the separate full window check at index 11 from unexamined trailing windows.
+Index 11 checks the full build note at 0x172e52c. Indices 12–14 are offline checks only.
 These extra checks describe existing code. Use minimal guards for new hooks.
 Budget eleven 16-byte trampoline slots. Publish valid continuations before enabling capture.
 
@@ -83,6 +83,7 @@ If GE is live across the callback, choose another site. Adding an APSR_g write b
 At main+0x16dd7c inspect the byte before the displaced store. VSELGE uses NZCV.
 At 0x9978c inspect r4 before the loads into r7 from [sp+60] and r0 from [r7].
 Audit fallthrough and the path to 0x99770. Check for incoming branches into the second displaced word.
+Test all sixteen incoming patterns twice, preserving and inverting GE in the callback. Check its output survives both paths.
 Repeat the audit after a compiler or hook-site change.
 
 ### Preview edits without changing combat history
@@ -96,6 +97,7 @@ Use `core/src/preview.rs` for synthetic hits and anchors. Keep the preview model
 Map row positions to style values explicitly. Protect edits from a late INI load with EDITED.
 
 `core/src/purple_lib.rs` defines eight rows and seven help topics.
+Damage Numbers and Please do Better stop at the first rejected topic. Earlier topics and the page remain registered.
 Read fields individually. Version 3 ends at byte 28, before version 4's help_shown.
 Map style indices 0/1/2 to Wilds/Rise/Classic. Round slider values to the nearest visible step.
 Size spans 50–300% and spread 0–200% by tens. Divide integer tenths by ten for duration 0.4–2 seconds.
@@ -137,7 +139,8 @@ Use the second DT_HASH word for symbol count. Parse both REL and JMPREL with the
 Split info into low byte type and upper symbol index. Compare complete NUL-terminated names.
 Check declared text/data bounds. This assumes trusted image arithmetic.
 More than 32 matches rejects that module. Publish ranges before patching.
-Require writable slots and consistent target addresses within [0x03000000, 0x03100000).
+The first matching target in [0x03000000, 0x03100000) wins. HLE_SIZE is 0x00100000 in runtime/rt.h. Skip later mismatches without undoing earlier patches.
+Despite its safety comment, patch_word checks readback only. Check writability independently before porting.
 Keep patch snapshots alive. Real code addresses outside the HLE range leave only heap monitoring.
 
 Avoid absolute literals in read-only text. The stub saves r0–r3/LR and returns the target via r12 for BX.
@@ -176,6 +179,9 @@ Match the UI before consulting offers. Never retain quest pointers across update
 
 In `src/native.rs`, read completion at 0x523da4. The 0x523d00 acknowledgement is independent.
 Use Village category 1–10 or Hub/G tier +10. Categories 18 and 23 have no ordinary keys.
+Distinguish packed seven-byte group rows from live 12-byte rows. Reject zero or over 4,096 live groups.
+Recheck resource, count and array before applying all eight decisions. A reward pool counts cleared members with group records.
+A hidden active kind falls through to the next enabled kind. A gray badge stays gray while any applicable kind shows.
 Apply generated Village urgent-chain entries only at their tier. Gray old keys and satisfied alternatives.
 Ordinary urgents require a matching offered ID and a fresh scene check at 0x3b2174.
 For groups 47–54 pair by integer (category − 47)/2. Call 0x54af8c(id, 0xff, 0) without requiring the rank flag.
@@ -321,9 +327,11 @@ Check instance+0xdc. Attempt discovery every 60 walker calls. Defer diagnostics 
 Only PUSH and MOV move into the walker trampoline. CMP and conditional POP remain together.
 Check the marker and links on reuse and tear down stale state when the tree changes.
 
-This row has sixteen tracks, hence a 192-byte prefix at root+0xa4. Fix each affected +0x64 pointer.
-Grow the four-entry map to seven. Each successful growth leaves the old 16 bytes allocated.
-Budget thirteen command records. Put bar, glow and edge under the first mask and a dim copy under its sibling.
+Use row +4 for identity (4 objects, 15 sequences). Size from row +8 (3 drawables, 16 track slots).
+Reject zero, mismatched or over 64 nodes, or more than 4,096 track slots. Relocate +0x64 within the 192-byte prefix.
+Grow the four-entry map to seven with shading or five without. Each successful growth leaves the old 16 bytes allocated.
+Use thirteen command records for both masks and the dim copy. Copy failures 50–52 leave a nine-record plain cut.
+Clip creation failures 53–54 abort insertion. Publish map and cache before linking. Cache failure can leave a larger map.
 Initialize the 304-byte copy at 0xa4f60c, inherit +0x64/+0x74/+0x78 and sampler low nibble at +0x108.
 Set texture last before the window. Mark transform dirty at +0x54 bit 17 and request root traversal at +0x8c bit 1.
 

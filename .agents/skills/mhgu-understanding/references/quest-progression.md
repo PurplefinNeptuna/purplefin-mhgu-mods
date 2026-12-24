@@ -13,7 +13,7 @@ All addresses below are main-relative on verified Switch 1.4.0.
 | sQuest +0xb4 | Loaded group-resource pointer |
 | Resource +0x64 / +0x6c | Count / record-array pointer |
 | Record stride 12 | Quest ID+4, category byte+8, alternative byte+9 |
-| cQuestData +0x10c bit 0 | Rank-up urgent flag (`mFlag` bit 0, loader `0x37539c` reads it as u16); matches group categories 24..46 (28 urgents among 1,302 records). Special encounters 47..54 have it clear (flags 0x300/0x308) |
+| cQuestData +0x10c bit 0 | Loader 0x37539c reads mFlag as u16. Compare packed type 0x1bbfd18e at +0x16f with group categories 24..46. All 28 set bits match. Encounter categories 47..54 have flags 0x300/0x308. |
 | `0x523da4`, sUserInfo +0x42c | Actual group-index completion reader/bitfield |
 | `0x523d00`, sUserInfo +0x100 | New/acknowledgement state, separate from completion |
 | Cell `0x18979f0` | Separate progression-record pointer |

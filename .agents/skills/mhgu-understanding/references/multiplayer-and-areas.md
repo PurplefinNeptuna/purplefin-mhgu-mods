@@ -52,7 +52,7 @@ Entry points that take an entry hook cleanly (two PC-independent words, reached 
 | Network send | `0xbbabf4` (reads a stack argument) |
 | Member state receive | `0x201390` |
 | Hunter data stored | `0x274400` |
-| Head-up update | `0x5c74b0` (reached by a branch; whether MHGURecomp can hook it is unknown) |
+| Head-up update | Vtable slot +0x4c reaches `0x5c74b0` via a direct branch at `0x5c74ac`. |
 
 The transition's entry `0x6bd720` cannot take one (`add r11, sp, #24` in its first words); the walking-exit op is picked by `mov r6, #1` at `0x6bdd78` and read at `0x6bd830`. The airship's online prompt is the `bne` at `0x6db868` (target `0x6db8a4`).
 

@@ -15,7 +15,7 @@ Apply the same decision to requested_model. Empty equipment can still make a mod
 At attach, inspect the archive that actually completed. Read its path, derive the skin hash and look up TYPE_MODEL.
 Return NotSkin for an unrelated archive and Missing for a recognized archive without a model.
 Use the game's setters. Check the still mask before attaching moving resources.
-Do not reuse another part's collision data. A missing file must not leave the previous skin's reference in place.
+Clear absent physics inputs. A missing helm display keeps its previous reference. Each part uses its own collision data.
 
 ## Save conversion, notices and peer sync
 
@@ -40,7 +40,8 @@ Worked example: [skin-loader-weapons.md](../../../../mods/skin-loader/docs/worke
 
 In `core/src/weapon_wear.rs`, resolve the equipped type and check the selected skin's supported types.
 At attach, strip the archive prefix and check the weapon folder before hashing the internal model path.
-Game slots 7 and 8 share the archive. Continue the first hash with `_1` for the second piece.
+Ordinary slots 7 and 8 share an archive. Continue the first hash with `_1` for the second piece.
+A glaive kinsect uses its own `w05` archive and model on slot 8. It bypasses the carry write.
 A missing first model is an error. A missing second model clears the setter and returns Hidden.
 Read the base carry type for this archive ID and equipped type when available.
 In `src/hide_weapon.rs`, distinguish in_hand from sheathed using the live attachment.
@@ -84,7 +85,7 @@ Balance successful holds with releases. The byte counter refuses hold 256 to pre
 `src/fast_swap.rs::steps` snapshots part states around the original call. Use the transition rules in `core/src/plugin_api.rs`.
 Ordinary swaps allow 8 extra calls per update and seamless swaps allow 16.
 At the bound, log and continue next update so a stalled transition cannot monopolize the game thread.
-Only the completed seamless path calls finish. Check movement handling separately in `src/move_pass.rs`.
+A stall can also reach finish. Verify idle parts and update state 2. Check movement separately in `src/move_pass.rs`.
 
 ## Color correction and shaded materials
 

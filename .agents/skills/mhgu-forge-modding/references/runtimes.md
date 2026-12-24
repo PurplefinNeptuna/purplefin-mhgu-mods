@@ -43,7 +43,9 @@ What to do:
 - **Offset text by whole pixels.** `ImFont::RenderText` truncates the text origin (`IM_TRUNC`, `imgui_draw.cpp`), so a fractional offset flips between 0 and 1 px as the text moves. Damage Numbers keeps its fractional vertex shift on Forge and draws whole-pixel outline copies when `render::host_lists` sees host lists.
 - **Free every ImGui object you create**, or the shared Recomp pool drains. Use `mods/imgui-meter` to count mints and frees per plugin.
 - **Never call `ImFontAtlas_RemoveFont` on Recomp.** 0.17.2, 0.17.5 and the source at `330f968` read the font's fields after freeing it (`ig_ImFontAtlas_RemoveFont` in `runtime/forge_imgui_thunks.inc`) and crash in host libc. Keep a loaded font for the session.
-- **Do not hook the ImGui implementation** to observe other plugins: Recomp's HLE stubs are not functions, so Forge refuses the hook. Rewrite the plugin's own matching import slots (JUMP_SLOT, GLOB_DAT or ABS32) instead (`mods/imgui-meter`). Do this on MHGURecomp only: on Eden the stubs cost a third of the frame rate (37 fps, 60 without them; ImGui Meter `DEVELOPMENT.md`).
+- **ImGui metering.** On Recomp, instrument the guest imports (JUMP_SLOT, GLOB_DAT or ABS32) because host stubs are outside the hookable code.
+  Avoid this on console loaders. The tester implicated ImGui Meter r3 in an Eden slowdown.
+  EVIDENCE.json records 37 fps with Forge and 60 after disabling three plugins. Per-call overhead remains an inference.
 
 ## Input on each host
 

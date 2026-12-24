@@ -52,7 +52,7 @@ Opening the XCI/NSP needs hactool. Only its source is in `tools/hactool-source/`
 - A runtime object and its serialized resource record can have different layouts. Map the offsets through the resource's load (vtable slot 0x2c and its per-record reader): `itemData` is 44 bytes in the file and 56 in memory, so a code offset read on the file gives a wrong field.
 - Do not run DTI extraction, launch the game, edit saves or touch original dumps. Reuse the saved indexes. New runtime evidence needs the user to run something.
 - Say "inference" when evidence is indirect, and name what would confirm it.
-- MHGU is a last-generation game, and quests are not seamless: a quest map is split into numbered areas, with a loading screen between them. Do not assume what that does to an object; measure each one. The sharpness gauge's HUD row lasts a whole quest.
+- MHGU is a last-generation game, and quests are not seamless: a quest map is split into numbered areas, with a loading screen between them. Do not assume what that does to an object; measure each one. Saved observations suggest one sharpness HUD row per quest. The logs lack explicit area transitions.
   - That is inference: its row ends sit beside the game's save commits and testers report area changes and faints with no re-insertion, but no log line marks an area change. Other objects are unmeasured. The cGUIObjRoot destructor slot 0x04 fired in no saved log.
   - `setAnimationId` `0xa38828` destroys a row's controller and map and builds new ones (called from `0x54504c` and `0x5451fc`), and whether that is the path a row's end takes is unread.
 
