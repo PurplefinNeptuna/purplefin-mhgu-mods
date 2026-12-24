@@ -39,6 +39,8 @@ The combat gate reproduces `0x3a5ed0(selector5, thirdArg1)` using byte at `*main
 
 Hunter +0x2506 is the action's category (u16) and +0x250a its number (u16). The previous pair is at +0x2508 and +0x250c. The code at `0x1ff094` and `0x2008ac` copies them into `mActStatus` and `mActNo` of `netPlAction` and `netPlActionLobby`, so other hunters carry them too (bytes). `0x2831e0(hunter, category, number, flags)` requests an action.
 
+`0x283090(hunter, category, number, flags)` stores both pairs as an action starts. It runs once per start, on every console, also when the same action repeats. Its only callers are the action start `0x2ab670` and `0x28e538` (bytes; no run).
+
 `0x282da8` runs the action through a vtable slot chosen by category, for `uPlayerQuest00`:
 
 | Category | Slot, handler | Holds |
