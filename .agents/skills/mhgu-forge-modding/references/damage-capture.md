@@ -7,8 +7,8 @@
 | `0x170968` | Collision entry: r1 hit, r2 monster, r3 impact-position pointer |
 | `0x09d6f8` | Final damage, observed after original return |
 | `0x2a87a8` | Player feedback, associated bounce state |
-| `0xb8909c` | Viewport scope containing camera work |
-| `0x885844` | Live camera/matrices/viewport tap |
+| `0xb8909c` | Viewport scope containing camera work. Return the original's result ([why](../../mhgu-understanding/references/cameras.md#camera-snapshot-and-projection)) |
+| `0x885844` | Live camera/matrices/viewport tap. Other cameras call it too, so filter by the viewport scope (same link) |
 | `0x16dd7c` | Interior melee HZV tap before register restoration |
 | `0x16dc6c` | Melee HZV entry, monster association |
 | `0x178660` | Shot HZV calculation, copied after return |

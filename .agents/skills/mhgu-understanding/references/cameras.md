@@ -4,6 +4,10 @@
 
 Inside the viewport function (`0xb8909c`), the `sCamera::Viewport` argument's +0x24 (`mpCamera`, 36 decimal, below) points to the camera: `uQuestCamera` (vtable main+`0x1730d0c`) in quests, `uVillageCamera` (main+`0x1730e10`) in the village (saved DTI; both `uFestaCamera`, as is `uSubSceneCamera` main+`0x1730d90`). Check mappings/class and copy view/projection arrays and rectangle while native arguments are alive. Never retain matrix pointers for the render callback. Record the camera/viewport and actual display dimensions when diagnosing resolution-dependent placement.
 
+- `0xb8909c` returns 0 when the viewport's `mVisible` is clear, else 1. Its three direct callers (`0xb8a830`, `0xb8aa88`, `0xb8add8`) skip the rest of that viewport's drawing unless it returned 1. So a hook must return the original's result. Bytes. A plugin whose detour always returned 0 turned the whole screen black, with no error in the log. Run on MHGU Recomp; the link is inference, as no fixed build was run.
+- `0x885844` takes the view in r1, the projection in r2 and the rect in r3. Only one of its 29 direct `bl` sites, `0xb8961c`, is in the viewport function. There r0 is the viewport function's own r1, not the viewport or the camera. Bytes. It is probably a `cDraw`: the function writes an array at its +199916, right after `mBranchNum` (+199912, DTI). Inference.
+- So a hook that copies the matrices on every `0x885844` call can end up with another camera's. Hook `0xb8909c` too and remember its viewport while the original runs. Copy only when that viewport's `mpCamera` is a `uQuestCamera`. A plugin without this filter drew no overlay with a monster locked, and logged no error. Run on MHGU Recomp; the missing filter is the likely cause, unproven.
+
 The perspective builder main+`0x7c617c` stores `cot(fov/2)/aspect` at `[0]` and `cot(fov/2)` at `[5]`, so `[5]/[0]` is the picture's shape; it leaves m[8]/m[9] at 0 (a host upscaler may write jitter there).
 
 Native matrices use row-vector conventions (`clip = v * M`). To project with column vectors, build a row-major world-to-clip matrix that also transposes the result:

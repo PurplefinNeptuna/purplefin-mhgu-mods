@@ -74,6 +74,18 @@ The item icon atlas `GUI\99_texture\HD_cmn_icon_GSM_NOMIP` is in every language'
 
 It holds each icon twice: 32-texel cells from the top (`mIconType`, ten to a row), and 48-texel cells from y 416 in the same order. All are scaled with the width. Checked on cells 2, 13, 21 and 36 at both sizes. Some cells are drawn differently per language: cell 9 (ore) in German, Italian and Spanish.
 
+Monster icons are in two sheets beside that atlas, `HD_cmn_micon00_BM_MQ_NOMIP` and `HD_cmn_micon01_BM_MQ_NOMIP`. The base game's are BC3, 512x1024 and 512x512. The `chT` and `chS` archives keep them under `eng\`.
+
+- Cells are 72x72 texels, 7 to a row: x = (cell % 7) * 72, y = (cell / 7) * 72. `micon00` holds cells 0 to 97. `micon01` starts at 98, so subtract 98 there first. The last cell drawn is 140. Bytes; every cell decoded and looked at.
+- Crop all 72 texels. A 70x70 crop one texel in cuts the edge off 18 base icons. A grid of 64 texels, 8 to a row, gets cell 0 almost right and nearly every other icon wrong.
+- `0x560ca4` takes the monster ID in r1 and returns the cell. It gets the `monsterName` index from `0x50b64`, then reads the u32 table `0x162e7f8`. Bytes; art checked by eye.
+- The cell and the name index are equal for 106 of the 137 IDs. They differ for 31, all from index 105 up. Valstrax is name 132 and cell 140; Ahtal-Ka is name 134 and cell 139. All three Fatalis IDs give cell 41, a question mark. Bytes.
+- `0x50b64` searches 137 pairs of {u32 ID, u32 index} at `0x1597ea4` and returns -1 for an unknown ID. Enemy init `0x6fb14` stores the index in the byte at monster +0xb5f6. Bytes.
+- Two replaced pairs were decoded. Both are twice as wide and high, on the same grid. One is BC3. The other is RGBA8, and its `micon00` unpacks to 8,388,632 bytes. Read the format and size from the header, and scale the cells by width / 512. Bytes.
+- Set no small size limit, and decode only the cell you need: a whole 1024x2048 sheet is 8 MiB as RGBA8. A plugin with a 4 MiB limit showed no icon from the RGBA8 pair. Run on MHGU Recomp.
+
+Monster names are `<lang>\GUI\06_msg\monsterName_<lang>` in `<lang>/arc/resident_<lang>.arc`, 268 strings in all seven languages. Strings 0 to 136 follow the name index above. Strings 133 and 249 are empty in every language, so a reader must not take an empty string as the end or an error. Bytes.
+
 BC formats tile 4x4 blocks (8 bytes BC1, 16 bytes BC3): `HD_questCounter_BM_NOMIP` (1024x1024), `HD_lobby00_BM_NOMIP`, `HD_window_BM_MQ_NOMIP` and `HD_custom_pnl2_BM_NOMIP` (512x512) are BC3 in `resident_eng.arc`, decoded and checked by eye.
 
 GMD text tables (layout in the table below): `resident_<lang>.arc` `weapon13MsgData`, `itemData`, `CommonMsg` and `StartMenuMsg` have the same string count in all seven languages. So an index names the same text in each. `CommonMsg` 0 is the price format `%dz`. A `weapon13MsgData` without the language suffix is a different 4-string table.

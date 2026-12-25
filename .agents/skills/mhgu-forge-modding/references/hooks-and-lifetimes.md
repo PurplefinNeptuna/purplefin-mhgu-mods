@@ -59,7 +59,7 @@ Stock Forge 1.5.1 and 2.0.0 hook `0x3da8fc`, `0xb8692c`, `0x887810` and `0x88784
 
 ## Hooking beside Damage Numbers
 
-Damage Numbers' nine entry hooks chain in either order. They observe around the original and always call it. Its start-up accepts another plugin's Forge hook already on them. Hook these entries freely, with a detour that calls the original:
+Damage Numbers' nine entry hooks chain in either order. They observe around the original and always call it. Its start-up accepts another plugin's Forge hook already on them. Hook these entries freely, with a detour that calls the original and returns its result:
 `0x170968`, `0x9d6f8`, `0x2a87a8`, `0xb8909c`, `0x885844`, `0x16dc6c`, `0x178660`, `0xa2664` and `0xaac54`.
 
 Only its two interior taps, `0x16dd7c` and `0x9978c`, need their exact 8 bytes. Never hook those two addresses: if another plugin hooks one first, Damage Numbers refuses to start. Hook the function's entry instead.
